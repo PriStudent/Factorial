@@ -1,75 +1,110 @@
-# 数据清单。数据本身不进 git（见 .gitignore）；本文件与 data/manifest.lock.json 进 git。
+# 数据清单。数据本身不进 git（见 .gitignore）；本文件、views.yaml 与 manifest.lock.json 进 git。
 #
-# expected：只写在来源中查到的数字，并注明来源。来源之间不一致时写 conflict，下载后以实测为准并记录。
-# 首次下载后运行 `python scripts/verify_data.py --freeze` 生成锁文件（图像数、标注数、类别、标注文件 sha256）；
-# 之后每次实验前运行 `python scripts/verify_data.py`，任何变化都会报错。
+# 目录约定（详见 docs/data/DATA_PROTOCOL.md）：
+#   data/raw/<数据集>/...          下载原样，禁止编辑
+#   data/coco/<数据集>/            规范 COCO 版本：annotations/<划分>.json + images/<划分>/（链接到 raw 或转换输出）
+#   data/work/                     中间产物（如 SODA-D 切图），可重建
+#   data/views/<基线>/             各基线要求的命名，全部为指向 coco/ 的链接（data/views.yaml）
+#
+# expected：只写在来源中查到的数字，并注明来源（仓库@提交:文件 或 论文）。来源之间不一致时写 conflict。
+# 首次准备后运行 `python scripts/verify_data.py --freeze` 生成锁文件；之后每次实验前运行 `python scripts/verify_data.py`。
 
-root: data/raw            # 本地数据根目录，可用环境变量 GEOPHYS_DATA 覆盖
+root: data                # 本地数据根目录，可用环境变量 GEOPHYS_DATA 覆盖
 
 datasets:
   aitodv2:
     role: 主数据集
     source:
-      images: https://github.com/jwwangchn/AI-TOD
+      images: "https://github.com/jwwangchn/AI-TOD（AI-TOD@7f56cb6:README.md：xView 训练集 + AI-TOD_wo_xview，经 aitodtoolkit/generate_aitod_imgs.py 合成）"
       annotations: https://chasel-tsui.github.io/AI-TOD-v2/
+    prepare: bash scripts/data/prepare.sh aitodv2
     layout:
-      ann: {trainval: aitod/annotations/aitodv2_trainval.json, test: aitod/annotations/aitodv2_test.json}
-      images: {trainval: aitod/images/trainval, test: aitod/images/test}
+      ann: {trainval: coco/aitodv2/annotations/trainval.json, test: coco/aitodv2/annotations/test.json}
+      images: {trainval: coco/aitodv2/images/trainval, test: coco/aitodv2/images/test}
     expected:
-      total_images: {value: 28036, source: "Robust Tiny Object Detection amidst Label Noise (arXiv 2401.08056)；AI-TOD-R 论文表格"}
-      mean_object_size_px: {value: 12.7, source: "同上"}
-    notes: 标注文件名取自 Dome-DETR configs/dataset/aitod_detection.yml；图像需按 AI-TOD 官方脚本从多个源数据集合成
+      total_images: {value: 28036, source: "AI-TOD@7f56cb6:README.md（AI-TOD 全部图像；v2 只改标注）"}
+      num_classes: {value: 8, source: "AI-TOD@7f56cb6:README.md"}
+    notes: >-
+      AI-TOD 实例总数 700,621 为 v1 的数字（同一 README），v2 修订了标注，不作为 v2 的期望值。
+      v2 标注的下载文件名未在已读来源中确认；mmdet-aitod 的配置使用 small_trainval_v2_2.0.json / small_test_v2_2.0.json（source_audit F18）。
 
-  visdrone2019det:
+  visdrone:
     role: 泛化验证
-    source: {repo: https://github.com/VisDrone/VisDrone-Dataset}
+    source: {repo: "https://github.com/VisDrone/VisDrone-Dataset（Task 1: Object Detection in Images）"}
+    prepare: bash scripts/data/prepare.sh visdrone
+    protocol: "D-VIS-1（docs/data/DATA_PROTOCOL.md）：trainval = train + val；test = test-dev；统一评测用 clean 协议，dome 协议另存为 *_dome.json"
     layout:
-      ann: {train: visdrone/annotations/train.json, val: visdrone/annotations/val.json}
-      images: {train: visdrone/images/train, val: visdrone/images/val}
+      ann: {trainval: coco/visdrone/annotations/trainval.json, test: coco/visdrone/annotations/test.json}
+      images: {trainval: coco/visdrone/images/trainval, test: coco/visdrone/images/test}
     expected:
       train_images: {value: 6471, source: "Ultralytics VisDrone 文档"}
       val_images: {value: 548, source: "同上"}
       test_dev_images: {value: 1610, source: "同上"}
+      total_images: {value: 8629, source: "上面三项之和（6471 + 548 + 1610）"}
       num_classes: {value: 10, source: "同上"}
-    notes: 官方标注为 txt，需转 COCO；转换脚本放 scripts/data/，转换后再 freeze
 
   sodad:
     role: 泛化验证（水平框）
-    source: {homepage: https://shaunyuan22.github.io/SODA, split_tool: "third_party/CFINet/tools/img_split/sodad_split.py"}
+    source: {homepage: https://shaunyuan22.github.io/SODA, split_tool: "CFINet@45af342:tools/img_split/sodad_split.py"}
+    prepare: bash scripts/data/prepare.sh sodad
+    layout:
+      # 训练用切图后的 800×800 子图；评测必须在原图上合并（source_audit F10），原图标注见 raw_ann
+      ann: {train: work/sodad/split/Annotations/train.json}
+      images: {train: work/sodad/split/Images/train}
+      raw_ann: {val: raw/sodad/Annotations/val.json, test: raw/sodad/Annotations/test.json}
     expected:
       total_images:
         conflict:
           - {value: 24828, source: "TPAMI 正式版摘要"}
           - {value: 24704, source: "arXiv v1 摘要"}
-    notes: 以下载到的版本实测为准，并在锁文件中记录版本
+    notes: 以下载到的版本实测为准；原图目录是否按划分分子目录未确认（STATUS Q-DATA-1）。layout.ann 只含切图后的训练集，图像数不等于原图数
+    check_total: false
 
   tinyperson:
     role: 形状族验证（行人）
-    source: {repo: https://github.com/ucas-vg/TinyBenchmark}
+    source: {repo: "https://github.com/ucas-vg/TinyBenchmark"}
+    prepare: bash scripts/data/prepare.sh tinyperson
+    layout:
+      # 直接使用 TinyBenchmark 的目录与文件名（TinyBenchmark@5a2393e:TOV_mmdetection/configs2/_base_/datasets/TinyPerson/TinyPerson_detection_640x512.py:2,40-59）
+      ann: {train: raw/tinyperson/tiny_set/mini_annotations/tiny_set_train_sw640_sh512_all_erase.json,
+            test: raw/tinyperson/tiny_set/mini_annotations/tiny_set_test_all.json}
+      images: {train: raw/tinyperson/tiny_set/erase_with_uncertain_dataset/train, test: raw/tinyperson/tiny_set/test}
     expected:
       total_images: {value: 1610, source: "The 1st Tiny Object Detection Challenge (arXiv 2009.07506)"}
       total_boxes: {value: 72651, source: "同上"}
+    notes: 训练标注是 640×512 切片，图像数不等于原图数，因此不检查 total_images（只锁定实测值）；评测只用官方评测器（F12）
+    check_total: false
 
-  nuaa_sirst:
+  sirst:
     role: 红外，真实图像
+    aka: NUAA-SIRST（作者要求称 SIRST，sirst@9ad1a3f:README.md，F16）
     source: {repo: https://github.com/YimianDai/sirst}
+    prepare: bash scripts/data/prepare.sh sirst
+    layout:
+      ann: {trainval: coco/sirst/annotations/trainval.json, test: coco/sirst/annotations/test.json}
+      images: {trainval: raw/sirst/images, test: raw/sirst/images}
     expected:
-      total_images: {value: 427, source: "SCTransNet、DNANet 等论文的数据集描述"}
+      total_images: {value: 427, source: "sirst@9ad1a3f 仓库 idx_427/；本项目实测 427（F19）"}
 
   nudt_sirst:
     role: 红外，合成图像（只作可控对照）
-    source: {repo: https://github.com/YeRen123455/Infrared-Small-Target-Detection}
+    source: {repo: "https://github.com/YeRen123455/Infrared-Small-Target-Detection（DNANet）"}
+    prepare: bash scripts/data/prepare.sh nudt_sirst
+    layout:
+      ann: {trainval: coco/nudt_sirst/annotations/trainval.json, test: coco/nudt_sirst/annotations/test.json}
+      images: {trainval: raw/irstd_basic/NUDT-SIRST/images, test: raw/irstd_basic/NUDT-SIRST/images}
     expected:
-      total_images: {value: 1327, source: "同上"}
+      total_images: {value: 1327, source: "SCTransNet、DNANet 等论文的数据集描述"}
 
   irstd1k:
     role: 红外，真实图像
     source: {repo: https://github.com/RuiZhang97/ISNet}
+    prepare: bash scripts/data/prepare.sh irstd1k
+    layout:
+      ann: {trainval: coco/irstd1k/annotations/trainval.json, test: coco/irstd1k/annotations/test.json}
+      images: {trainval: raw/irstd_basic/IRSTD-1K/images, test: raw/irstd_basic/IRSTD-1K/images}
     expected:
-      total_images:
-        conflict:
-          - {value: 1000, source: "SCTransNet 论文"}
-          - {value: 1001, source: "MSCA-Net、RDANet 等论文"}
+      total_images: {value: 1001, source: "ISNet@b08e008:README.md（官方仓库；文献中 1000/1001 两种说法，以官方为准，F15）"}
 
   synthetic_e1:
     role: 实验 E1，已知亚像素真值

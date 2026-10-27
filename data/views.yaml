@@ -1,0 +1,65 @@
+# 各基线期望的数据布局（“视图”）。规范数据只有一份：data/coco/<数据集>/{annotations/<划分>.json, images/<划分>/}。
+# scripts/data/make_views.py 按本文件建立符号链接，并核对链接目标存在。所有路径相对 data/。
+# 每条的期望命名都来自对应仓库的原文（见 docs/research/source_audit.md F18 与各配置文件）。
+#
+# type: file      单个文件链接
+#       dir       整个目录链接
+#       dir_files 目录中的每个文件单独链接（RF-DETR 要求图像与 _annotations.coco.json 在同一目录）
+
+views:
+  dome_butr_aitod:          # Dome-DETR / BUTR 的 configs/dataset/aitod_detection.yml（BUTR 默认相对仓库根目录 ./data/aitod/...）
+    root: views/dome_butr/aitod
+    links:
+      - {type: dir,  dst: images/trainval, src: coco/aitodv2/images/trainval}
+      - {type: dir,  dst: images/test,     src: coco/aitodv2/images/test}
+      - {type: file, dst: annotations/aitodv2_trainval.json, src: coco/aitodv2/annotations/trainval.json}
+      - {type: file, dst: annotations/aitodv2_test.json,     src: coco/aitodv2/annotations/test.json}
+
+  dome_butr_visdrone:       # BUTR docs/data.md 的目录（Dome-DETR 用同名测试文件时同样适用）
+    root: views/dome_butr/visdrone
+    links:
+      - {type: dir,  dst: VisDrone2019-DET-trainval/images, src: coco/visdrone/images/trainval}
+      - {type: dir,  dst: VisDrone2019-DET-test/images,     src: coco/visdrone/images/test}
+      - {type: file, dst: VisDrone2019-DET_trainval_coco.json,       src: coco/visdrone/annotations/trainval.json}
+      - {type: file, dst: VisDrone2019-DET_test_coco_moderate.json,  src: coco/visdrone/annotations/test.json}
+
+  mmdet_aitod:              # mmdet-aitod configs_nwdrka/_base_/datasets/aitodv2_detection.py:2,35-45
+    root: views/mmdet_aitod/AI-TODv2
+    links:
+      - {type: dir,  dst: trainval, src: coco/aitodv2/images/trainval}
+      - {type: dir,  dst: test,     src: coco/aitodv2/images/test}
+      - {type: file, dst: annotations/small_trainval_v2_2.0.json, src: coco/aitodv2/annotations/trainval.json}
+      - {type: file, dst: annotations/small_test_v2_2.0.json,     src: coco/aitodv2/annotations/test.json}
+
+  dqdetr_aitod:             # DQ-DETR datasets/coco.py:630,633 与 README 的目录
+    root: views/dqdetr/aitod
+    links:
+      - {type: dir,  dst: images/trainval, src: coco/aitodv2/images/trainval}
+      - {type: dir,  dst: images/test,     src: coco/aitodv2/images/test}
+      - {type: file, dst: annotations/aitodv2_trainval.json, src: coco/aitodv2/annotations/trainval.json}
+      - {type: file, dst: annotations/aitodv2_test.json,     src: coco/aitodv2/annotations/test.json}
+
+  dyfrdet_aitodv2:          # DyFrDet mmdet-dyfrdet/configs/_base_/datasets/aitodv2_detection.py:35-45（v2 版本）
+    root: views/dyfrdet/AI-TOD
+    links:
+      - {type: dir,  dst: trainval, src: coco/aitodv2/images/trainval}
+      - {type: dir,  dst: test,     src: coco/aitodv2/images/test}
+      - {type: file, dst: annotations-v2/aitodv2_trainval.json, src: coco/aitodv2/annotations/trainval.json}
+      - {type: file, dst: annotations-v2/aitodv2_test.json,     src: coco/aitodv2/annotations/test.json}
+
+  rfdetr_aitod:             # RF-DETR docs/learn/train/dataset-formats.md：train/ valid/ test/ 下各有 _annotations.coco.json 与图像
+    root: views/rfdetr/aitod
+    note: AI-TOD-v2 无独立验证集；valid 指向 test，等同用测试集选模型（见 D-EVAL-1，结果须同时报告最后一轮）
+    links:
+      - {type: dir_files, dst: train, src: coco/aitodv2/images/trainval}
+      - {type: file, dst: train/_annotations.coco.json, src: coco/aitodv2/annotations/trainval.json}
+      - {type: dir_files, dst: valid, src: coco/aitodv2/images/test}
+      - {type: file, dst: valid/_annotations.coco.json, src: coco/aitodv2/annotations/test.json}
+      - {type: dir_files, dst: test,  src: coco/aitodv2/images/test}
+      - {type: file, dst: test/_annotations.coco.json,  src: coco/aitodv2/annotations/test.json}
+
+  irstd_basic:              # BasicIRSTD / SDS-Net 读取 ./datasets/<名>/{images,masks,img_idx}（BasicIRSTD@95650c3:README.md:50-79）
+    root: views/irstd_basic
+    note: 包内目录名以下载为准；SIRST 在包内名为 SIRST-v1（README 原文），其划分须与 sirst 官方 idx_427 核对（STATUS Q-DATA-2）
+    links:
+      - {type: dir, dst: datasets, src: raw/irstd_basic}

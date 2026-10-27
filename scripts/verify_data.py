@@ -74,7 +74,7 @@ def main():
         # 与公开数字比对
         exp = spec.get("expected") or {}
         total = sum(s["images"] for s in stats.values())
-        if "total_images" in exp and len(stats) == len(anns):
+        if "total_images" in exp and len(stats) == len(anns) and spec.get("check_total", True):
             e = exp["total_images"]
             if "conflict" in e:
                 warns.append(f"[{name}] 公开数字互相矛盾 {[c['value'] for c in e['conflict']]}，实测 {total}，请在 STATUS 中记录")
