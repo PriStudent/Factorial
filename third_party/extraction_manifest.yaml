@@ -137,6 +137,83 @@ repos:
         action: read
         phase: P0
         use: 官方 AI-TOD 配置的类别数；其中数据路径为作者本机路径，需覆盖
+      - id: dome.eval.aitod_evaluator
+        file: src/data/dataset/coco_eval_aitod.py
+        anchor: "class AitodCocoEvaluator(object):"
+        line: 24
+        action: extend
+        phase: P0
+        use: geophys/adapters/dome_detr/export_eval.py 继承它，导出逐框预测
+      - id: dome.eval.convert_to_xywh
+        file: src/data/dataset/coco_eval_aitod.py
+        anchor: "def convert_to_xywh(boxes):"
+        line: 187
+        action: extend
+        phase: P0
+        use: 导出时与原评测器使用同一坐标转换
+      - id: dome.eval.visdrone_evaluator
+        file: src/data/dataset/coco_eval_visdrone.py
+        anchor: "class VisdroneCocoEvaluator(object):"
+        line: 133
+        action: extend
+        phase: P0
+        use: 同上（VisDrone）
+      - id: dome.eval.visdrone_maxdets
+        file: src/data/dataset/coco_eval_visdrone.py
+        anchor: "self.params.maxDets = [1, 10, 100, 500]"
+        line: 27
+        action: read
+        phase: P0
+        use: 统一评测器 VisDrone 的 maxDets（F20）
+      - id: dome.eval.visdrone_ignore_regions
+        file: src/data/dataset/coco_eval_visdrone.py
+        anchor: "def _collect_ignore_regions(coco_gt):"
+        line: 252
+        action: read
+        phase: P0
+        use: 统一评测器在 NumPy 中复现同一忽略区域规则（F20）
+      - id: dome.eval.visdrone_iof
+        file: src/data/dataset/coco_eval_visdrone.py
+        anchor: "def detections_in_ignore_regions(boxes, ignore_boxes, iof_threshold):"
+        line: 338
+        action: read
+        phase: P0
+        use: 同上（IoF 定义：交集 / 检测框面积，阈值 0.5，含 clamp(min=1e-6)）
+      - id: dome.core.register
+        file: src/core/workspace.py
+        anchor: "def register(dct: Any = GLOBAL_CONFIG, name=None, force=False):"
+        line: 15
+        action: extend
+        phase: P0
+        use: force=True 同名覆盖评测器（F23）
+      - id: dome.core.create_getattr
+        file: src/core/workspace.py
+        anchor: 'module = getattr(cfg["_pymodule"], name)'
+        line: 119
+        action: read
+        phase: P0
+        use: 按类型名取类 → 覆盖模块必须暴露同名属性（F22）
+      - id: dome.yaml.evaluator_whitelist
+        file: src/core/yaml_config.py
+        anchor: 'implementedEvaluators = ["CocoEvaluator"'
+        line: 126
+        action: read
+        phase: P0
+        use: 评测器类型名白名单（F22）
+      - id: dome.dist.all_gather
+        file: src/misc/dist_utils.py
+        anchor: "def all_gather(data):"
+        line: 216
+        action: read
+        phase: P0
+        use: 多卡导出时汇总预测
+      - id: dome.solver.reload_best_stg1
+        file: src/solver/det_solver.py
+        anchor: 'self.load_resume_state(str(self.output_dir / "best_stg1.pth"))'
+        line: 73
+        action: read
+        phase: P0
+        use: 训练中重新加载验证集最好的权重（F24）→ 受控协议必须用留出集做验证（D-AITOD-3）
 
   D-FINE:
     github: Peterande/D-FINE

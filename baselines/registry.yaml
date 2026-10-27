@@ -1,0 +1,179 @@
+# 基线登记表 —— 对比实验的唯一依据。scripts/verify_baselines.py 自动核对：
+#   1. repo 在 third_party/pins.tsv 中；config 文件在锁定提交上存在
+#   2. 每个 reported 数字确实出现在 source 指定的 文件:行号 上（防止记错数字）
+#   3. 每个 checkpoint 链接确实出现在 source 指定的行上
+#   4. 每个 dataset 是 data/manifest.yaml 中的规范名
+# 规则：
+#   - reported 只能抄自打开过的原文，写明 文件:行号；协议与本项目不同的写 comparable: false 并给理由。
+#   - 论文表格中的基线数字一律用本项目复现的数字（claims 编号）；reported 只用于判断复现是否成功。
+#   - 复现成功的判据：|复现 − reported| ≤ tol（默认 0.5 AP），否则在 STATUS 登记原因，不得挑选种子使其“成功”。
+#   - tier: core = 主表必须有；extended = 投稿前完成；optional = 资源允许时做
+#   - status: pending（未运行）/ reproduced（claims 编号）/ failed（原因）/ blocked（原因）
+
+defaults: {tol_ap: 0.5, seeds: [0, 1, 2]}
+
+baselines:
+  # ---------------- AI-TOD-v2：主表 ----------------
+  dome_detr:
+    repo: Dome-DETR
+    env: env-dfine
+    tier: core
+    role: 开发基座；本方法直接在其上做差异实验，因此它是最重要的对照
+    variants:
+      S: {config: configs/dome/Dome-S-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "32.1", source: "README.md:50"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-s-best.pth", source: "README.md:50"}}
+      M: {config: configs/dome/Dome-M-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "34.0", source: "README.md:51"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-m-best.pth", source: "README.md:51"}}
+      L: {config: configs/dome/Dome-L-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "34.7", source: "README.md:52"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-l-best.pth", source: "README.md:52"}}
+      S-VisDrone: {config: configs/dome/Dome-S-VisDrone.yml, dataset: visdrone, protocol: dome,
+          reported: [{metric: AP, value: "35.9", source: "README.md:53"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-s-visdrone_converted.pth", source: "README.md:53"}}
+      M-VisDrone: {config: configs/dome/Dome-M-VisDrone.yml, dataset: visdrone, protocol: dome,
+          reported: [{metric: AP, value: "38.9", source: "README.md:54"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-m-visdrone_converted.pth", source: "README.md:54"}}
+      L-VisDrone: {config: configs/dome/Dome-L-VisDrone.yml, dataset: visdrone, protocol: dome,
+          reported: [{metric: AP, value: "39.0", source: "README.md:55"}],
+          checkpoint: {url: "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-l-visdrone_converted.pth", source: "README.md:55"}}
+    reproduce:
+      eval_released: "P0：先用公开权重评测（不训练），核对评测管线；再用 seed 0 重训 M，核对训练管线"
+      train: "torchrun --nproc_per_node=<N> third_party/Dome-DETR/train.py -c configs/local/dome/Dome-<V>-AITOD.local.yml --seed <s>（官方入口为 dist_train.sh，README.md:100；本项目用 torchrun 直接调用其 train.py，以便 run.py 记录）"
+      test: "同上加 --test-only -r <ckpt>"
+    status: pending
+
+  butr:
+    repo: BUTR
+    env: env-dfine
+    tier: core
+    role: 当前已发表的最强同类方法（NeurIPS 2026，F1）
+    reconstruct: "仓库缺 src/data（F2），必须先运行 bash scripts/baselines/reconstruct_butr.sh；所有结果标注“重建版”"
+    variants:
+      S: {config: configs/models/BUTR-S-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "32.7", source: "README.md:30"}],
+          checkpoint: {url: "https://github.com/zhangyi-magic/BUTR/releases/download/checkpoints/butr_s_aitodv2.pth", source: "README.md:30"}}
+      M: {config: configs/models/BUTR-M-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "34.6", source: "README.md:31"}]}
+      L: {config: configs/models/BUTR-L-AITOD.yml, dataset: aitodv2,
+          reported: [{metric: AP, value: "35.7", source: "README.md:32"}],
+          checkpoint: {url: "https://github.com/zhangyi-magic/BUTR/releases/download/checkpoints/butr_l_aitodv2.pth", source: "README.md:32"}}
+      S-VisDrone: {config: configs/models/BUTR-S-VisDrone.yml, dataset: visdrone, protocol: butr,
+          reported: [{metric: AP, value: "26.7", source: "README.md:38", comparable: false,
+                      why: "测试标注 VisDrone2019-DET_test_coco_moderate.json 的做法未公开（D-VIS-2）"}]}
+    reproduce:
+      train: "torchrun --nproc_per_node=8 --master_port=7777 train.py -c configs/models/BUTR-L-AITOD.yml --seed 0（README.md:157-158，在重建目录中运行）"
+      test: "... train.py -c <yml> --test-only -r <ckpt> -u val_dataloader.total_batch_size=8（README.md:176-178）"
+    status: pending
+
+  dfine_deim_small:
+    repo: BUTR
+    env: env-dfine
+    tier: extended
+    role: 通用实时 DETR 在小目标设置下的对照（BUTR 仓库提供的 AI-TOD 配置）
+    reconstruct: 同 butr
+    variants:
+      DFINE-M: {config: configs/models/DFINE-M-AITOD.yml, dataset: aitodv2, reported: []}
+      DEIM-M: {config: configs/models/DEIM-M-AITOD.yml, dataset: aitodv2, reported: []}
+    note: BUTR README 中 D-FINE/DEIM 的数字为 COCO val2017（README.md:65），与 AI-TOD 无关，不登记
+    status: pending
+
+  dq_detr:
+    repo: DQ-DETR
+    env: env-dino（DQ-DETR install.sh：torch 2.4.0 cu124）
+    tier: core
+    role: 小目标专用 DETR（ECCV 2024）
+    variants:
+      R50: {config: config/DQ_5scale.py, dataset: aitodv2, view: dqdetr_aitod,
+            reported: [{metric: AP, value: "30.5", source: "README.md:53"}]}
+    reproduce:
+      train: "bash scripts/DQ.sh <views/dqdetr/aitod>（README.md:35；脚本中 --pretrain_model_path 为占位符，须替换并在 STATUS 记录所用权重）"
+      test: "bash scripts/DQ_eval.sh <dataset> <checkpoint>（README.md:29）"
+    status: pending
+
+  nwd_rka:
+    repo: mmdet-aitod
+    env: env-mmdet2
+    tier: core
+    role: NWD 的提出者实现；本方法用 NWD 代价，必须与之对照
+    variants:
+      faster-r50: {config: mmdet-nwdrka/configs_nwdrka/nwd_rka/aitodv2_faster_r50_nwdrka_1x.py, dataset: aitodv2, view: mmdet_aitod,
+                   reported: [{metric: AP, value: "23.4", source_repo: DQ-DETR, source: "README.md:50",
+                               note: "mmdet-aitod 自身 README 无数字；此为 DQ-DETR README 转载，训练轮数可能不同，仅作参考"}]}
+    status: pending
+
+  rfla:
+    repo: mmdet-rfla
+    env: env-mmdet2-old
+    tier: optional
+    variants:
+      detectors: {config: configs/rfla/aitodv2_detectors_rfla_kld_1x.py, dataset: aitodv2, view: mmdet_aitod,
+                  reported: [{metric: AP, value: "25.7", source: "README.md:60"}]}
+    status: pending
+
+  hs_fpn:
+    repo: HS-FPN
+    env: env-mmdet2
+    tier: extended
+    note: 官方配置读 v1（F5），注册装饰器被注释（F4）；用 configs/baselines/hs_fpn/ 下的派生配置 + custom_imports 在 v2 上重训。无可比的公开数字
+    variants:
+      cascade-r50: {config: config_hsfpn/cascade_rcnn_r50_aitod.py, dataset: aitodv2, reported: []}
+    status: pending
+
+  dyfrdet:
+    repo: DyFrDet
+    env: env-mmdet2-old
+    tier: optional
+    note: 官方配置读 v1（F6）；仓库内有未使用的 v2 数据配置；安装需改 mmcv runner（F8）；无许可证，只运行
+    variants:
+      star-2x: {config: mmdet-dyfrdet/configs/dyfrdet/aitod_detector_dyfrdet_star_2x.py, dataset: aitodv2, view: dyfrdet_aitodv2, reported: []}
+    status: pending
+
+  sfdnet:
+    repo: SFDNet
+    env: env-mmdet3
+    tier: optional
+    note: 配置读 v1（F7）；README 无训练命令代码块
+    variants: {}
+    status: blocked（训练入口未确认）
+
+  rf_detr:
+    repo: rf-detr
+    env: env-rfdetr
+    tier: extended
+    role: 工业界通用实时检测器
+    variants:
+      medium: {config: "Python API RFDETRMedium().train(...)（docs/learn/train/index.md）", config_is_api: true, dataset: aitodv2, view: rfdetr_aitod, reported: []}
+    note: valid 只能指向 test（views.yaml 注释）；报告最后一轮而不是最佳轮，避免用测试集选模型
+    status: pending
+
+  fsdetr:
+    repo: FSDETR
+    env: 待确认
+    tier: optional
+    note: IJCNN 2026（F14）；README 无运行说明，需先读 train.py
+    variants: {}
+    status: blocked（运行方式未确认）
+
+  # ---------------- 其他数据集 ----------------
+  cfinet:
+    repo: CFINet
+    env: env-mmdet2
+    tier: extended
+    variants:
+      faster-r50: {config: configs/cfinet/faster_rcnn_r50_fpn_cfinet_1x.py, dataset: sodad,
+                   reported: [{metric: AP, value: "30.7", source: "README.md:77"}]}
+    reproduce:
+      train: "python ./tools/train.py ${CONFIG_FILE}（README.md:41）"
+      test: "python ./tools/test.py ${CONFIG_FILE} ${WORK_DIR} --eval bbox（README.md:52）"
+    status: pending
+
+  sds_net:
+    repo: SDS-Net
+    env: env-irstd
+    tier: extended
+    note: 输出为分割掩膜；按 D-IR-1 取 8 连通域外接框后用 eval/ 评测，分数取连通域内最大概率（D-EVAL-IR-1）。其公开指标为 mIoU/Pd/Fa，与框 AP 不可比，不登记
+    variants:
+      default: {config: "train.py --dataset_names <名>", config_is_api: true, dataset: sirst, view: irstd_basic, reported: []}
+    status: pending

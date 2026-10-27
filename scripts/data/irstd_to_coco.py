@@ -31,15 +31,18 @@ STRUCT8 = np.ones((3, 3), dtype=int)
 
 
 def mask_to_boxes(mask: np.ndarray, thresh: int = 127):
-    """返回 [(x, y, w, h, 像素数)]，按 (y, x) 排序以保证确定性。"""
+    """返回 [(x, y, w, h, 像素数, (质心列, 质心行))]，按 (y, x) 排序以保证确定性。
+    质心为连通域像素索引坐标的均值，与 skimage regionprops 的 centroid 定义相同（BasicIRSTD 的 Pd 用它）。"""
     lab, n = ndi.label(mask > thresh, structure=STRUCT8)
     out = []
     for k, sl in enumerate(ndi.find_objects(lab), start=1):
         if sl is None:
             continue
         ys, xs = sl
-        npx = int((lab[sl] == k).sum())
-        out.append((xs.start, ys.start, xs.stop - xs.start, ys.stop - ys.start, npx))
+        rr, cc = np.nonzero(lab[sl] == k)
+        npx = int(rr.size)
+        cen = (float(cc.mean() + xs.start), float(rr.mean() + ys.start))
+        out.append((xs.start, ys.start, xs.stop - xs.start, ys.stop - ys.start, npx, cen))
     return sorted(out, key=lambda b: (b[1], b[0]))
 
 
@@ -69,9 +72,10 @@ def convert(root, images, masks, split_file, mask_suffix, img_ext, thresh, name,
         if not vals <= {0, 255}:
             warns.append(f"{stem}: 掩膜取值不是 {{0,255}}：{sorted(vals)[:6]}")
         imgs.append({"id": iid, "file_name": stem + img_ext, "width": w, "height": h})
-        for x, y, bw, bh, npx in mask_to_boxes(m, thresh):
+        for x, y, bw, bh, npx, cen in mask_to_boxes(m, thresh):
             anns.append({"id": aid, "image_id": iid, "category_id": 1, "bbox": [x, y, bw, bh],
-                         "area": bw * bh, "mask_area": npx, "iscrowd": 0})
+                         "area": bw * bh, "mask_area": npx, "centroid": [round(cen[0], 4), round(cen[1], 4)],
+                         "iscrowd": 0})
             aid += 1
     coco = {"info": {"description": f"{name} 由掩膜按 8 连通域转换（D-IR-1~4）", "source_split": split_file,
                      "resized_masks": resized},

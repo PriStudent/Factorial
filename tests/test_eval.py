@@ -1,0 +1,240 @@
+"""统一评测器的测试。可直接 `python tests/test_eval.py`。
+
+核心测试：把官方 cocoeval.py 原文件（cocodataset/cocoapi 与 jwwangchn/cocoapi-aitod）当作“真值实现”加载，
+只把它依赖的 C 扩展 mask.iou 换成 eval.np_cocoeval.box_iou（box_iou 本身另有手算测试），
+然后在随机生成的、含 crowd / 重复检测 / 同分 / 跨尺寸档的数据上逐元素比较 precision 与 recall。
+原文件位置：环境变量 COCOAPI_DIR、COCOAPI_AITOD_DIR（克隆根目录）；找不到则跳过该项（会显示 SKIP）。
+"""
+import importlib.util
+import os
+import sys
+import types
+
+import numpy as np
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys.path.insert(0, ROOT)
+
+from eval import extras, np_cocoeval as ne  # noqa: E402
+
+SKIPPED = []
+
+
+# ---------------- box_iou 手算 ----------------
+def test_box_iou_hand():
+    d = [[0, 0, 2, 2], [1, 1, 2, 2]]
+    g = [[0, 0, 2, 2], [1, 0, 2, 2]]
+    iou = ne.box_iou(d, g, [0, 1])
+    assert np.isclose(iou[0, 0], 1.0)
+    assert np.isclose(iou[1, 0], 1 / 7)          # 交 1，并 4+4-1
+    assert np.isclose(iou[0, 1], 2 / 4)          # crowd：交 2 / 检测面积 4
+    assert np.isclose(iou[1, 1], 2 / 4)
+
+
+# ---------------- 随机数据 ----------------
+def make_data(seed, n_img=12, cats=(1, 2, 3), small=True):
+    rng = np.random.default_rng(seed)
+    images = [{"id": i + 1, "file_name": f"{i}.png", "width": 200, "height": 200} for i in range(n_img)]
+    anns, dets = [], []
+    for im in images:
+        for _ in range(rng.integers(0, 9)):
+            s = rng.uniform(2, 40) if small else rng.uniform(5, 150)
+            w, h = s * rng.uniform(.6, 1.4), s * rng.uniform(.6, 1.4)
+            x, y = rng.uniform(0, 150, 2)
+            c = int(rng.choice(cats))
+            crowd = int(rng.random() < .1)
+            anns.append({"id": len(anns) + 1, "image_id": im["id"], "category_id": c, "bbox": [x, y, w, h],
+                         "area": w * h * rng.uniform(.7, 1.0), "iscrowd": crowd})
+            for _ in range(rng.integers(0, 3)):       # 0–2 个抖动检测（含重复检测）
+                j = rng.normal(0, .15 * s, 4)
+                dets.append({"image_id": im["id"], "category_id": c if rng.random() < .9 else int(rng.choice(cats)),
+                             "bbox": [x + j[0], y + j[1], max(.5, w + j[2]), max(.5, h + j[3])],
+                             "score": float(np.round(rng.random(), 1))})      # 四舍五入制造同分
+        for _ in range(rng.integers(0, 4)):            # 纯背景误检
+            x, y = rng.uniform(0, 180, 2)
+            dets.append({"image_id": im["id"], "category_id": int(rng.choice(cats)),
+                         "bbox": [x, y, rng.uniform(2, 20), rng.uniform(2, 20)], "score": float(rng.random())})
+    gt = {"images": images, "annotations": anns, "categories": [{"id": c, "name": str(c)} for c in cats]}
+    return gt, dets
+
+
+# ---------------- 加载官方 cocoeval.py ----------------
+def load_reference(pkg_dir, name):
+    mask = types.ModuleType(f"{name}.mask")
+
+    def iou(d, g, iscrowd):
+        return ne.box_iou(d, g, iscrowd) if len(d) and len(g) else []
+    mask.iou = iou
+    pkg = types.ModuleType(name)
+    pkg.__path__ = [pkg_dir]
+    sys.modules[name], sys.modules[f"{name}.mask"] = pkg, mask
+    mods = {}
+    for sub in ("coco", "cocoeval"):
+        spec = importlib.util.spec_from_file_location(f"{name}.{sub}", os.path.join(pkg_dir, f"{sub}.py"))
+        m = importlib.util.module_from_spec(spec)
+        sys.modules[f"{name}.{sub}"] = m
+        spec.loader.exec_module(m)
+        mods[sub] = m
+    return mods["coco"].COCO, mods["cocoeval"].COCOeval
+
+
+def run_reference(COCO, COCOeval, gt, dets, params):
+    import contextlib
+    import copy
+    import io
+    if not hasattr(np, "float"):       # 原文件使用已移除的 np.float（= 内置 float），仅为能运行而补回，不改变语义
+        np.float = float
+    with contextlib.redirect_stdout(io.StringIO()):
+        cg = COCO()
+        cg.dataset = copy.deepcopy(gt)
+        cg.createIndex()
+        cd = cg.loadRes(copy.deepcopy(dets))
+        E = COCOeval(cg, cd, "bbox")
+        E.params.maxDets = list(params.maxDets)
+        E.params.areaRng = list(params.areaRng)
+        E.params.areaRngLbl = list(params.areaRngLbl)
+        E.evaluate()
+        E.accumulate()
+    return E.eval["precision"], E.eval["recall"]
+
+
+def _compare(env, sub, name, params_fn, small):
+    base = os.environ.get(env)
+    pkg = os.path.join(base, sub) if base else None
+    if not pkg or not os.path.exists(os.path.join(pkg, "cocoeval.py")):
+        SKIPPED.append(f"{name}（未设置 {env}）")
+        return
+    COCO, COCOeval = load_reference(pkg, name)
+    for seed in range(6):
+        gt, dets = make_data(seed, small=small)
+        p = params_fn()
+        P_ref, R_ref = run_reference(COCO, COCOeval, gt, dets, p)
+        acc = ne.COCOEvalNP(gt, dets, params_fn()).evaluate().accumulate()
+        assert P_ref.shape == acc["precision"].shape, (P_ref.shape, acc["precision"].shape)
+        assert np.allclose(P_ref, acc["precision"], atol=1e-12), f"{name} seed {seed} precision 不一致"
+        assert np.allclose(R_ref, acc["recall"], atol=1e-12), f"{name} seed {seed} recall 不一致"
+
+
+def test_matches_official_cocoapi():
+    _compare("COCOAPI_DIR", "PythonAPI/pycocotools", "ref_cocoapi", ne.Params, small=False)
+
+
+def test_matches_official_cocoapi_aitod_params():
+    _compare("COCOAPI_AITOD_DIR", "aitodpycocotools/aitodpycocotools", "ref_aitod", ne.params_aitod, small=True)
+
+
+def test_visdrone_params_vs_cocoapi():
+    _compare("COCOAPI_DIR", "PythonAPI/pycocotools", "ref_cocoapi_vis", ne.params_visdrone, small=False)
+
+
+def test_break_rule_hand():
+    # 随机数据几乎触发不到的规则：检测已匹配到非忽略 gt 后，遇到 IoU 更高的忽略（crowd）gt 应停止，而不是改配给它
+    gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "a"}],
+          "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [0, 0, 10, 10], "area": 100, "iscrowd": 0},
+                          {"id": 2, "image_id": 1, "category_id": 1, "bbox": [0, 0, 10, 6], "area": 60, "iscrowd": 1}]}
+    dets = [{"image_id": 1, "category_id": 1, "bbox": [0, 0, 10, 6], "score": .9}]   # 与 A 的 IoU 0.6，与 crowd 的 IoF 1.0
+    s = ne.COCOEvalNP(gt, dets).evaluate().summarize()
+    assert abs(s["AP50"] - 1.0) < 1e-9, s
+    base = os.environ.get("COCOAPI_DIR")
+    if base and os.path.exists(os.path.join(base, "PythonAPI/pycocotools/cocoeval.py")):
+        COCO, COCOeval = load_reference(os.path.join(base, "PythonAPI/pycocotools"), "ref_cocoapi_hand")
+        P, R = run_reference(COCO, COCOeval, gt, dets, ne.Params())
+        assert np.allclose(P, ne.COCOEvalNP(gt, dets).evaluate().accumulate()["precision"])
+
+
+# ---------------- 不依赖外部实现的性质测试 ----------------
+def test_perfect_detections_give_ap_1():
+    gt, _ = make_data(3)
+    gt["annotations"] = [dict(a, iscrowd=0) for a in gt["annotations"]]
+    dets = [{"image_id": a["image_id"], "category_id": a["category_id"], "bbox": a["bbox"], "score": 1.0}
+            for a in gt["annotations"]]
+    s = ne.COCOEvalNP(gt, dets).evaluate().summarize()
+    assert abs(s["AP"] - 1.0) < 1e-9 and abs(s["AP50"] - 1.0) < 1e-9, s
+
+
+def test_unknown_image_rejected():
+    gt, dets = make_data(0)
+    try:
+        ne.COCOEvalNP(gt, dets + [{"image_id": 999, "category_id": 1, "bbox": [0, 0, 1, 1], "score": .5}])
+        raise AssertionError("应拒绝未知 image_id")
+    except ValueError:
+        pass
+
+
+# ---------------- 附加指标 ----------------
+def test_ignore_filter_matches_dome_definition():
+    # Dome：IoF = 交集 / 检测面积（检测面积 clamp ≥ 1e-6），阈值 ≥ 0.5 即删除（F20）
+    gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "a"}],
+          "annotations": [{"id": 1, "image_id": 1, "category_id": 0, "bbox": [0, 0, 10, 10], "area": 100, "iscrowd": 1, "ignore": 1},
+                          {"id": 2, "image_id": 1, "category_id": 1, "bbox": [50, 50, 5, 5], "area": 25, "iscrowd": 0}]}
+    dets = [{"image_id": 1, "category_id": 1, "bbox": [5, 0, 10, 10], "score": .9},     # IoF 0.5 → 删除
+            {"image_id": 1, "category_id": 1, "bbox": [6, 0, 10, 10], "score": .8},     # IoF 0.4 → 保留
+            {"image_id": 1, "category_id": 1, "bbox": [50, 50, 5, 5], "score": .7}]
+    kept = extras.filter_ignore_regions(gt, dets, 0.5)
+    assert [d["score"] for d in kept] == [.8, .7], kept
+
+
+def test_localization_records_and_hit_curve():
+    gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "a"}],
+          "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 8, 8], "area": 64, "iscrowd": 0}]}
+    dets = [{"image_id": 1, "category_id": 1, "bbox": [11, 10, 8, 8], "score": .9}]
+    E = ne.COCOEvalNP(gt, dets, ne.params_aitod()).evaluate()
+    rec = extras.localization_records(E, iou_match=0.1)
+    assert len(rec) == 1 and np.isclose(rec[0]["iou"], 56 / 72) and rec[0]["size_bin"] == "tiny"
+    assert np.isclose(rec[0]["dx"], 1.0) and np.isclose(rec[0]["dy"], 0) and np.isclose(rec[0]["dlogw"], 0)
+    curve = extras.hit_curve(rec, n_gt={"tiny": 1}, thrs=[0.5, 0.75, 0.8])
+    assert curve["tiny"] == [1.0, 1.0, 0.0], curve
+
+
+def test_error_breakdown_counts():
+    gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "a"}],
+          "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 8, 8], "area": 64, "iscrowd": 0}]}
+    dets = [{"image_id": 1, "category_id": 1, "bbox": [10, 10, 8, 8], "score": .9},     # 正确
+            {"image_id": 1, "category_id": 1, "bbox": [10, 10, 8, 8], "score": .8},     # 重复
+            {"image_id": 1, "category_id": 1, "bbox": [14, 10, 8, 8], "score": .7},     # IoU 1/3 < 0.5 → 定位错误
+            {"image_id": 1, "category_id": 1, "bbox": [100, 100, 5, 5], "score": .6}]   # 背景
+    b = extras.error_breakdown(gt, dets, score_thr=0.5)
+    assert b == {"tp": 1, "duplicate": 1, "localization": 1, "background": 1, "missed": 0}, b
+
+
+def test_paired_bootstrap_sign():
+    gt, dets = make_data(5, n_img=30)
+    good = ne.COCOEvalNP(gt, dets).evaluate()
+    worse = ne.COCOEvalNP(gt, [dict(d, score=d["score"] * (0.3 if i % 2 else 1)) for i, d in enumerate(dets)]
+                          + [{"image_id": im["id"], "category_id": 1, "bbox": [0, 0, 30, 30], "score": .99}
+                             for im in gt["images"]]).evaluate()
+    r = extras.paired_bootstrap(good, worse, metric="AP", n_boot=60, seed=0)
+    assert r["delta"] > 0 and r["ci95"][0] <= r["delta"] <= r["ci95"][1], r
+    same = extras.paired_bootstrap(good, good, metric="AP", n_boot=20, seed=0)
+    assert same["delta"] == 0 and same["ci95"] == [0.0, 0.0], same
+
+
+def test_ir_pd_rule():
+    gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "t"}],
+          "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "area": 9, "iscrowd": 0,
+                           "centroid": [11.0, 11.0]},
+                          {"id": 2, "image_id": 1, "category_id": 1, "bbox": [40, 40, 1, 1], "area": 1, "iscrowd": 0,
+                           "centroid": [40.0, 40.0]}]}
+    # 框中心（索引坐标）= x + w/2 - 0.5：第 1 个检测中心 (11, 11) 距 0；第 2 个 (43,40) 距 3 → 不算（严格 < 3）
+    dets = [{"image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "score": .9},
+            {"image_id": 1, "category_id": 1, "bbox": [43, 40, 1, 1], "score": .8},
+            {"image_id": 1, "category_id": 1, "bbox": [90, 90, 2, 2], "score": .7}]
+    r = extras.ir_pd(gt, dets, score_thr=0.5)
+    assert r == {"Pd": 0.5, "targets": 2, "detected": 1, "false_per_image": 2.0}, r
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for f in fns:
+        n0 = len(SKIPPED)
+        try:
+            f()
+            print(("SKIP " if len(SKIPPED) > n0 else "PASS ") + f.__name__)
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL {f.__name__}: {e}")
+    for s in SKIPPED:
+        print("SKIP", s)
+    print(f"\n{len(fns) - failed}/{len(fns)} 通过（含跳过 {len(SKIPPED)} 项）")
+    sys.exit(1 if failed else 0)

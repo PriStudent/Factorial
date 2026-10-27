@@ -59,13 +59,15 @@ def main():
         imgs = (spec.get("layout") or {}).get("images") or {}
         if not anns:
             continue
+        derived = (spec.get("layout") or {}).get("derived_ann") or {}   # 如留出集：锁定但不计入总数
         stats = {}
-        for split, rel in anns.items():
+        for split, rel in list(anns.items()) + list(derived.items()):
             path = os.path.join(root, rel)
             if not os.path.exists(path):
                 (fails if a.strict else warns).append(f"[{name}/{split}] 未下载：{path}")
                 continue
-            st = coco_stats(path, os.path.join(root, imgs[split]) if split in imgs else None)
+            img_key = split if split in imgs else (derived.get(split) and "trainval")
+            st = coco_stats(path, os.path.join(root, imgs[img_key]) if img_key in imgs else None)
             if st["missing_image_files"]:
                 fails.append(f"[{name}/{split}] 标注引用的图像缺失 {st['missing_image_files']} 个")
             stats[split] = st
@@ -73,8 +75,9 @@ def main():
             continue
         # 与公开数字比对
         exp = spec.get("expected") or {}
-        total = sum(s["images"] for s in stats.values())
-        if "total_images" in exp and len(stats) == len(anns) and spec.get("check_total", True):
+        main_stats = {k: v for k, v in stats.items() if k in anns}
+        total = sum(s["images"] for s in main_stats.values())
+        if "total_images" in exp and len(main_stats) == len(anns) and spec.get("check_total", True):
             e = exp["total_images"]
             if "conflict" in e:
                 warns.append(f"[{name}] 公开数字互相矛盾 {[c['value'] for c in e['conflict']]}，实测 {total}，请在 STATUS 中记录")

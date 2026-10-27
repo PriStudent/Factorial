@@ -18,6 +18,12 @@ PY="${PYTHON:-$(command -v python >/dev/null && echo python || echo python3)}"
 need() { for p in "$@"; do [ -e "$p" ] || { echo "FAIL 缺少：$p（见 docs/data/DATA_PROTOCOL.md 第 2 节）"; exit 1; }; done; }
 lnr() { mkdir -p "$(dirname "$2")"; ln -sfnr "$1" "$2"; }
 
+holdout() {   # D-AITOD-3：训练中的验证用留出集（frac 0.05，seed 0），不用 test
+  local A="$D/coco/$1/annotations"
+  "$PY" scripts/data/make_holdout.py --ann "$A/trainval.json" --frac "${HOLDOUT_FRAC:-0.05}" --seed 0 \
+      --out-train "$A/train_sub.json" --out-holdout "$A/holdout.json"
+}
+
 aitodv2() {
   : "${AITODV2_TRAINVAL_JSON:?请设置 AITODV2_TRAINVAL_JSON=下载的 v2 trainval 标注路径（如 $D/raw/aitodv2_ann/small_trainval_v2_2.0.json）}"
   : "${AITODV2_TEST_JSON:?请设置 AITODV2_TEST_JSON=下载的 v2 test 标注路径}"
@@ -26,24 +32,27 @@ aitodv2() {
   lnr "$D/raw/aitod/images/test"     "$D/coco/aitodv2/images/test"
   lnr "$AITODV2_TRAINVAL_JSON" "$D/coco/aitodv2/annotations/trainval.json"
   lnr "$AITODV2_TEST_JSON"     "$D/coco/aitodv2/annotations/test.json"
+  holdout aitodv2
 }
 
 visdrone() {
   local R="$D/raw/visdrone" O="$D/coco/visdrone/annotations" W="$D/work/visdrone"
   need "$R/VisDrone2019-DET-train" "$R/VisDrone2019-DET-val" "$R/VisDrone2019-DET-test-dev"
   mkdir -p "$O" "$W"
-  # D-VIS-1：clean 为统一评测协议（所有方法同一份标注）；dome 协议另存，仅用于复现 Dome-DETR 的公开数字
-  for proto in clean dome; do
+  # D-VIS-1：dome 协议（保留类别 0 忽略区域，iscrowd=1）为规范标注，统一评测在其上做忽略区域过滤；
+  #          clean 协议（丢弃忽略区域）另存为 *_clean.json，供 BUTR 等基线训练/复现
+  for proto in dome clean; do
     for sp in train val test-dev; do
       "$PY" scripts/data/visdrone_to_coco.py --split-dir "$R/VisDrone2019-DET-$sp" --protocol $proto --out "$W/${sp}_$proto.json"
     done
-    suf=$([ $proto = clean ] && echo "" || echo "_$proto")
+    suf=$([ $proto = dome ] && echo "" || echo "_$proto")
     "$PY" scripts/data/merge_coco.py --inputs "$W/train_$proto.json" "$W/val_$proto.json" --out "$O/trainval$suf.json"
     cp "$W/test-dev_$proto.json" "$O/test$suf.json"
   done
   "$PY" scripts/data/link_images.py --srcs "$R/VisDrone2019-DET-train/images" "$R/VisDrone2019-DET-val/images" \
       --dst "$D/coco/visdrone/images/trainval"
   lnr "$R/VisDrone2019-DET-test-dev/images" "$D/coco/visdrone/images/test"
+  holdout visdrone
 }
 
 sodad() {

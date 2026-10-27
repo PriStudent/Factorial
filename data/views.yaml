@@ -23,7 +23,7 @@ views:
       - {type: file, dst: VisDrone2019-DET_trainval_coco.json,       src: coco/visdrone/annotations/trainval.json}
       - {type: file, dst: VisDrone2019-DET_test_coco_moderate.json,  src: coco/visdrone/annotations/test.json}
 
-  mmdet_aitod:              # mmdet-aitod configs_nwdrka/_base_/datasets/aitodv2_detection.py:2,35-45
+  mmdet_aitod:              # mmdet-aitod mmdet-nwdrka/configs_nwdrka/_base_/datasets/aitodv2_detection.py:2,35-45
     root: views/mmdet_aitod/AI-TODv2
     links:
       - {type: dir,  dst: trainval, src: coco/aitodv2/images/trainval}

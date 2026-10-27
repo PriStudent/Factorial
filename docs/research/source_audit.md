@@ -25,7 +25,7 @@
 | F16 | SIRST 作者要求不要称其为 NUAA-SIRST | sirst@9ad1a3f:README.md | 本项目称 SIRST（文献中常称 NUAA-SIRST） |
 | F17 | AI-TOD：8 类、700,621 个实例、28,036 张图；完整数据需用 xView 训练集 + AI-TOD_wo_xview 经官方工具合成 | AI-TOD@7f56cb6:README.md | 写入数据清单 |
 | F19 | SIRST 每个 XML 文件只有 1 个框，是图中全部目标的外接框（427 个文件均为 1 个 object）；69 张图的掩膜有多个 8 连通域（如 Misc_121 有 6 个目标被一个 XML 框包住）。另有 1 张图（Misc_111）掩膜尺寸与图像不一致 | 本项目在 sirst@9ad1a3f 的 images.zip / masks.zip 上实测（scripts/data/irstd_to_coco.py） | 不使用 XML 框；以掩膜连通域为目标（与 BasicIRSTD 的目标定义一致）；Misc_111 按 D-IR-4 处理 |
-| F18 | mmdet-aitod 的 AI-TOD-v2 标注文件名为 `small_trainval_v2_2.0.json` / `small_test_v2_2.0.json`；Dome-DETR/BUTR/DQ-DETR 用 `aitodv2_trainval.json` / `aitodv2_test.json` | mmdet-aitod@e3e5671:configs_nwdrka/_base_/datasets/aitodv2_detection.py:35-45；DQ-DETR@c524679:datasets/coco.py:630-633 | 本项目只保存一份规范文件，用链接满足各仓库的命名，并用哈希核对两者为同一内容 |
+| F18 | mmdet-aitod 的 AI-TOD-v2 标注文件名为 `small_trainval_v2_2.0.json` / `small_test_v2_2.0.json`；Dome-DETR/BUTR/DQ-DETR 用 `aitodv2_trainval.json` / `aitodv2_test.json` | mmdet-aitod@e3e5671:mmdet-nwdrka/configs_nwdrka/_base_/datasets/aitodv2_detection.py:35-45；DQ-DETR@c524679:datasets/coco.py:630-633 | 本项目只保存一份规范文件，用链接满足各仓库的命名，并用哈希核对两者为同一内容 |
 
 ## B. 各仓库的官方命令（逐字转录，出处见行号）
 
@@ -56,3 +56,13 @@
 | NUDT-SIRST | 百度网盘（提取码 nudt）；1:1 划分文件在 DNANet 仓库 dataset/NUDT-SIRST/50_50/ | 图像 + 掩膜 png，256×256，合成数据 | DNANet README:21,50 |
 | IRSTD-1k | Google Drive / 139 云盘 | 图像 + 掩膜 | ISNet README |
 | 三个红外集合的统一布局 | BasicIRSTD 提供打包下载 | `images/`、`masks/`、`img_idx/train_<名>.txt`、`img_idx/test_<名>.txt` | BasicIRSTD README:50-79 |
+
+## D. 评测协议补充（2026-10-27，读 Dome-DETR@2dde3bc 源码）
+
+| 编号 | 发现 | 出处 | 处理 |
+| --- | --- | --- | --- |
+| F20 | Dome-DETR 的 VisDrone 评测器先删除与忽略区域（category_id 0 / iscrowd / ignore）IoF ≥ 0.5 的检测，再评测；maxDets = [1,10,100,500]，areaRng 为 COCO 标准三档 | src/data/dataset/coco_eval_visdrone.py:27-34,134,222-226,252-269,338-352 | 统一评测采用同一规则（D-VIS-1）；`eval/evaluate.py` 复现并测试 |
+| F21 | Dome-DETR 的 AI-TOD 配置使用 `AitodCocoEvaluator`（coco_eval_aitod.py），它**不**设置 areaRng/maxDets，用 `faster_coco_eval_aitod.COCOeval_faster` 的默认值；另一个类 `AitodCOCOeval_faster`（coco_eval_aitod_faster.py:28）写明 areaRng 为 all/0–8/8–16/16–32/32+、maxDets [1,100,1500]，但官方配置未用它 | configs/dataset/aitod_detection.yml:4；src/data/dataset/coco_eval_aitod.py:24-37；coco_eval_aitod_faster.py:23-29 | 库默认值须在 GPU 环境运行时读取确认（Q-EVAL-2） |
+| F22 | `YAMLConfig.evaluator` 只接受白名单中的 evaluator 类型名，其他名字直接 NotImplementedError；`create` 用 `getattr(cfg["_pymodule"], 类型名)` 取类 | src/core/yaml_config.py:126-133；src/core/workspace.py:119 | 导出预测的评测器必须以 `AitodCocoEvaluator` 之名、`force=True` 注册，并在本项目模块中以同名属性暴露（geophys/adapters/dome_detr/export_eval.py） |
+| F23 | `register(name=..., force=True)` 允许覆盖已注册的同名组件；类被登记为 schema，`_pymodule` 指向定义它的模块 | src/core/workspace.py:15-52,57-70 | 同上 |
+| F24 | Dome-DETR 训练循环在 `epoch == stop_epoch` 时重新加载 `best_stg1.pth`（验证集 AP 最好的权重）继续训练；最好权重按验证集 AP 保存为 best_stg1/best_stg2。官方 AI-TOD/VisDrone 配置的验证集就是 test，因此**测试集信息进入了训练过程**，公开数字属于“测试集参与选模”的协议 | Dome-DETR@2dde3bc:src/solver/det_solver.py:70-73,143-151；configs/dataset/aitod_detection.yml:31-32 | D-AITOD-3：受控对比中训练期验证一律用 trainval 留出集；官方协议只用于复现公开数字，且结果标注“官方协议（测试集参与选模）” |

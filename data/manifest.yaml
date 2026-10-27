@@ -21,6 +21,7 @@ datasets:
     layout:
       ann: {trainval: coco/aitodv2/annotations/trainval.json, test: coco/aitodv2/annotations/test.json}
       images: {trainval: coco/aitodv2/images/trainval, test: coco/aitodv2/images/test}
+      derived_ann: {train_sub: coco/aitodv2/annotations/train_sub.json, holdout: coco/aitodv2/annotations/holdout.json}   # D-AITOD-3，图像在 trainval
     expected:
       total_images: {value: 28036, source: "AI-TOD@7f56cb6:README.md（AI-TOD 全部图像；v2 只改标注）"}
       num_classes: {value: 8, source: "AI-TOD@7f56cb6:README.md"}
@@ -32,10 +33,11 @@ datasets:
     role: 泛化验证
     source: {repo: "https://github.com/VisDrone/VisDrone-Dataset（Task 1: Object Detection in Images）"}
     prepare: bash scripts/data/prepare.sh visdrone
-    protocol: "D-VIS-1（docs/data/DATA_PROTOCOL.md）：trainval = train + val；test = test-dev；统一评测用 clean 协议，dome 协议另存为 *_dome.json"
+    protocol: "D-VIS-1（docs/data/DATA_PROTOCOL.md）：trainval = train + val；test = test-dev；规范标注为 dome 协议（含忽略区域），clean 协议另存为 *_clean.json"
     layout:
       ann: {trainval: coco/visdrone/annotations/trainval.json, test: coco/visdrone/annotations/test.json}
       images: {trainval: coco/visdrone/images/trainval, test: coco/visdrone/images/test}
+      derived_ann: {train_sub: coco/visdrone/annotations/train_sub.json, holdout: coco/visdrone/annotations/holdout.json}
     expected:
       train_images: {value: 6471, source: "Ultralytics VisDrone 文档"}
       val_images: {value: 548, source: "同上"}

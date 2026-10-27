@@ -20,6 +20,11 @@ step "3. 第三方提取清单（文件/锚点/行号）"    "$PY" scripts/verif
 step "4. 第三方仓库未被改动且在锁定提交"      "$PY" scripts/verify_third_party.py
 step "5. 数据（存在性/公开数字/锁文件）"      "$PY" scripts/verify_data.py
 step "6. 论断台账（每个数字都有证据）"        "$PY" scripts/check_claims.py
+step "7. 数据转换脚本（含与官方脚本比对）"    "$PY" tests/test_data.py
+step "8. 统一评测器（与官方 cocoeval 逐元素比对）" "$PY" tests/test_eval.py
+step "9. 启动器与命令生成器"                  "$PY" tests/test_launch.py
+step "10. 基线登记表（配置存在、公开数字逐行核对）" "$PY" scripts/verify_baselines.py
+step "11. 基线数据视图（链接不悬空）"          "$PY" scripts/data/make_views.py --check --present-only
 
 echo
 if [ $status -ne 0 ]; then

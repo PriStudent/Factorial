@@ -1,0 +1,79 @@
+"""启动器与命令生成器的测试（不需要 PyTorch：只测参数解析与命令内容）。"""
+import os
+import sys
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import launch_detr  # noqa: E402
+import make_cmd  # noqa: E402
+
+CFG = "configs/dome/Dome-M-AITOD-nwdcost.yml"
+
+
+def build(args):
+    import argparse
+    ap = argparse.ArgumentParser()
+    for k in ("--family", "--config", "--dataset", "--mode", "--run-dir", "--ckpt"):
+        ap.add_argument(k)
+    ap.add_argument("--protocol", default="controlled")
+    ap.add_argument("--seed", type=int)
+    ap.add_argument("--ngpu", type=int, default=1)
+    ap.add_argument("--epochs", type=int)
+    ap.add_argument("--port-offset", type=int, default=0)
+    ap.add_argument("-u", "--update", nargs="*")
+    return make_cmd.build(ap.parse_args(args), "/data")
+
+
+def test_controlled_train_uses_holdout_not_test():
+    c = build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "train", "--seed", "2", "--run-dir", "/r"])
+    s = " ".join(c)
+    assert "train_sub.json" in s and "holdout.json" in s and "test.json" not in s, s     # D-AITOD-3
+    assert "--master_port=29502" in s and "--output-dir /r/ckpt" in s
+    assert "GEOPHYS_PRED_OUT" not in s
+
+
+def test_official_train_uses_test_as_val():
+    s = " ".join(build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "train", "--seed", "0",
+                        "--protocol", "official", "--run-dir", "/r"]))
+    assert "annotations/trainval.json" in s and "annotations/test.json" in s
+
+
+def test_test_mode_exports_and_visdrone_evaluator():
+    c = build(["--family", "dome", "--config", CFG, "--dataset", "visdrone", "--mode", "test", "--seed", "0",
+               "--ckpt", "x.pth", "--run-dir", "/r"])
+    assert c[:2] == ["env", "GEOPHYS_PRED_OUT=/r/predictions_test.json"]
+    s = " ".join(c)
+    assert "--test-only -r x.pth" in s and "evaluator.type=VisdroneCocoEvaluator" in s and "train_dataloader" not in s
+
+
+def test_butr_visdrone_refused():
+    try:
+        build(["--family", "butr", "--config", CFG, "--dataset", "visdrone", "--mode", "train", "--seed", "0", "--run-dir", "/r"])
+        raise AssertionError("应拒绝 BUTR × VisDrone（D-VIS-2）")
+    except SystemExit:
+        pass
+
+
+def test_launcher_parse():
+    assert launch_detr.parse(["--repo", "dome", "--", "-c", "a.yml", "--seed", "0"]) == ("dome", ["-c", "a.yml", "--seed", "0"])
+    for bad in (["--repo", "dome", "-c", "a.yml"], ["--repo", "dome", "--", "--seed", "0"]):
+        try:
+            launch_detr.parse(bad)
+            raise AssertionError(f"应拒绝 {bad}")
+        except SystemExit:
+            pass
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for f in fns:
+        try:
+            f()
+            print("PASS", f.__name__)
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL {f.__name__}: {e!r}")
+    print(f"\n{len(fns) - failed}/{len(fns)} 通过")
+    sys.exit(1 if failed else 0)

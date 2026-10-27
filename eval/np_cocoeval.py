@@ -1,0 +1,215 @@
+"""COCO 风格框评测的 NumPy 参考实现（不依赖 pycocotools / faster_coco_eval）。
+
+用途：
+  1. 在任何环境都能评测、能写单元测试；
+  2. 与 GPU 环境中的 faster_coco_eval(_aitod) 互相核对（两套独立实现必须一致，DATA_PROTOCOL 第 6 节）；
+  3. 逐图缓存匹配结果，使配对自助法（重采样图像）只需重做累积，不必重做匹配。
+
+语义逐条对应 cocodataset/cocoapi@8c9bcc3:PythonAPI/pycocotools/cocoeval.py 与
+jwwangchn/cocoapi-aitod@44a230a:aitodpycocotools/aitodpycocotools/cocoeval.py（两者的 evaluateImg/accumulate 相同）：
+  - gt 的 ignore 只由 iscrowd 决定（_prepare 中 `gt['ignore'] = 'iscrowd' in gt and gt['iscrowd']`，原文 115 行）
+  - gt 面积用标注的 area 字段；检测面积用 w*h（loadRes）
+  - 检测按分数降序（稳定排序）截断到 maxDets[-1]；与 crowd gt 的 IoU = 交集 / 检测面积
+  - 贪心匹配：初始阈值 min(t, 1-1e-10)；已匹配的非 crowd gt 跳过；已有非忽略匹配时遇到忽略 gt 停止
+  - 未匹配且面积超出范围的检测被忽略
+  - 101 点插值精度，precision 从右向左取最大，searchsorted(side='left')
+tests/test_eval.py 直接加载上述两份原始 cocoeval.py（仅把 C 扩展 mask.iou 换成本文件的 box_iou）逐元素比对。
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+import numpy as np
+
+
+@dataclass
+class Params:
+    iouThrs: np.ndarray = field(default_factory=lambda: np.linspace(.5, 0.95, int(np.round((0.95 - .5) / .05)) + 1, endpoint=True))
+    recThrs: np.ndarray = field(default_factory=lambda: np.linspace(.0, 1.00, int(np.round((1.00 - .0) / .01)) + 1, endpoint=True))
+    maxDets: list = field(default_factory=lambda: [1, 10, 100])
+    areaRng: list = field(default_factory=lambda: [[0 ** 2, 1e5 ** 2], [0 ** 2, 32 ** 2], [32 ** 2, 96 ** 2], [96 ** 2, 1e5 ** 2]])
+    areaRngLbl: list = field(default_factory=lambda: ["all", "small", "medium", "large"])
+
+
+def params_aitod():
+    """cocoapi-aitod@44a230a cocoeval.py:688-691 的默认参数（AI-TOD 官方评测）。"""
+    return Params(maxDets=[1, 100, 1500],
+                  areaRng=[[0 ** 2, 1e5 ** 2], [0 ** 2, 8 ** 2], [8 ** 2, 16 ** 2], [16 ** 2, 32 ** 2], [32 ** 2, 1e5 ** 2]],
+                  areaRngLbl=["all", "verytiny", "tiny", "small", "medium"])
+
+
+def params_visdrone():
+    """Dome-DETR@2dde3bc src/data/dataset/coco_eval_visdrone.py:27-34（F20）。"""
+    return Params(maxDets=[1, 10, 100, 500])
+
+
+def box_iou(d, g, iscrowd):
+    """d: (D,4) xywh, g: (G,4) xywh, iscrowd: (G,) → (D,G)。与 pycocotools maskUtils.iou 对框的定义相同。"""
+    d = np.asarray(d, float).reshape(-1, 4)
+    g = np.asarray(g, float).reshape(-1, 4)
+    if len(d) == 0 or len(g) == 0:
+        return np.zeros((len(d), len(g)))
+    iscrowd = np.asarray(iscrowd, bool).reshape(-1)
+    dx2, dy2 = d[:, 0] + d[:, 2], d[:, 1] + d[:, 3]
+    gx2, gy2 = g[:, 0] + g[:, 2], g[:, 1] + g[:, 3]
+    iw = np.minimum(dx2[:, None], gx2[None]) - np.maximum(d[:, None, 0], g[None, :, 0])
+    ih = np.minimum(dy2[:, None], gy2[None]) - np.maximum(d[:, None, 1], g[None, :, 1])
+    inter = np.clip(iw, 0, None) * np.clip(ih, 0, None)
+    ad = (d[:, 2] * d[:, 3])[:, None]
+    ag = (g[:, 2] * g[:, 3])[None]
+    union = np.where(iscrowd[None], ad, ad + ag - inter)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        out = np.where(union > 0, inter / union, 0.0)
+    return out
+
+
+class COCOEvalNP:
+    """gt: COCO 字典；dets: [{image_id, category_id, bbox(xywh), score}]。"""
+
+    def __init__(self, gt: dict, dets: list, params: Params | None = None):
+        self.p = params or Params()
+        self.p.maxDets = sorted(self.p.maxDets)
+        self.img_ids = sorted(im["id"] for im in gt["images"])
+        self.cat_ids = sorted(c["id"] for c in gt["categories"])
+        known = set(self.img_ids)
+        bad = {d["image_id"] for d in dets} - known
+        if bad:
+            raise ValueError(f"检测结果含 gt 中不存在的 image_id（示例 {sorted(bad)[:3]}）")
+        self._gts, self._dts = defaultdict(list), defaultdict(list)
+        cats = set(self.cat_ids)
+        for a in gt["annotations"]:
+            if a["category_id"] in cats:
+                self._gts[a["image_id"], a["category_id"]].append(a)
+        for i, d in enumerate(dets):
+            b = d["bbox"]
+            self._dts[d["image_id"], d["category_id"]].append(
+                dict(d, id=i + 1, area=b[2] * b[3]))
+        self.eval_imgs = None
+
+    # ---------- 逐图匹配 ----------
+    def _eval_img(self, img, cat, a_rng, max_det):
+        gt, dt = self._gts.get((img, cat), []), self._dts.get((img, cat), [])
+        if not gt and not dt:
+            return None
+        T = len(self.p.iouThrs)
+        g_ign = np.array([int(bool(g.get("iscrowd", 0))) or int(g["area"] < a_rng[0] or g["area"] > a_rng[1])
+                          for g in gt], dtype=int)
+        gtind = np.argsort(g_ign, kind="mergesort")
+        gt = [gt[i] for i in gtind]
+        g_ign = g_ign[gtind]
+        dtind = np.argsort([-d["score"] for d in dt], kind="mergesort")
+        dt = [dt[i] for i in dtind[:max_det]]
+        iscrowd = [int(bool(g.get("iscrowd", 0))) for g in gt]
+        ious = box_iou([d["bbox"] for d in dt], [g["bbox"] for g in gt], iscrowd)
+        G, D = len(gt), len(dt)
+        gtm = np.zeros((T, G), dtype=int)       # 匹配到的检测序号 +1
+        dtm = np.zeros((T, D), dtype=int)       # 匹配到的 gt 序号 +1
+        dt_ig = np.zeros((T, D), dtype=bool)
+        dt_iou = np.zeros((T, D))
+        if G and D:
+            for t, thr in enumerate(self.p.iouThrs):
+                for di in range(D):
+                    iou, m = min(thr, 1 - 1e-10), -1
+                    for gi in range(G):
+                        if gtm[t, gi] > 0 and not iscrowd[gi]:
+                            continue
+                        if m > -1 and g_ign[m] == 0 and g_ign[gi] == 1:
+                            break
+                        if ious[di, gi] < iou:
+                            continue
+                        iou, m = ious[di, gi], gi
+                    if m == -1:
+                        continue
+                    dt_ig[t, di] = bool(g_ign[m])
+                    dtm[t, di] = m + 1
+                    gtm[t, m] = di + 1
+                    dt_iou[t, di] = iou
+        out_rng = np.array([d["area"] < a_rng[0] or d["area"] > a_rng[1] for d in dt], dtype=bool)
+        dt_ig = dt_ig | ((dtm == 0) & out_rng[None])
+        return dict(dtScores=np.array([d["score"] for d in dt]), dtMatched=dtm > 0, dtIgnore=dt_ig,
+                    gtIgnore=g_ign.astype(bool), dtm=dtm, gtm=gtm, ious=ious, gt=gt, dt=dt, dt_iou=dt_iou)
+
+    def evaluate(self):
+        md = self.p.maxDets[-1]
+        self.eval_imgs = {(k, a, i): self._eval_img(i, k, rng, md)
+                          for k in self.cat_ids for a, rng in enumerate(self.p.areaRng) for i in self.img_ids}
+        return self
+
+    # ---------- 累积（可对图像重采样） ----------
+    def accumulate(self, img_sample=None):
+        """img_sample: 图像 id 序列（可重复，用于自助法）；None 表示全部图像各一次。"""
+        if self.eval_imgs is None:
+            self.evaluate()
+        p = self.p
+        imgs = self.img_ids if img_sample is None else list(img_sample)
+        T, R, K, A, M = len(p.iouThrs), len(p.recThrs), len(self.cat_ids), len(p.areaRng), len(p.maxDets)
+        precision = -np.ones((T, R, K, A, M))
+        recall = -np.ones((T, K, A, M))
+        for k, cat in enumerate(self.cat_ids):
+            for a in range(A):
+                E = [self.eval_imgs[cat, a, i] for i in imgs]
+                E = [e for e in E if e is not None]
+                if not E:
+                    continue
+                g_ign = np.concatenate([e["gtIgnore"] for e in E])
+                npig = int(np.count_nonzero(~g_ign))
+                if npig == 0:
+                    continue
+                for m, max_det in enumerate(p.maxDets):
+                    scores = np.concatenate([e["dtScores"][:max_det] for e in E])
+                    inds = np.argsort(-scores, kind="mergesort")
+                    dtm = np.concatenate([e["dtMatched"][:, :max_det] for e in E], axis=1)[:, inds]
+                    dig = np.concatenate([e["dtIgnore"][:, :max_det] for e in E], axis=1)[:, inds]
+                    tps = dtm & ~dig
+                    fps = ~dtm & ~dig
+                    tp_sum = np.cumsum(tps, axis=1).astype(float)
+                    fp_sum = np.cumsum(fps, axis=1).astype(float)
+                    for t in range(T):
+                        tp, fp = tp_sum[t], fp_sum[t]
+                        nd = len(tp)
+                        rc = tp / npig
+                        pr = tp / (fp + tp + np.spacing(1))
+                        recall[t, k, a, m] = rc[-1] if nd else 0
+                        pr = pr.tolist()
+                        for i in range(nd - 1, 0, -1):
+                            if pr[i] > pr[i - 1]:
+                                pr[i - 1] = pr[i]
+                        q = np.zeros(R)
+                        idx = np.searchsorted(rc, p.recThrs, side="left")
+                        for ri, pi in enumerate(idx):
+                            if pi < nd:
+                                q[ri] = pr[pi]
+                            else:
+                                break
+                        precision[t, :, k, a, m] = q
+        return dict(precision=precision, recall=recall)
+
+    # ---------- 汇总为命名指标 ----------
+    def summarize(self, acc=None):
+        acc = acc or self.accumulate()
+        p = self.p
+        out = {}
+
+        def ap(iou=None, area="all", md=None):
+            s = acc["precision"]
+            if iou is not None:
+                t = np.where(np.isclose(p.iouThrs, iou))[0]
+                s = s[t]
+            s = s[:, :, :, p.areaRngLbl.index(area), p.maxDets.index(md or p.maxDets[-1])]
+            v = s[s > -1]
+            return float(v.mean()) if v.size else -1.0
+
+        def ar(area="all", md=None):
+            s = acc["recall"][:, :, p.areaRngLbl.index(area), p.maxDets.index(md or p.maxDets[-1])]
+            v = s[s > -1]
+            return float(v.mean()) if v.size else -1.0
+
+        out["AP"], out["AP50"], out["AP75"] = ap(), ap(.5), ap(.75)
+        for lbl in p.areaRngLbl[1:]:
+            out[f"AP_{lbl}"] = ap(area=lbl)
+        for md in p.maxDets:
+            out[f"AR@{md}"] = ar(md=md)
+        for lbl in p.areaRngLbl[1:]:
+            out[f"AR_{lbl}"] = ar(area=lbl)
+        return out

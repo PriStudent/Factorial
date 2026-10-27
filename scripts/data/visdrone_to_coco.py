@@ -6,7 +6,8 @@ txt 每行：x,y,w,h,score,category,truncation,occlusion；类别 0 = 忽略区�
   dome   复现 Dome-DETR@2dde3bc:tools/dataset/visdrone2coco.py：丢弃类别 11；类别 0 保留为
          category_id=0、iscrowd=1、ignore=1（类别 0 不在 categories 中）
   butr   复现 BUTR@e90f918:tools/dataset/visdrone2coco.py：丢弃类别 0 与 11
-  clean  与 butr 的标注内容相同，作为本项目所有方法的统一评测标注
+  clean  与 butr 的标注内容相同（无忽略区域），用于复现 BUTR 与不支持 iscrowd 的基线
+本项目统一评测用 dome 标注 + 忽略区域过滤（D-VIS-1，与 Dome-DETR 的 VisdroneCocoEvaluator 一致）
 与两个原脚本的差异（有意为之）：图像按文件名排序后从 1 编号（原脚本按 os.listdir 的顺序，
 在不同机器上可能不同）；输出文件名由 --out 指定。标注内容与原脚本逐条一致（tests/test_data.py 用原脚本比对）。
 

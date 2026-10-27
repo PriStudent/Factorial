@@ -1,0 +1,111 @@
+"""为 DETR 系实验（Dome-DETR 基线、BUTR 重建版、本方法）生成并执行训练/测试命令。
+
+所有数据路径、验证集选择、输出位置、预测导出都由这里统一决定，保证基线与本方法只差配置文件。
+必须经 run.py 调用（{run_dir} 由 run.py 替换）：
+
+  # 训练（受控协议：训练期验证用留出集，D-AITOD-3）
+  python scripts/run.py --phase P0 --hypothesis H0 --seed 0 --note "val=holdout" -- \\
+      python scripts/make_cmd.py --family dome --config third_party/Dome-DETR/configs/dome/Dome-M-AITOD.yml \\
+      --dataset aitodv2 --protocol controlled --mode train --seed 0 --ngpu 4 --run-dir {run_dir} --exec
+  # 测试（在 test 上评测一次并导出预测）
+  python scripts/run.py --phase P0 --hypothesis H0 --seed 0 --note "test, last.pth" -- \\
+      python scripts/make_cmd.py ... --mode test --ckpt outputs/<训练实验ID>/ckpt/last.pth --run-dir {run_dir} --exec
+
+不加 --exec 只打印命令（用于检查）。展开后的命令同时写入 <run_dir>/command.txt。
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shlex
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# 每个数据集的规范文件（data/manifest.yaml）。split -> (图像目录, 标注文件)
+SPLITS = {
+    "aitodv2": {"trainval": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/trainval.json"),
+                "train_sub": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/train_sub.json"),
+                "holdout": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/holdout.json"),
+                "test": ("coco/aitodv2/images/test", "coco/aitodv2/annotations/test.json")},
+    "visdrone": {"trainval": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/trainval.json"),
+                 "train_sub": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/train_sub.json"),
+                 "holdout": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/holdout.json"),
+                 "test": ("coco/visdrone/images/test", "coco/visdrone/annotations/test.json")},
+}
+
+
+def build(a, data_root):
+    if a.dataset not in SPLITS:
+        raise SystemExit(f"--dataset 只支持 {sorted(SPLITS)}（其他数据集用各自官方工具，见 DATA_PROTOCOL 第 5 节）")
+    sp = SPLITS[a.dataset]
+    if a.mode == "train":
+        tr, va = ("train_sub", "holdout") if a.protocol == "controlled" else ("trainval", "test")
+    else:
+        tr, va = None, "test"
+    upd = []
+
+    def setds(loader, split):
+        img, ann = sp[split]
+        upd.append(f"{loader}.dataset.img_folder={os.path.join(data_root, img)}")
+        upd.append(f"{loader}.dataset.ann_file={os.path.join(data_root, ann)}")
+
+    if a.family == "butr" and a.dataset == "visdrone":
+        raise SystemExit("BUTR × VisDrone 不在对比范围：其测试标注做法未公开（D-VIS-2）")
+    if tr:
+        setds("train_dataloader", tr)
+    setds("val_dataloader", va)
+    if a.dataset == "visdrone" and a.mode == "test":
+        upd.append("evaluator.type=VisdroneCocoEvaluator")      # 统一评测规则（D-VIS-1，F20）
+    if a.mode == "train" and a.epochs:
+        upd.append(f"epoches={a.epochs}")                      # 仅用于冒烟测试；正式实验不得改
+    upd += a.update or []
+
+    rd = a.run_dir
+    inner = ["-c", a.config, "--seed", str(a.seed), "--output-dir", os.path.join(rd, "ckpt")]
+    if a.mode == "test":
+        if not a.ckpt:
+            raise SystemExit("--mode test 需要 --ckpt")
+        inner += ["--test-only", "-r", a.ckpt]
+    inner += ["-u"] + upd
+    env = []
+    if a.mode == "test":
+        env = ["env", f"GEOPHYS_PRED_OUT={os.path.join(rd, 'predictions_test.json')}"]
+    launcher = ["torchrun", f"--nproc_per_node={a.ngpu}", f"--master_port={29500 + a.port_offset + a.seed}",
+                os.path.join(ROOT, "scripts", "launch_detr.py"), "--repo", a.family, "--"]
+    return env + launcher + inner
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--family", choices=["dome", "butr"], required=True)
+    p.add_argument("--config", required=True, help="相对项目根目录的配置文件")
+    p.add_argument("--dataset", required=True)
+    p.add_argument("--protocol", choices=["controlled", "official"], default="controlled")
+    p.add_argument("--mode", choices=["train", "test"], required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--ngpu", type=int, default=1)
+    p.add_argument("--ckpt")
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--epochs", type=int, help="只用于冒烟测试")
+    p.add_argument("--port-offset", type=int, default=0)
+    p.add_argument("-u", "--update", nargs="*", help="附加覆盖项（写进 command.txt，正式实验应为空）")
+    p.add_argument("--exec", action="store_true")
+    a = p.parse_args(argv)
+    if not os.path.isfile(os.path.join(ROOT, a.config)) and not os.path.isfile(a.config):
+        raise SystemExit(f"配置不存在：{a.config}")
+    data_root = os.path.abspath(os.environ.get("GEOPHYS_DATA", os.path.join(ROOT, "data")))
+    cmd = build(a, data_root)
+    line = " ".join(shlex.quote(c) for c in cmd)
+    print(line)
+    if a.exec:
+        os.makedirs(a.run_dir, exist_ok=True)
+        with open(os.path.join(a.run_dir, "command.txt"), "w", encoding="utf-8") as f:
+            f.write(line + "\n")
+        sys.stdout.flush()
+        os.execvp(cmd[0], cmd)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -34,6 +34,7 @@ def test_mask_components_8_connectivity():
     boxes = irstd_to_coco.mask_to_boxes(m)
     assert [b[:4] for b in boxes] == [(2, 2, 2, 2), (10, 10, 3, 2), (15, 10, 1, 1)], boxes
     assert [b[4] for b in boxes] == [2, 6, 1]
+    assert boxes[0][5] == (2.5, 2.5) and boxes[1][5] == (11.0, 10.5), [b[5] for b in boxes]   # 像素索引均值
 
 
 def test_irstd_convert_and_mismatch_policy():

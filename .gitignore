@@ -4,3 +4,6 @@ data/raw/
 outputs/**/predictions*.json
 outputs/**/*.pth
 outputs/**/*.pt
+data/coco/
+data/work/
+data/views/

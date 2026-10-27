@@ -26,7 +26,7 @@ def link(src_abs, dst_abs):
     return True
 
 
-def build(data_dir, spec, only=None, check=False):
+def build(data_dir, spec, only=None, check=False, skips=None):
     errors, made = [], 0
     for name, v in spec["views"].items():
         if only and name != only:
@@ -35,7 +35,10 @@ def build(data_dir, spec, only=None, check=False):
             src = os.path.join(data_dir, ln["src"])
             dst = os.path.join(data_dir, v["root"], ln["dst"])
             if not os.path.exists(src):
-                errors.append(f"[{name}] 源不存在：{ln['src']}")
+                if skips is not None:          # --present-only：数据未准备好的视图记为 SKIP
+                    skips.append(f"[{name}] 源不存在（数据未准备）：{ln['src']}")
+                else:
+                    errors.append(f"[{name}] 源不存在：{ln['src']}")
                 continue
             if check:
                 if ln["type"] != "dir_files":
@@ -71,8 +74,12 @@ def main():
     p.add_argument("--spec", default=os.path.join(ROOT, "data", "views.yaml"))
     p.add_argument("--only")
     p.add_argument("--check", action="store_true")
+    p.add_argument("--present-only", action="store_true", help="只核对数据已准备好的视图，其余记 SKIP（verify_all 使用）")
     a = p.parse_args()
-    made, errors = build(a.data_dir, yaml.safe_load(open(a.spec, encoding="utf-8")), a.only, a.check)
+    skips = [] if a.present_only else None
+    made, errors = build(a.data_dir, yaml.safe_load(open(a.spec, encoding="utf-8")), a.only, a.check, skips)
+    for s in skips or []:
+        print("SKIP", s)
     for e in errors:
         print("FAIL", e)
     print(("核对完成" if a.check else f"新建链接 {made} 个") + f"，错误 {len(errors)} 项")
