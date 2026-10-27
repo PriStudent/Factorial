@@ -1,1 +1,102 @@
-claims: []
+# 论断台账：提案、论文、STATUS 中出现的每个结果数字都必须在这里登记，并通过 scripts/check_claims.py。
+# H3 的 refutes 针对的是旧表述“几何作为提议源”。
+claims:
+- id: PS-PGBR-1
+  statement: 合成数据、无杂波、框扰动标准差 1px：物理修正前 IoU≥0.75 命中率
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180639-s0/metrics.json
+  json_path: summary.all.hit75_before
+  value: 0.38
+  tol: 1.0e-09
+  status: neutral
+- id: PS-PGBR-2
+  statement: 合成数据、无杂波、框扰动标准差 1px：物理修正（MAP+门控）后 IoU≥0.75 命中率
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180639-s0/metrics.json
+  json_path: summary.all.hit75_after
+  value: 0.99
+  tol: 1.0e-09
+  status: supports
+- id: PS-PGBR-3
+  statement: 合成数据、杂波幅度 50：不加先验的旧设计修正后 IoU≥0.75 命中率（修正前同 PS-PGBR-1）
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180714-s0/metrics.json
+  json_path: summary.all.hit75_after
+  value: 0.09333333333333334
+  tol: 1.0e-09
+  status: refutes
+- id: PS-PGBR-4
+  statement: 合成数据、杂波幅度 50：MAP+门控修正后 IoU≥0.75 命中率（修正前同 PS-PGBR-1）
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180707-s0/metrics.json
+  json_path: summary.all.hit75_after
+  value: 0.38
+  tol: 1.0e-09
+  status: supports
+- id: PS-PGBR-5
+  statement: 合成数据、杂波幅度 50：MAP+门控的采纳率（多数被门控拒绝）
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180707-s0/metrics.json
+  json_path: summary.all.accept_rate
+  value: 0.02
+  tol: 1.0e-09
+  status: neutral
+- id: PS-PGBR-6
+  statement: 合成数据、杂波幅度 50、种子 1：MAP+门控修正前 IoU≥0.75 命中率
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180800-s1/metrics.json
+  json_path: summary.all.hit75_before
+  value: 0.365
+  tol: 1.0e-09
+  status: neutral
+- id: PS-PGBR-7
+  statement: 合成数据、杂波幅度 50、种子 1：MAP+门控修正后 IoU≥0.75 命中率——比修正前低 0.0017，“不劣于输入”并非严格成立
+  hypothesis: H2
+  scope: synthetic
+  evidence: outputs/PS-H2-20261027-180800-s1/metrics.json
+  json_path: summary.all.hit75_after
+  value: 0.36333333333333334
+  tol: 1.0e-09
+  status: refutes
+- id: PS-GCM-1
+  statement: 合成数据、无杂波：GCM 锚点召回率
+  hypothesis: H3
+  scope: synthetic
+  evidence: outputs/PS-H3-20261027-180723-s0/metrics.json
+  json_path: summary.all.recall
+  value: 0.8708333333333333
+  tol: 1.0e-09
+  status: neutral
+- id: PS-GCM-2
+  statement: 合成数据、杂波幅度 20、默认设置：GCM 锚点召回率（崩溃）
+  hypothesis: H3
+  scope: synthetic
+  evidence: outputs/PS-H3-20261027-180728-s0/metrics.json
+  json_path: summary.all.recall
+  value: 0.058333333333333334
+  tol: 1.0e-09
+  status: refutes
+- id: PS-GCM-3
+  statement: 合成数据、杂波幅度 20、关闭对比度检验：GCM 召回率
+  hypothesis: H3
+  scope: synthetic
+  evidence: outputs/PS-H3-20261027-180739-s0/metrics.json
+  json_path: summary.all.recall
+  value: 0.9354166666666667
+  tol: 1.0e-09
+  status: neutral
+- id: PS-GCM-4
+  statement: 合成数据、杂波幅度 20、关闭对比度检验：每个 GT 对应的伪峰数
+  hypothesis: H3
+  scope: synthetic
+  evidence: outputs/PS-H3-20261027-180739-s0/metrics.json
+  json_path: summary.false_peaks_per_gt
+  value: 44.03958333333333
+  tol: 1.0e-09
+  status: refutes

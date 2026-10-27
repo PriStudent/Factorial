@@ -49,6 +49,7 @@ def main(path=os.path.join(ROOT, "docs", "research", "claims.yaml")):
             fails.append(f"{cid}: 证据文件或 run_card 不存在：{c['evidence']}")
             continue
         card = json.load(open(card_p, encoding="utf-8"))
+        n_before = len(fails)
         if card.get("exit_code") != 0:
             fails.append(f"{cid}: 实验退出码 {card.get('exit_code')}")
         if card.get("allow_dirty") or (card.get("project") or {}).get("dirty"):
@@ -62,6 +63,8 @@ def main(path=os.path.join(ROOT, "docs", "research", "claims.yaml")):
             continue
         if abs(float(got) - float(c["value"])) > float(c["tol"]):
             fails.append(f"{cid}: 台账写 {c['value']}，实际 {got}")
+            continue
+        if len(fails) > n_before:
             continue
         ok += 1
         print(f"OK   {cid} [{c['scope']}] {c['statement']} = {got}")
