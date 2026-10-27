@@ -4,9 +4,12 @@ GeoPhys-Det 研究项目：检验“几何校准 + 物理引导”能否纠正�
 
 ## 从哪里开始
 
+0. **`docs/GUIDE.md`：总执行手册（从克隆到写论文的逐步命令、防幻觉机制总表、项目结构）**
 2. `docs/STATUS.md`：当前阶段、未决问题、关口记录
-3. `docs/research/PROTOCOL.md`：假设 H1–H7、推翻条件、证据标准、新颖性复核
+3. `docs/research/PROTOCOL.md`：假设 H0–H7、推翻条件、证据标准、新颖性复核
 4. `docs/phases/P0…P4`：每阶段的任务、命令、产出、核对步骤、退出条件、退路
+5. `docs/data/DATA_PROTOCOL.md`：数据集、目录、转换、研究决定、评测器对应
+6. `baselines/README.md` + `registry.yaml`：基线矩阵、两种协议、复现流程
 
 ## 防幻觉机制（全部可执行，`bash scripts/verify_all.sh` 一次运行）
 

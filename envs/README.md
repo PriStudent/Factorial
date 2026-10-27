@@ -1,5 +1,9 @@
 # 环境
 
+搭建脚本：`envs/env-dfine.sh`、`envs/env-dino.sh`、`envs/env-mmdet2.sh`、`envs/env-irstd.sh`（每条命令都注明来源 `仓库@提交:文件:行号`；官方未写明而由本项目选择的版本已在脚本中标出，并登记 STATUS Q-ENV-1）。
+每个环境搭好后运行 `python envs/check_env.py --env <名>`，把 `envs/locks/<名>.txt`（pip freeze）与 `<名>.check.json` 提交；run.py 的 run_card 另外记录每次运行时的 pip freeze。
+所有脚本均**未在本项目环境中运行过**（无 GPU）。
+
 每套技术栈一个独立环境，互不混装。版本号来源写在每行后面；标“待确认”的必须在 GPU 服务器上实测。
 
 | 环境 | 用途 | 依据 | 状态 |

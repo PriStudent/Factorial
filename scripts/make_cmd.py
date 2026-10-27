@@ -42,7 +42,7 @@ def build(a, data_root):
     if a.mode == "train":
         tr, va = ("train_sub", "holdout") if a.protocol == "controlled" else ("trainval", "test")
     else:
-        tr, va = None, "test"
+        tr, va = None, a.eval_split          # 调参阶段用 holdout，最终报告用 test
     upd = []
 
     def setds(loader, split):
@@ -70,7 +70,7 @@ def build(a, data_root):
     inner += ["-u"] + upd
     env = []
     if a.mode == "test":
-        env = ["env", f"GEOPHYS_PRED_OUT={os.path.join(rd, 'predictions_test.json')}"]
+        env = ["env", f"GEOPHYS_PRED_OUT={os.path.join(rd, f'predictions_{a.eval_split}.json')}"]
     launcher = ["torchrun", f"--nproc_per_node={a.ngpu}", f"--master_port={29500 + a.port_offset + a.seed}",
                 os.path.join(ROOT, "scripts", "launch_detr.py"), "--repo", a.family, "--"]
     return env + launcher + inner
@@ -86,6 +86,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--ngpu", type=int, default=1)
     p.add_argument("--ckpt")
+    p.add_argument("--eval-split", choices=["test", "holdout"], default="test", help="--mode test 时评测哪个划分")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--epochs", type=int, help="只用于冒烟测试")
     p.add_argument("--port-offset", type=int, default=0)

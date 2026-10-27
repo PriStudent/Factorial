@@ -17,6 +17,7 @@ def build(args):
     for k in ("--family", "--config", "--dataset", "--mode", "--run-dir", "--ckpt"):
         ap.add_argument(k)
     ap.add_argument("--protocol", default="controlled")
+    ap.add_argument("--eval-split", default="test")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--ngpu", type=int, default=1)
     ap.add_argument("--epochs", type=int)
@@ -45,6 +46,13 @@ def test_test_mode_exports_and_visdrone_evaluator():
     assert c[:2] == ["env", "GEOPHYS_PRED_OUT=/r/predictions_test.json"]
     s = " ".join(c)
     assert "--test-only -r x.pth" in s and "evaluator.type=VisdroneCocoEvaluator" in s and "train_dataloader" not in s
+
+
+def test_holdout_eval_split():
+    c = build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "test", "--seed", "0",
+               "--ckpt", "x.pth", "--run-dir", "/r", "--eval-split", "holdout"])
+    s = " ".join(c)
+    assert "predictions_holdout.json" in s and "holdout.json" in s and "test.json" not in s, s
 
 
 def test_butr_visdrone_refused():

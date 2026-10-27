@@ -1,0 +1,3 @@
+# 测试用的“真值实现”仓库（只在测试中加载其原文件，不进入方法代码）。目录名	GitHub 仓库	提交	用途
+cocoapi	cocodataset/cocoapi	8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9	tests/test_eval.py 的 COCO 评测真值（PythonAPI/pycocotools/cocoeval.py）
+cocoapi-aitod	jwwangchn/cocoapi-aitod	44a230ae5197cb89bf9e5e62f313cac3ad30c7af	AI-TOD 官方评测参数真值（aitodpycocotools/cocoeval.py:688-691）

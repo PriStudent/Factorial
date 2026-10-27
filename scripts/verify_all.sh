@@ -4,6 +4,9 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PY="${PYTHON:-$(command -v python >/dev/null && echo python || echo python3)}"
 status=0
+# 测试真值与第三方原脚本的默认位置（可用环境变量覆盖）
+export COCOAPI_DIR="${COCOAPI_DIR:-work/refs/cocoapi}"
+export COCOAPI_AITOD_DIR="${COCOAPI_AITOD_DIR:-work/refs/cocoapi-aitod}"
 skips=0
 step() {
   echo; echo "==== $1 ===="; shift
@@ -25,6 +28,7 @@ step "8. 统一评测器（与官方 cocoeval 逐元素比对）" "$PY" tests/te
 step "9. 启动器与命令生成器"                  "$PY" tests/test_launch.py
 step "10. 基线登记表（配置存在、公开数字逐行核对）" "$PY" scripts/verify_baselines.py
 step "11. 基线数据视图（链接不悬空）"          "$PY" scripts/data/make_views.py --check --present-only
+step "12. 实验脚本冒烟测试"                    "$PY" tests/test_experiments.py
 
 echo
 if [ $status -ne 0 ]; then

@@ -7,3 +7,4 @@ outputs/**/*.pt
 data/coco/
 data/work/
 data/views/
+/work/

@@ -1,0 +1,10 @@
+# H4 扫描：只把 cost_nwd 改为 4，其余同 Dome-M-AITOD-nwdcost.yml（cost_nwd=2）。只按 holdout 的 AP_verytiny 选值。
+__include__: [
+  './Dome-M-AITOD-nwdcost.yml',
+]
+
+output_dir: ./outputs/dome_m_aitod_nwdcost4
+
+DomeCriterion:
+  matcher:
+    weight_dict: {cost_class: 2, cost_bbox: 5, cost_giou: 2, cost_nwd: 4}
