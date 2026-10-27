@@ -35,11 +35,13 @@ def sh(cmd, cwd=ROOT):
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def git_state(path):
+def git_state(path, exclude=()):
+    """exclude: 不计入“是否干净”的路径（仅本脚本自己写入的 outputs/ 与 registry.csv）。"""
     if sh(["git", "-C", path, "rev-parse", "--git-dir"]) is None:
         return {"commit": None, "dirty": None}
+    spec = ["--", "."] + [f":(exclude){e}" for e in exclude] if exclude else []
     return {"commit": sh(["git", "-C", path, "rev-parse", "HEAD"]),
-            "dirty": bool(sh(["git", "-C", path, "status", "--porcelain"]))}
+            "dirty": bool(sh(["git", "-C", path, "status", "--porcelain"] + spec))}
 
 
 def sha256(path):
@@ -65,7 +67,7 @@ def main():
     if not cmd:
         sys.exit("缺少要运行的命令（写在 -- 之后）")
 
-    proj = git_state(ROOT)
+    proj = git_state(ROOT, exclude=("outputs", "experiments/registry.csv"))
     if proj["dirty"] and not a.allow_dirty:
         sys.exit("工作区有未提交改动：先提交，或加 --allow-dirty（该结果将不能作为证据）")
 
