@@ -1,0 +1,15 @@
+# 在 Dome-DETR 官方 Dome-M-AITOD 配置上，只把匹配器换成带 NWD 代价的版本。
+# __include__ 按本文件所在目录解析（见 Dome-DETR src/core/yaml_utils.py 第 42 行），字典逐层合并。
+# 数据集路径仍写死在 Dome-DETR 的 configs/dataset/aitod_detection.yml 里（/lpai/... 作者本机路径），
+# 需在命令行用 -u 覆盖，或在 configs/dataset/ 下另写一份本地数据集配置。
+
+__include__: [
+  '../../third_party/Dome-DETR/configs/dome/Dome-M-AITOD.yml',
+]
+
+output_dir: ./outputs/dome_m_aitod_nwdcost
+
+DomeCriterion:
+  matcher:
+    type: NWDHungarianMatcher
+    weight_dict: {cost_class: 2, cost_bbox: 5, cost_giou: 2, cost_nwd: 2}

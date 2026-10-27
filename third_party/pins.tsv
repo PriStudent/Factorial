@@ -1,0 +1,16 @@
+# 目录名	GitHub 仓库	提交（2026-10-27 检查时的 HEAD）	技术栈	角色
+Dome-DETR	RicePasteM/Dome-DETR	2dde3bc1946a3e9fad9abd0612b59fc39bd6b861	A	开发基座 + 基线
+BUTR	zhangyi-magic/BUTR	e90f918cc4be10d0256385de6acfc9768df94d47	A	最终移植目标 + 基线
+D-FINE	Peterande/D-FINE	956d1709314c2c6a4df6f34de232054578a7449f	A	基线
+DEIM	ShihuaHuang95/DEIM	09d35d53d39ee3145a1e61e3a989b28b9468d1dd	A	基线（可选）
+rf-detr	roboflow/rf-detr	d7d7e4caa22a32fd628dec1016ed040206dc8db6	A2	基线（通用实时 DETR）
+DQ-DETR	hoiliu-0801/DQ-DETR	c5246797b111d7e5da9e6c20667fe0901aae35ba	DINO	基线
+mmdet-aitod	Chasel-Tsui/mmdet-aitod	e3e5671114905ebd1b5f3da1bca86d07901533df	B(mmdet 2.24.1)	CNN 基线（含 NWD-RKA）+ HS-FPN 的运行环境
+mmdet-rfla	Chasel-Tsui/mmdet-rfla	198977b5e198005fec783e81f10f9363946d2ef8	B(mmdet 2.13.0)	RFLA 基线（可选）
+HS-FPN	ShiZican/HS-FPN	d7be73e7f1da9be543a3c6d9ab0d25561b94f9b3	B	模块参考 + 基线（放进 mmdet-aitod 运行）
+DyFrDet	ManOfStory/DyFrDet	057a787db8bb17451ad1119b8fb7959120a05e29	B(mmdet 2.13.0)	基线（无许可证：只运行，不复制代码）
+SFDNet	ManOfStory/SFDNet	7d0dd44af1693d16642943ee45b26a576a0d4e20	C(mmdet 3.3.0)	基线（ECCV 2026）
+CFINet	shaunyuan22/CFINet	45af342276e883aaacd49e280dba641331786603	B(mmdet 2.26.0)	仅用 tools/img_split 切分 SODA-D
+FSDETR	YT3DVision/FSDETR	5afd5fc78472535d3ad6e4fa0609e870f924b274	RT-DETR	基线（无许可证：只运行）
+SDS-Net	PhysiLearn/SDS-Net	d2396185f3be0045bc8057bb0b2f2a10e74bcece	D	红外基线
+BasicIRSTD	XinyiYing/BasicIRSTD	95650c3970da070473ae7cbd98d1d610aa69fd5b	D	红外评测（mIoU、PD_FA）与基线（无许可证：只运行）

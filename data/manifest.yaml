@@ -1,0 +1,77 @@
+# 数据清单。数据本身不进 git（见 .gitignore）；本文件与 data/manifest.lock.json 进 git。
+#
+# expected：只写在来源中查到的数字，并注明来源。来源之间不一致时写 conflict，下载后以实测为准并记录。
+# 首次下载后运行 `python scripts/verify_data.py --freeze` 生成锁文件（图像数、标注数、类别、标注文件 sha256）；
+# 之后每次实验前运行 `python scripts/verify_data.py`，任何变化都会报错。
+
+root: data/raw            # 本地数据根目录，可用环境变量 GEOPHYS_DATA 覆盖
+
+datasets:
+  aitodv2:
+    role: 主数据集
+    source:
+      images: https://github.com/jwwangchn/AI-TOD
+      annotations: https://chasel-tsui.github.io/AI-TOD-v2/
+    layout:
+      ann: {trainval: aitod/annotations/aitodv2_trainval.json, test: aitod/annotations/aitodv2_test.json}
+      images: {trainval: aitod/images/trainval, test: aitod/images/test}
+    expected:
+      total_images: {value: 28036, source: "Robust Tiny Object Detection amidst Label Noise (arXiv 2401.08056)；AI-TOD-R 论文表格"}
+      mean_object_size_px: {value: 12.7, source: "同上"}
+    notes: 标注文件名取自 Dome-DETR configs/dataset/aitod_detection.yml；图像需按 AI-TOD 官方脚本从多个源数据集合成
+
+  visdrone2019det:
+    role: 泛化验证
+    source: {repo: https://github.com/VisDrone/VisDrone-Dataset}
+    layout:
+      ann: {train: visdrone/annotations/train.json, val: visdrone/annotations/val.json}
+      images: {train: visdrone/images/train, val: visdrone/images/val}
+    expected:
+      train_images: {value: 6471, source: "Ultralytics VisDrone 文档"}
+      val_images: {value: 548, source: "同上"}
+      test_dev_images: {value: 1610, source: "同上"}
+      num_classes: {value: 10, source: "同上"}
+    notes: 官方标注为 txt，需转 COCO；转换脚本放 scripts/data/，转换后再 freeze
+
+  sodad:
+    role: 泛化验证（水平框）
+    source: {homepage: https://shaunyuan22.github.io/SODA, split_tool: "third_party/CFINet/tools/img_split/sodad_split.py"}
+    expected:
+      total_images:
+        conflict:
+          - {value: 24828, source: "TPAMI 正式版摘要"}
+          - {value: 24704, source: "arXiv v1 摘要"}
+    notes: 以下载到的版本实测为准，并在锁文件中记录版本
+
+  tinyperson:
+    role: 形状族验证（行人）
+    source: {repo: https://github.com/ucas-vg/TinyBenchmark}
+    expected:
+      total_images: {value: 1610, source: "The 1st Tiny Object Detection Challenge (arXiv 2009.07506)"}
+      total_boxes: {value: 72651, source: "同上"}
+
+  nuaa_sirst:
+    role: 红外，真实图像
+    source: {repo: https://github.com/YimianDai/sirst}
+    expected:
+      total_images: {value: 427, source: "SCTransNet、DNANet 等论文的数据集描述"}
+
+  nudt_sirst:
+    role: 红外，合成图像（只作可控对照）
+    source: {repo: https://github.com/YeRen123455/Infrared-Small-Target-Detection}
+    expected:
+      total_images: {value: 1327, source: "同上"}
+
+  irstd1k:
+    role: 红外，真实图像
+    source: {repo: https://github.com/RuiZhang97/ISNet}
+    expected:
+      total_images:
+        conflict:
+          - {value: 1000, source: "SCTransNet 论文"}
+          - {value: 1001, source: "MSCA-Net、RDANet 等论文"}
+
+  synthetic_e1:
+    role: 实验 E1，已知亚像素真值
+    source: {generator: geophys/synth.py}
+    notes: 由代码与种子完全确定，不需要下载与锁定

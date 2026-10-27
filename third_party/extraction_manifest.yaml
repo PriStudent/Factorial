@@ -1,0 +1,491 @@
+# 第三方仓库提取清单 —— 唯一事实来源。
+# 每一条都由 scripts/verify_manifest.py 在锁定提交上自动核对：文件存在、锚点文本存在、行号一致。
+# 规则：
+#   - 代码、文档、论文里引用第三方代码时，只能引用本清单中核对通过的条目（写 id 或 文件:行号）。
+#   - 新增条目必须先在锁定提交上用 grep 找到，再写入，再运行 verify_manifest.py。不得凭记忆写路径或函数名。
+#   - copy_policy:
+#       allowed_with_attribution  许可证允许复制，复制时保留版权头并在文件中注明来源与提交
+#       run_only                  无许可证文件：只能原样运行做基线，不得复制任何代码进本项目
+#       reference_only            只读原理，不运行也不复制
+# 字段 action: extend=通过注册/继承扩展（不改原文件）  read=读懂并在本项目重写  run=原样运行  port=阶段 4 移植目标
+
+repos:
+  Dome-DETR:
+    github: RicePasteM/Dome-DETR
+    commit: 2dde3bc1946a3e9fad9abd0612b59fc39bd6b861
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-dfine
+    role: 开发基座 + 基线（ACM MM 2025）
+    extract:
+      - id: dome.matcher.class
+        file: src/zoo/dome/matcher.py
+        anchor: "class HungarianMatcher(nn.Module):"
+        line: 19
+        action: extend
+        phase: P2
+        use: geophys/adapters/dome_detr/matcher_nwd.py 继承它
+      - id: dome.matcher.giou_cost
+        file: src/zoo/dome/matcher.py
+        anchor: "cost_giou = -generalized_box_iou("
+        line: 108
+        action: extend
+        phase: P2
+        use: 在此代价旁加入 NWD 项
+      - id: dome.decoder.get_decoder_input
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "def _get_decoder_input("
+        line: 767
+        action: read
+        phase: P2
+        use: 查询（锚点）来源；几何中心精化的接入点
+      - id: dome.decoder.select_topk
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "def _select_topk("
+        line: 912
+        action: read
+        phase: P2
+        use: 编码器 Top-K 查询选择
+      - id: dome.decoder.img_inputs
+        file: src/zoo/dome/dome_decoder.py
+        anchor: 'img_inputs = encoder_out["img_inputs"]'
+        line: 947
+        action: read
+        phase: P2
+        use: 解码器可拿到原图 —— 物理头需要原图窗口
+      - id: dome.model.img_clone
+        file: src/zoo/dome/dome.py
+        anchor: "img_inputs = x.clone()"
+        line: 39
+        action: read
+        phase: P2
+        use: 原图从模型入口传入编码器
+      - id: dome.decoder.integral
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "class Integral(nn.Module):"
+        line: 278
+        action: read
+        phase: P3
+        use: 分布回归积分（物理似然将在其 bin 上重加权）
+      - id: dome.criterion.class
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "class DomeCriterion(nn.Module):"
+        line: 24
+        action: extend
+        phase: P2
+        use: 物理辅助损失通过子类加入
+      - id: dome.criterion.loss_boxes
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "def loss_boxes("
+        line: 179
+        action: read
+        phase: P2
+        use: L1 + GIoU 框损失，物理损失与之并列
+      - id: dome.criterion.loss_local
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "def loss_local("
+        line: 200
+        action: read
+        phase: P3
+        use: FGL/DDF 分布损失
+      - id: dome.criterion.loss_map
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "loss_map = {"
+        line: 336
+        action: extend
+        phase: P2
+        use: 新损失的注册表
+      - id: dome.utils.weighting_function
+        file: src/zoo/dome/dome_utils.py
+        anchor: "def weighting_function("
+        line: 14
+        action: read
+        phase: P3
+        use: 分布 bin 的非均匀权重
+      - id: dome.utils.distance2bbox
+        file: src/zoo/dome/dome_utils.py
+        anchor: "def distance2bbox("
+        line: 123
+        action: read
+        phase: P3
+        use: 分布 → 框
+      - id: dome.eval.aitod_area_ranges
+        file: src/data/dataset/coco_eval_aitod_faster.py
+        anchor: "self.areaRng = [[0**2, 1e5**2], [0**2, 8**2], [8**2, 16**2], [16**2, 32**2],"
+        line: 28
+        action: read
+        phase: P0
+        use: 统一评测器的尺寸档必须与此一致
+      - id: dome.data.orig_size
+        file: src/data/dataset/coco_dataset.py
+        anchor: 'target["orig_size"] = torch.as_tensor([int(w), int(h)])'
+        line: 187
+        action: read
+        phase: P0
+        use: NWD 代价换算原图像素的依据（P0 需确认数据变换后仍保留）
+      - id: dome.core.include_key
+        file: src/core/yaml_utils.py
+        anchor: 'INCLUDE_KEY = "__include__"'
+        line: 22
+        action: read
+        phase: P0
+        use: 本项目配置通过 __include__ 继承官方配置
+      - id: dome.config.aitod_classes
+        file: configs/dataset/aitod_detection.yml
+        anchor: "num_classes: 9"
+        line: 7
+        action: read
+        phase: P0
+        use: 官方 AI-TOD 配置的类别数；其中数据路径为作者本机路径，需覆盖
+
+  D-FINE:
+    github: Peterande/D-FINE
+    commit: 956d1709314c2c6a4df6f34de232054578a7449f
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-dfine
+    role: 基线；分布回归（FDR）的原始来源（ICLR 2025）
+    extract:
+      - id: dfine.utils.weighting_function
+        file: src/zoo/dfine/dfine_utils.py
+        anchor: "def weighting_function("
+        line: 10
+        action: read
+        phase: P3
+        use: Dome-DETR 中同名函数的原始版本
+      - id: dfine.utils.distance2bbox
+        file: src/zoo/dfine/dfine_utils.py
+        anchor: "def distance2bbox("
+        line: 119
+        action: read
+        phase: P3
+        use: 同上
+      - id: dfine.utils.bbox2distance
+        file: src/zoo/dfine/dfine_utils.py
+        anchor: "def bbox2distance("
+        line: 145
+        action: read
+        phase: P3
+        use: 框 → 分布目标
+      - id: dfine.criterion.loss_local
+        file: src/zoo/dfine/dfine_criterion.py
+        anchor: "def loss_local("
+        line: 139
+        action: read
+        phase: P3
+        use: FGL/DDF 原始实现
+      - id: dfine.decoder.integral
+        file: src/zoo/dfine/dfine_decoder.py
+        anchor: "class Integral(nn.Module):"
+        line: 274
+        action: read
+        phase: P3
+        use: 分布积分
+
+  BUTR:
+    github: zhangyi-magic/BUTR
+    commit: e90f918cc4be10d0256385de6acfc9768df94d47
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-dfine
+    role: 阶段 4 移植目标 + 基线（arXiv 预印本，2026-10）
+    extract:
+      - id: butr.budget.compute
+        file: src/zoo/models/budget.py
+        anchor: "def compute_query_budget("
+        line: 14
+        action: read
+        phase: P4
+        use: 查询预算机制；移植时需了解它如何决定查询数
+      - id: butr.budget.bucketize
+        file: src/zoo/models/budget.py
+        anchor: "def bucketize_budget("
+        line: 6
+        action: read
+        phase: P4
+        use: 同上
+
+  mmdet-aitod:
+    github: Chasel-Tsui/mmdet-aitod
+    commit: e3e5671114905ebd1b5f3da1bca86d07901533df
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-mmdet2
+    role: CNN 基线（NWD-RKA）；HS-FPN 的运行环境
+    extract:
+      - id: aitod.metric.bbox_overlaps
+        file: mmdet-nwdrka/mmdet/core/bbox/iou_calculators/metric_calculator.py
+        anchor: "def bbox_overlaps(bboxes1, bboxes2, mode='iou', is_aligned=False, eps=1e-6, constant=12.7, weight=2):"
+        line: 46
+        action: read
+        phase: P2
+        use: NWD 默认常数 constant=12.7、weight=2 的出处
+      - id: aitod.metric.nwd
+        file: mmdet-nwdrka/mmdet/core/bbox/iou_calculators/metric_calculator.py
+        anchor: "if mode == 'nwd':"
+        line: 152
+        action: read
+        phase: P2
+        use: geophys/core_np/metrics.py::pairwise_nwd 逐项对应此分支（tests 中已核对）
+      - id: aitod.metric.dotd
+        file: mmdet-nwdrka/mmdet/core/bbox/iou_calculators/metric_calculator.py
+        anchor: "if mode == 'dotd':"
+        line: 172
+        action: read
+        phase: P4
+        use: DotD 度量（可选对照）
+      - id: aitod.assigner.ranking
+        file: mmdet-nwdrka/mmdet/core/bbox/assigners/ranking_assigner.py
+        anchor: "class RankingAssigner(BaseAssigner):"
+        line: 10
+        action: run
+        phase: P4
+        use: NWD-RKA 基线
+
+  NWD:
+    github: jwwangchn/NWD
+    commit: 9775ac2d24354895fbdf5b8db1f1600c01c54e33
+    license: Apache-2.0
+    copy_policy: reference_only
+    env: none
+    role: 只读参考；优先使用 mmdet-aitod（mmdet 2.13.0 环境过旧）
+    note: 本仓库 wasserstein_loss 默认 constant=12.8，与 mmdet-aitod 的 12.7 不同；本项目统一用 12.7
+    extract:
+      - id: nwd.loss.wasserstein
+        file: mmdet/models/losses/iou_loss.py
+        anchor: "def wasserstein_loss(pred, target, eps=1e-7, mode='exp', gamma=1, constant=12.8):"
+        line: 223
+        action: read
+        phase: P2
+        use: NWD 损失形式参考
+      - id: nwd.nms.wasserstein
+        file: mmdet/core/post_processing/wasserstein_nms.py
+        anchor: "def wasserstein_nms(dets, scores, iou_threshold, labels=None):"
+        line: 13
+        action: read
+        phase: P4
+        use: NWD-NMS（CNN 基线后处理参考）
+
+  mmdet-rfla:
+    github: Chasel-Tsui/mmdet-rfla
+    commit: 198977b5e198005fec783e81f10f9363946d2ef8
+    license: MIT
+    copy_policy: allowed_with_attribution
+    env: env-mmdet2-old
+    role: 高斯感受野先验参考；RFLA 基线（可选）
+    extract:
+      - id: rfla.head.gen_trf
+        file: mmdet/models/dense_heads/rfla_fcos_head.py
+        anchor: "def gen_trf(self):"
+        line: 653
+        action: read
+        phase: P2
+        use: 理论感受野计算
+      - id: rfla.metric.kl
+        file: mmdet/core/bbox/iou_calculators/metric_calculator.py
+        anchor: "if mode == 'kl':"
+        line: 118
+        action: read
+        phase: P2
+        use: 高斯 KL 度量
+
+  HS-FPN:
+    github: ShiZican/HS-FPN
+    commit: d7be73e7f1da9be543a3c6d9ab0d25561b94f9b3
+    license: MIT
+    copy_policy: allowed_with_attribution
+    env: env-mmdet2
+    role: 频域路线基线（AAAI 2025），在 mmdet-aitod 中运行
+    extract:
+      - id: hsfpn.hfp
+        file: hs_fpn.py
+        anchor: "class HFP(BaseModule):"
+        line: 122
+        action: run
+        phase: P4
+        use: 高频感知模块
+      - id: hsfpn.sdp
+        file: hs_fpn.py
+        anchor: "class SDP(BaseModule):"
+        line: 146
+        action: run
+        phase: P4
+        use: 空间依赖感知模块
+      - id: hsfpn.neck
+        file: hs_fpn.py
+        anchor: "class HS_FPN(BaseModule):"
+        line: 209
+        action: run
+        phase: P4
+        use: 整体颈部，替换 FPN
+
+  DyFrDet:
+    github: ManOfStory/DyFrDet
+    commit: 057a787db8bb17451ad1119b8fb7959120a05e29
+    license: none
+    copy_policy: run_only
+    env: env-mmdet2-old
+    role: 频域路线基线（arXiv 2026-08，发表状态未确认）
+    extract:
+      - id: dyfrdet.neck
+        file: mmdet-dyfrdet/mmdet/models/necks/dyfrrpn.py
+        anchor: "class DyFrFPN(BaseModule):"
+        line: 13
+        action: run
+        phase: P4
+        use: 动态频带抑制颈部
+
+  SFDNet:
+    github: ManOfStory/SFDNet
+    commit: 7d0dd44af1693d16642943ee45b26a576a0d4e20
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-mmdet3
+    role: 最接近的竞争工作之一（ECCV 2026，频谱解耦）
+    extract:
+      - id: sfdnet.backbone
+        file: detection/model.py
+        anchor: "class MM_SpatialMamba(BaseModule, Backbone_SpatialMamba):"
+        line: 30
+        action: run
+        phase: P4
+        use: 骨干
+      - id: sfdnet.config.aitod_cnn
+        file: detection/configs/SFDNet/aitod/SFDNet_CNN.py
+        anchor: null
+        line: null
+        action: run
+        phase: P4
+        use: AI-TOD 配置（CNN 版）
+
+  DQ-DETR:
+    github: hoiliu-0801/DQ-DETR
+    commit: c5246797b111d7e5da9e6c20667fe0901aae35ba
+    license: none
+    copy_policy: run_only
+    env: env-dino
+    role: 基线（ECCV 2024）；注意 Katie0723/DQ-DETR 只有 README
+    extract:
+      - id: dqdetr.ccm
+        file: models/dqdetr/ccm.py
+        anchor: "class CategoricalCounting(nn.Module):"
+        line: 6
+        action: run
+        phase: P4
+        use: 计数决定查询数
+
+  FSDETR:
+    github: YT3DVision/FSDETR
+    commit: 5afd5fc78472535d3ad6e4fa0609e870f924b274
+    license: none
+    copy_policy: run_only
+    env: env-rtdetr
+    role: 频空路线基线（arXiv 2026-04）
+    extract:
+      - id: fsdetr.freqspatial
+        file: modules/custom_block.py
+        anchor: "class FreqSpatial(nn.Module):"
+        line: 72
+        action: run
+        phase: P4
+        use: 频空模块
+
+  SDS-Net:
+    github: PhysiLearn/SDS-Net
+    commit: d2396185f3be0045bc8057bb0b2f2a10e74bcece
+    license: MIT
+    copy_policy: allowed_with_attribution
+    env: env-irstd
+    role: 红外浅深双分支基线
+    extract:
+      - id: sdsnet.shallow
+        file: model/SDSNet.py
+        anchor: "class Shallow_branch(nn.Module):"
+        line: 161
+        action: run
+        phase: P3
+        use: 浅层分支
+      - id: sdsnet.deep
+        file: model/SDSNet.py
+        anchor: "class Deep_branch(nn.Module):"
+        line: 193
+        action: run
+        phase: P3
+        use: 深层分支
+
+  BasicIRSTD:
+    github: XinyiYing/BasicIRSTD
+    commit: 95650c3970da070473ae7cbd98d1d610aa69fd5b
+    license: none
+    copy_policy: run_only
+    env: env-irstd
+    role: 红外评测
+    extract:
+      - id: irstd.metric.miou
+        file: metrics.py
+        anchor: "class mIoU():"
+        line: 5
+        action: run
+        phase: P3
+        use: 像素级 IoU
+      - id: irstd.metric.pdfa
+        file: metrics.py
+        anchor: "class PD_FA():"
+        line: 33
+        action: run
+        phase: P3
+        use: 目标级 Pd / Fa
+
+  CFINet:
+    github: shaunyuan22/CFINet
+    commit: 45af342276e883aaacd49e280dba641331786603
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-mmdet2
+    role: 仅用其 SODA-D 切图工具
+    extract:
+      - id: cfinet.sodad_split
+        file: tools/img_split/sodad_split.py
+        anchor: null
+        line: null
+        action: run
+        phase: P0
+        use: SODA-D 切分为子图
+
+  DEIM:
+    github: ShihuaHuang95/DEIM
+    commit: 09d35d53d39ee3145a1e61e3a989b28b9468d1dd
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-dfine
+    role: 可选基线
+    extract:
+      - id: deim.criterion.mal
+        file: engine/deim/deim_criterion.py
+        anchor: "def loss_labels_mal("
+        line: 111
+        action: read
+        phase: P4
+        use: MAL 分类损失（Dome-DETR 中也有同名函数）
+
+  rf-detr:
+    github: roboflow/rf-detr
+    commit: d7d7e4caa22a32fd628dec1016ed040206dc8db6
+    license: Apache-2.0
+    copy_policy: allowed_with_attribution
+    env: env-rfdetr
+    role: 通用实时 DETR 基线（ICLR 2026）
+    extract:
+      - id: rfdetr.torch_req
+        file: pyproject.toml
+        anchor: '"torch>=2.2.0"'
+        line: 41
+        action: run
+        phase: P4
+        use: 环境版本依据
+
+excluded:
+  - {github: Katie0723/DQ-DETR, reason: 只有 README，无代码}
+  - {github: khayrulbuet13/vgtok, reason: 空仓库，无任何分支}
+  - {github: nevereverinsomnia/FSDC-DETR, reason: 只有 README、一张图和许可证}
+  - {github: llx-xupt/PA-AHDPC, reason: MATLAB 代码，GPL 许可证，不能混入本项目}

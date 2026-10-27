@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/raw/
+outputs/**/predictions*.json
+outputs/**/*.pth
+outputs/**/*.pt
