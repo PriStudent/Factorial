@@ -7,6 +7,7 @@
 
 - P0.1 环境：`verify_all.sh` 无失败；`verify_manifest.py --strict` 58 项通过、`verify_baselines.py --strict` 40 项通过；`test_torch_parity.py` 的 `torch_ops`（NWD、PSF 渲染）在本机第一次真正运行并 PASS。`envs/locks/env-dfine.{txt,check.json}` 已提交。
 - 修复：`third_party/pins.tsv` 漏了 `NWD`（清单已登记其提交 9775ac2），导致 strict 失败；已补并拉取。Windows 上 `make_cmd.py`、`make_sodad_split_configs.py` 生成反斜杠路径，已改为正斜杠。
+- P0.3：Q1 已关闭（见下表）。注意：Dome-DETR 仓库把 `.pyc` 提交进了 git，用 Python 3.11 运行会改写它们并使 `verify_third_party` 失败；已设置用户环境变量 `PYTHONDONTWRITEBYTECODE=1`，若再出现用 `git -C third_party/Dome-DETR checkout -- .` 恢复（只丢弃字节码缓存）。
 - P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 只有图像，缺带忽略区域的原始标注，等待用户重新下载。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
@@ -33,7 +34,7 @@
 
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
-| Q1 | `orig_size` 在 Dome-DETR 的数据变换后是否仍在 targets 中 | P0 任务 5 |
+| Q1 | **已关闭（2026-10-28）**：`orig_size` 在训练与验证的 targets 中都保留（实验 P0-H0-20261028-113106-s0，`orig_size_present_everywhere: true`；AI-TOD-v2 图像 800×800）。NWD 匹配器可用 | P0.3 |
 | Q2 | PyTorch 代码（torch_ops、adapters、启动器）从未运行过。进展：`torch_ops` 的 NWD 与 PSF 渲染已通过 `tests/test_torch_parity.py`（2026-10-28，本机 GPU 环境）；adapters 与启动器仍未运行 | P0 任务 3 |
 | Q3 | Dome-DETR 官方 AI-TOD 配置中的数据路径为作者本机路径，需本地配置覆盖 | P0 任务 6 |
 | Q4 | `kappa_power`、`prior_std`、σ_p、Δ 只在合成数据上设过值 | P1 任务 1–3 |
