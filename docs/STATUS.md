@@ -1,6 +1,6 @@
 # 项目状态
 
-**当前阶段**：P0 进行中（P0.1 完成，P0.2 的 AI-TOD-v2 部分完成，VisDrone 缺原始标注）。执行手册：`docs/GUIDE.md`。
+**当前阶段**：P0 进行中（P0.1、P0.2 完成：AI-TOD-v2 与 VisDrone 已冻结；P0.4 冒烟训练/测试/`--backend both` 通过）。执行手册：`docs/GUIDE.md`。
 **最后更新**：2026-10-28
 
 ## P0 进度（本机：Windows 11，RTX 3090，env-dfine = Python 3.11.9 + torch 2.5.1+cu121）
@@ -12,7 +12,7 @@
 - P0.4 冒烟训练 + 测试（**仅管线检查，不是基线**）：Windows 上 `--ngpu 1` 以非分布式单进程运行（无 NCCL；DDP 在默认 gloo 组上失败，见 `make_cmd.py`），与论文的 4 卡配置不同，F3（单卡/多卡）要注意。`total_batch_size=8` 时 GPU 显存顶满（24.2/24.5 GB），约 76 秒/迭代（Windows 溢出到系统内存，推测），已中止（P0-H0-20261028-114238-s0，保留，无 registry 行）；`total_batch_size=2` 时约 1.4–1.9 迭代/秒，1 epoch 约 62 分钟（P0-H0-20261028-132254-s0，退出码 0，holdout AP 0.043）。测试步（P0-H0-20261028-142530-s0）退出码 0，产生 `predictions_test.json`（1.76 GB，11498356 个框）→ Q-EVAL-3 关闭。受控协议的正式实验要求基线与方法全局批大小一致：batch 2 不是配方值，**这些运行不得与其他运行比较**。`metrics.json` 只由 `eval.evaluate` 写入，训练/测试运行没有它是预期行为。
 - `eval.evaluate --backend both`（冒烟预测）：**FAIL**（P0-H0-20261028-145122-s0）。两套 precision 不一致，参数一致（areaRng/maxDets 与 AI-TOD 官方相同），NumPy 实现 AP=0.04672。在前 500 张图上的诊断：121200 个 precision 元素中 89 个差 >1e-6（最大 0.014），全部在第 3 类、IoU 0.50/0.55，AP 差 2.5e-6。最初推测是同分排序，**经检验否定**（按官方顺序把所有分数改成互不相同后差异不变）。二分定位到图像 0：真正原因是 AI-TOD-v2 的标注 id 从 0 开始，id 0 是图像 0 的一个 6×7 像素的 ship；faster_coco_eval_aitod 沿用 pycocotools 的做法，用 gt id 记录匹配，id 0 被当成"未匹配"（匹配到它的检测记成误检，它本身记成漏检）。NumPy 实现记的是序号，不受影响。把 gt id 整体 +1 后两者差 ≤ 2.2e-16（图像 0 与前 500 张图）。修复：`run_faster` 在 gt id ≤ 0 时在临时副本里平移 id（数据文件、锁文件、容差 1e-6 都不改），`metrics.json` 的 `faster.gt_id_shift` 记录平移量；回归测试 `test_gt_id_zero`（已确认去掉平移时该数据上差 0.6）。见 Q-EVAL-4。
 - 注意：Dome-DETR 训练中自带的评测（faster_coco_eval_aitod）同样会把 id 0 的 gt 记成漏检，所以训练日志里的 AP 略低于 `eval.evaluate`（与 Q-EVAL-1 有关；训练日志的数字本来就不作为证据）。
-- P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 只有图像，缺带忽略区域的原始标注，等待用户重新下载。
+- P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 已准备并冻结锁文件（2026-10-28）：原始标注 `annotations/*.txt` 用 HTTP Range 只从官方 zip 的 Ultralytics 镜像（github.com/ultralytics/assets v0.0.0）中取出（约 43 MB）；核对：8629 张本机图像的 CRC32/大小与 zip 记录一致，用本机 `F:\1qyh\data\VisDrone2019\visdrone2yolo.py` 的算式转换后与已有 YOLO 标签 8629 个文件逐字相同，8 字段、含类别 0 忽略区域（来源与核对记录：`$GEOPHYS_DATA/raw/visdrone/_provenance/`）。dome 协议：trainval 7019 张 / 392155 框，test 1610 张 / 77282 框，10 类；train_sub 6668、holdout 351（seed 0）。clean 协议框数（343205/38759/75102）与本机第三方 COCO 转换版完全一致。本机原有的 VisDrone COCO json（`C:\dataset\…`、`F:\2data\…`）是第三方转换版（无忽略区域），不用作输入。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
 

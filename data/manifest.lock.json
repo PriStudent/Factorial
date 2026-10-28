@@ -164,5 +164,203 @@
       "missing_image_files": 0,
       "ann_sha256": "07f289bf96f93a555ec9d0a3d8c05386112dd86c1f56ebfd634a0be6af5f5a86"
     }
+  },
+  "visdrone": {
+    "trainval": {
+      "images": 7019,
+      "annotations": 392155,
+      "categories": [
+        [
+          1,
+          "pedestrian"
+        ],
+        [
+          2,
+          "people"
+        ],
+        [
+          3,
+          "bicycle"
+        ],
+        [
+          4,
+          "car"
+        ],
+        [
+          5,
+          "van"
+        ],
+        [
+          6,
+          "truck"
+        ],
+        [
+          7,
+          "tricycle"
+        ],
+        [
+          8,
+          "awning-tricycle"
+        ],
+        [
+          9,
+          "bus"
+        ],
+        [
+          10,
+          "motor"
+        ]
+      ],
+      "mean_object_size_px": 36.009,
+      "missing_image_files": 0,
+      "ann_sha256": "32e0399510ad16b4d2af8b8d385dbafaaccabfcab3b09c2210c1337d24b5c08e"
+    },
+    "test": {
+      "images": 1610,
+      "annotations": 77282,
+      "categories": [
+        [
+          1,
+          "pedestrian"
+        ],
+        [
+          2,
+          "people"
+        ],
+        [
+          3,
+          "bicycle"
+        ],
+        [
+          4,
+          "car"
+        ],
+        [
+          5,
+          "van"
+        ],
+        [
+          6,
+          "truck"
+        ],
+        [
+          7,
+          "tricycle"
+        ],
+        [
+          8,
+          "awning-tricycle"
+        ],
+        [
+          9,
+          "bus"
+        ],
+        [
+          10,
+          "motor"
+        ]
+      ],
+      "mean_object_size_px": 30.254,
+      "missing_image_files": 0,
+      "ann_sha256": "230b524a06879788f0647d2f17b61ed0705080c485b9971c9dfbe5c90a212e9a"
+    },
+    "train_sub": {
+      "images": 6668,
+      "annotations": 373197,
+      "categories": [
+        [
+          1,
+          "pedestrian"
+        ],
+        [
+          2,
+          "people"
+        ],
+        [
+          3,
+          "bicycle"
+        ],
+        [
+          4,
+          "car"
+        ],
+        [
+          5,
+          "van"
+        ],
+        [
+          6,
+          "truck"
+        ],
+        [
+          7,
+          "tricycle"
+        ],
+        [
+          8,
+          "awning-tricycle"
+        ],
+        [
+          9,
+          "bus"
+        ],
+        [
+          10,
+          "motor"
+        ]
+      ],
+      "mean_object_size_px": 35.936,
+      "missing_image_files": 0,
+      "ann_sha256": "04e768da17f529ed2a399a469499587aafc99ea70dd6ce1a344e138fd62615b3"
+    },
+    "holdout": {
+      "images": 351,
+      "annotations": 18958,
+      "categories": [
+        [
+          1,
+          "pedestrian"
+        ],
+        [
+          2,
+          "people"
+        ],
+        [
+          3,
+          "bicycle"
+        ],
+        [
+          4,
+          "car"
+        ],
+        [
+          5,
+          "van"
+        ],
+        [
+          6,
+          "truck"
+        ],
+        [
+          7,
+          "tricycle"
+        ],
+        [
+          8,
+          "awning-tricycle"
+        ],
+        [
+          9,
+          "bus"
+        ],
+        [
+          10,
+          "motor"
+        ]
+      ],
+      "mean_object_size_px": 37.432,
+      "missing_image_files": 0,
+      "ann_sha256": "3e203ba3d77dac89a3429ce4238c292fa02b4033ab6a9ab928102e9145f3f84b"
+    }
   }
 }
