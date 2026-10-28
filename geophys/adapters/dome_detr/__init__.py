@@ -6,4 +6,8 @@
     仅在设置 GEOPHYS_PRED_OUT 时多做“导出预测”，评测数字不变（见该文件头）
 """
 from . import export_eval  # noqa: F401
-from .matcher_nwd import NWDHungarianMatcher  # noqa: F401
+try:
+    from .matcher_nwd import NWDHungarianMatcher  # noqa: F401
+except ModuleNotFoundError as e:   # BUTR 重建版的目录是 src/zoo/models，没有 src.zoo.dome；它不用 NWD 匹配，只需要 export_eval
+    if e.name != "src.zoo.dome":
+        raise
