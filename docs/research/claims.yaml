@@ -118,3 +118,75 @@ claims:
   value: 0.19151398740068648
   tol: 1.0e-09
   status: neutral
+- id: P0-REL-DOMES-AITOD-1
+  statement: AI-TOD-v2 test、官方协议、Dome-DETR-S 公开权重（aitod-s-best.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 32.1（baselines/registry.yaml，README.md:50），差 0.10，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.31996513240479435
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-DOMEL-AITOD-1
+  statement: AI-TOD-v2 test、官方协议、Dome-DETR-L 公开权重（aitod-l-best.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 34.7（baselines/registry.yaml，README.md:52），差 0.00，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-193021-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3469953780352021
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-DOMEM-VISVAL-1
+  statement: VisDrone 官方 val（548 张）、官方协议、Dome-DETR-M 公开权重（dome-m-visdrone_converted.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 38.9（baselines/registry.yaml，README.md:54），差 0.01，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-214605-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.38885346893138734
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-DOMES-VISVAL-1
+  statement: VisDrone 官方 val（548 张）、官方协议、Dome-DETR-S 公开权重（dome-s-visdrone_converted.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 35.9（baselines/registry.yaml，README.md:53），差 0.58，超出 P0.5 规定的 0.5 AP；原因未查明，不得挑选权重或种子使其“成功”
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-214910-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.35318710620061244
+  tol: 1.0e-09
+  status: refutes
+- id: P0-REL-DOMEL-VISVAL-1
+  statement: VisDrone 官方 val（548 张）、官方协议、Dome-DETR-L 公开权重（dome-l-visdrone_converted.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 39.0（baselines/registry.yaml，README.md:55），差 0.01，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-215217-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.38994015805895216
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-DOMEM-VISTEST-1
+  statement: VisDrone test-dev（1610 张；与 README 的划分不同，不可比）、Dome-DETR-M 公开权重、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-201607-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.29413907562713587
+  tol: 1.0e-09
+  status: neutral
+- id: P0-REL-DOMES-VISTEST-1
+  statement: VisDrone test-dev（1610 张；与 README 的划分不同，不可比）、Dome-DETR-S 公开权重、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-213750-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2681312145815835
+  tol: 1.0e-09
+  status: neutral
+- id: P0-REL-DOMEL-VISTEST-1
+  statement: VisDrone test-dev（1610 张；与 README 的划分不同，不可比）、Dome-DETR-L 公开权重、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP
+  hypothesis: H0
+  scope: visdrone
+  evidence: outputs/P0-H0-20261028-214209-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.29517047315401385
+  tol: 1.0e-09
+  status: neutral
