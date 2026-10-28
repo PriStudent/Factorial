@@ -37,7 +37,9 @@ SPLITS = {
     "visdrone": {"trainval": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/trainval.json"),
                  "train_sub": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/train_sub.json"),
                  "holdout": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/holdout.json"),
-                 "test": ("coco/visdrone/images/test", "coco/visdrone/annotations/test.json")},
+                 "test": ("coco/visdrone/images/test", "coco/visdrone/annotations/test.json"),
+                 # 官方 val（548 张）：Dome-DETR 的 README 与训练日志在这个划分上评测；由 scripts/data/subset_coco.py 从 trainval 取出
+                 "val": ("coco/visdrone/images/trainval", "work/visdrone/val.json")},
 }
 
 
@@ -92,7 +94,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--ngpu", type=int, default=1)
     p.add_argument("--ckpt")
-    p.add_argument("--eval-split", choices=["test", "holdout"], default="test", help="--mode test 时评测哪个划分")
+    p.add_argument("--eval-split", choices=["test", "holdout", "val"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重）")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--epochs", type=int, help="只用于冒烟测试")
     p.add_argument("--port-offset", type=int, default=0)
