@@ -9,6 +9,8 @@
 - 修复：`third_party/pins.tsv` 漏了 `NWD`（清单已登记其提交 9775ac2），导致 strict 失败；已补并拉取。Windows 上 `make_cmd.py`、`make_sodad_split_configs.py` 生成反斜杠路径，已改为正斜杠。
 - P0.3：Q1 已关闭（见下表）。注意：Dome-DETR 仓库把 `.pyc` 提交进了 git，用 Python 3.11 运行会改写它们并使 `verify_third_party` 失败；已设置用户环境变量 `PYTHONDONTWRITEBYTECODE=1`，若再出现用 `git -C third_party/Dome-DETR checkout -- .` 恢复（只丢弃字节码缓存）。
 - P0.4 冒烟训练第一次尝试（P0-H0-20261028-113837-s0）：**实际失败**，log 末尾为 `RuntimeError: use_libuv was requested but PyTorch was build without libuv support`（torch 2.5.1 Windows 版的 torchrun），但 run_card/registry 记成了退出码 0 —— 原因是 `make_cmd.py --exec` 在 Windows 上用 `os.execvp`，不传回子进程退出码。该记录保留不删（规则 8），**不得当作成功的运行引用**。修复：Windows 上改用 `subprocess` 传回真实退出码、把 `env VAR=…` 前缀转成环境变量、默认 `USE_LIBUV=0`；重跑使用新的实验 ID。
+- P0.4 冒烟训练 + 测试（**仅管线检查，不是基线**）：Windows 上 `--ngpu 1` 以非分布式单进程运行（无 NCCL；DDP 在默认 gloo 组上失败，见 `make_cmd.py`），与论文的 4 卡配置不同，F3（单卡/多卡）要注意。`total_batch_size=8` 时 GPU 显存顶满（24.2/24.5 GB），约 76 秒/迭代（Windows 溢出到系统内存，推测），已中止（P0-H0-20261028-114238-s0，保留，无 registry 行）；`total_batch_size=2` 时约 1.4–1.9 迭代/秒，1 epoch 约 62 分钟（P0-H0-20261028-132254-s0，退出码 0，holdout AP 0.043）。测试步（P0-H0-20261028-142530-s0）退出码 0，产生 `predictions_test.json`（1.76 GB，11498356 个框）→ Q-EVAL-3 关闭。受控协议的正式实验要求基线与方法全局批大小一致：batch 2 不是配方值，**这些运行不得与其他运行比较**。`metrics.json` 只由 `eval.evaluate` 写入，训练/测试运行没有它是预期行为。
+- `eval.evaluate --backend both`（冒烟预测）：**FAIL**（P0-H0-20261028-145122-s0）。两套 precision 不一致，参数一致（areaRng/maxDets 与 AI-TOD 官方相同），NumPy 实现 AP=0.04672。在前 500 张图上的诊断：121200 个 precision 元素中 89 个差 >1e-6（最大 0.014），全部在第 3 类、IoU 0.50/0.55，AP 差 2.5e-6。第 3 类有 6593 个框与别的框分数完全相同（最大并列组 444 个），其他类几乎没有（第 5 类有 2067 个并列但无差异）→ 推测是同分排序不同；**未证实**。见 Q-EVAL-4。
 - P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 只有图像，缺带忽略区域的原始标注，等待用户重新下载。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
@@ -49,7 +51,8 @@
 | --- | --- | --- |
 | Q-EVAL-1 | Dome-DETR 自带评测打印的 AP 与 `eval/` 是否一致 | P0.5 |
 | Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 |
-| Q-EVAL-3 | `export_eval.py` 的同名覆盖注册在真实环境中是否生效（是否产生 predictions_*.json） | P0.4 |
+| Q-EVAL-3 | **已关闭（2026-10-28）**：`export_eval.py` 的覆盖注册生效，测试步产生 `predictions_test.json`（P0-H0-20261028-142530-s0） | P0.4 |
+| Q-EVAL-4 | `--backend both` 在 1 epoch 冒烟预测上失败：NumPy 与 faster_coco_eval_aitod 的 precision 在同分框（第 3 类）处不同。待验证：（a）同分排序是否确为原因（给分数加极小扰动或固定排序后比较）；（b）收敛模型（P0.5 公开权重）的预测上是否通过。不得放宽 `atol=1e-6` 来凑通过；若确为同分排序，需由人决定怎么处理 | P0.5 |
 | Q-DATA-1 | SODA-D 原图目录是否按划分分子目录 | 下载 SODA-D 时 |
 | Q-DATA-2 | BasicIRSTD 包内 SIRST-v1 的测试划分是否等于 sirst 官方 idx_427/test.txt | 下载 BasicIRSTD 包时 |
 | Q-DATA-3 | **已记录（2026-10-28）**：本机的 v2 标注文件名为 `aitodv2_{trainval,test,train,val}.json`（来自用户 Downloads，与 mmdet-aitod 配置里的 `small_*_v2_2.0.json` 不同名）；图像数（trainval 14018 / test 14018，共 28036）与文件名逐一对应 AI-TOD.zip 内的图像，无缺失无多余。标注内容与官方 v2 是否逐字相同未能核实（无官方哈希） | 下载时 |
