@@ -1,0 +1,45 @@
+[submodule "third_party/Dome-DETR"]
+	path = third_party/Dome-DETR
+	url = https://github.com/RicePasteM/Dome-DETR.git
+[submodule "third_party/BUTR"]
+	path = third_party/BUTR
+	url = https://github.com/zhangyi-magic/BUTR.git
+[submodule "third_party/D-FINE"]
+	path = third_party/D-FINE
+	url = https://github.com/Peterande/D-FINE.git
+[submodule "third_party/DEIM"]
+	path = third_party/DEIM
+	url = https://github.com/ShihuaHuang95/DEIM.git
+[submodule "third_party/rf-detr"]
+	path = third_party/rf-detr
+	url = https://github.com/roboflow/rf-detr.git
+[submodule "third_party/DQ-DETR"]
+	path = third_party/DQ-DETR
+	url = https://github.com/hoiliu-0801/DQ-DETR.git
+[submodule "third_party/mmdet-aitod"]
+	path = third_party/mmdet-aitod
+	url = https://github.com/Chasel-Tsui/mmdet-aitod.git
+[submodule "third_party/mmdet-rfla"]
+	path = third_party/mmdet-rfla
+	url = https://github.com/Chasel-Tsui/mmdet-rfla.git
+[submodule "third_party/HS-FPN"]
+	path = third_party/HS-FPN
+	url = https://github.com/ShiZican/HS-FPN.git
+[submodule "third_party/DyFrDet"]
+	path = third_party/DyFrDet
+	url = https://github.com/ManOfStory/DyFrDet.git
+[submodule "third_party/SFDNet"]
+	path = third_party/SFDNet
+	url = https://github.com/ManOfStory/SFDNet.git
+[submodule "third_party/CFINet"]
+	path = third_party/CFINet
+	url = https://github.com/shaunyuan22/CFINet.git
+[submodule "third_party/FSDETR"]
+	path = third_party/FSDETR
+	url = https://github.com/YT3DVision/FSDETR.git
+[submodule "third_party/SDS-Net"]
+	path = third_party/SDS-Net
+	url = https://github.com/PhysiLearn/SDS-Net.git
+[submodule "third_party/BasicIRSTD"]
+	path = third_party/BasicIRSTD
+	url = https://github.com/XinyiYing/BasicIRSTD.git
