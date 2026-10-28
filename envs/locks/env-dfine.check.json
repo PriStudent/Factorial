@@ -1,0 +1,55 @@
+{
+  "env": "env-dfine",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.5.1+cu121",
+  "cuda_available": true,
+  "cuda": "12.1",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090"
+  ],
+  "torchvision": "0.20.1+cu121",
+  "faster_coco_eval": "1.8.0",
+  "faster_coco_eval_aitod": "1.0.2",
+  "mmcv": null,
+  "mmdet": null,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "faster_coco_eval_aitod_default": {
+    "areaRng": [
+      [
+        0.0,
+        10000000000.0
+      ],
+      [
+        0.0,
+        64.0
+      ],
+      [
+        64.0,
+        256.0
+      ],
+      [
+        256.0,
+        1024.0
+      ],
+      [
+        1024.0,
+        10000000000.0
+      ]
+    ],
+    "maxDets": [
+      1,
+      100,
+      1500
+    ],
+    "areaRngLbl": [
+      "all",
+      "verytiny",
+      "tiny",
+      "small",
+      "medium"
+    ]
+  },
+  "matches_cocoapi_aitod": true
+}

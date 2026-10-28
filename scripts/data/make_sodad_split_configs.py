@@ -27,6 +27,14 @@ TEMPLATE = os.path.join(ROOT, "third_party", "CFINet", "tools", "img_split", "sp
 KEYS = ("mode", "oriImgDir", "oriAnnDir", "splDir")
 
 
+def _abs(p: str) -> str:
+    """绝对路径，输出统一用正斜杠（Windows 的 Python 也接受）；以 / 开头的路径不强加盘符。"""
+    p = os.path.normpath(p)
+    if not (p.startswith(("/", "\\")) or os.path.isabs(p)):
+        p = os.path.abspath(p)
+    return p.replace("\\", "/")
+
+
 def make(template: dict, raw: str, out_dir: str, split: str, per_split: bool) -> dict:
     missing = [k for k in KEYS if k not in template]
     if missing:
@@ -34,9 +42,9 @@ def make(template: dict, raw: str, out_dir: str, split: str, per_split: bool) ->
     cfg = dict(template)
     cfg["mode"] = split
     img = os.path.join(raw, "Images", split) if per_split else os.path.join(raw, "Images")
-    cfg["oriImgDir"] = os.path.abspath(img)
-    cfg["oriAnnDir"] = os.path.abspath(os.path.join(raw, "Annotations"))
-    cfg["splDir"] = os.path.abspath(os.path.join(out_dir, "split"))
+    cfg["oriImgDir"] = _abs(img)
+    cfg["oriAnnDir"] = _abs(os.path.join(raw, "Annotations"))
+    cfg["splDir"] = _abs(os.path.join(out_dir, "split"))
     return cfg
 
 

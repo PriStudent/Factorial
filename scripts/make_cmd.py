@@ -22,6 +22,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
+def pjoin(*parts):
+    """生成命令里的路径一律用正斜杠（Windows 的 Python 也接受），保证命令在各平台一致。"""
+    return os.path.join(*parts).replace("\\", "/")
+
 # 每个数据集的规范文件（data/manifest.yaml）。split -> (图像目录, 标注文件)
 SPLITS = {
     "aitodv2": {"trainval": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/trainval.json"),
@@ -47,8 +52,8 @@ def build(a, data_root):
 
     def setds(loader, split):
         img, ann = sp[split]
-        upd.append(f"{loader}.dataset.img_folder={os.path.join(data_root, img)}")
-        upd.append(f"{loader}.dataset.ann_file={os.path.join(data_root, ann)}")
+        upd.append(f"{loader}.dataset.img_folder={pjoin(data_root, img)}")
+        upd.append(f"{loader}.dataset.ann_file={pjoin(data_root, ann)}")
 
     if a.family == "butr" and a.dataset == "visdrone":
         raise SystemExit("BUTR × VisDrone 不在对比范围：其测试标注做法未公开（D-VIS-2）")
@@ -62,7 +67,7 @@ def build(a, data_root):
     upd += a.update or []
 
     rd = a.run_dir
-    inner = ["-c", a.config, "--seed", str(a.seed), "--output-dir", os.path.join(rd, "ckpt")]
+    inner = ["-c", a.config, "--seed", str(a.seed), "--output-dir", pjoin(rd, "ckpt")]
     if a.mode == "test":
         if not a.ckpt:
             raise SystemExit("--mode test 需要 --ckpt")
@@ -70,9 +75,9 @@ def build(a, data_root):
     inner += ["-u"] + upd
     env = []
     if a.mode == "test":
-        env = ["env", f"GEOPHYS_PRED_OUT={os.path.join(rd, f'predictions_{a.eval_split}.json')}"]
+        env = ["env", f"GEOPHYS_PRED_OUT={pjoin(rd, f'predictions_{a.eval_split}.json')}"]
     launcher = ["torchrun", f"--nproc_per_node={a.ngpu}", f"--master_port={29500 + a.port_offset + a.seed}",
-                os.path.join(ROOT, "scripts", "launch_detr.py"), "--repo", a.family, "--"]
+                pjoin(ROOT, "scripts", "launch_detr.py"), "--repo", a.family, "--"]
     return env + launcher + inner
 
 
