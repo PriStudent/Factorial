@@ -1,0 +1,20 @@
+{
+  "PPHGNetV2_B0_stage1.pth": {
+    "sha256": "70a372e8cbc59b34c5da2943261ecb633faf304a58e7e05461a27bd8d8b7f3d1",
+    "url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B0_stage1.pth",
+    "size": 7555621,
+    "source": "third_party/Dome-DETR/src/nn/backbone/hgnetv2.py"
+  },
+  "PPHGNetV2_B2_stage1.pth": {
+    "sha256": "41272985db6136ac11732b246c7ea794dcc203d0a8cbc463152c840b9d9f22d1",
+    "url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B2_stage1.pth",
+    "size": 24362501,
+    "source": "third_party/Dome-DETR/src/nn/backbone/hgnetv2.py"
+  },
+  "PPHGNetV2_B4_stage1.pth": {
+    "sha256": "a72ad8d32902c90f5fa07f642034955d0ed9149c46d4d97f0e2ec36344d24bea",
+    "url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B4_stage1.pth",
+    "size": 54559385,
+    "source": "third_party/Dome-DETR/src/nn/backbone/hgnetv2.py"
+  }
+}
