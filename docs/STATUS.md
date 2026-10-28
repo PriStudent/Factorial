@@ -14,6 +14,15 @@
 - 注意：Dome-DETR 训练中自带的评测（faster_coco_eval_aitod）同样会把 id 0 的 gt 记成漏检，所以训练日志里的 AP 略低于 `eval.evaluate`（与 Q-EVAL-1 有关；训练日志的数字本来就不作为证据）。
 - P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 已准备并冻结锁文件（2026-10-28）：原始标注 `annotations/*.txt` 用 HTTP Range 只从官方 zip 的 Ultralytics 镜像（github.com/ultralytics/assets v0.0.0）中取出（约 43 MB）；核对：8629 张本机图像的 CRC32/大小与 zip 记录一致，用本机 `F:\1qyh\data\VisDrone2019\visdrone2yolo.py` 的算式转换后与已有 YOLO 标签 8629 个文件逐字相同，8 字段、含类别 0 忽略区域（来源与核对记录：`$GEOPHYS_DATA/raw/visdrone/_provenance/`）。dome 协议：trainval 7019 张 / 392155 框，test 1610 张 / 77282 框，10 类；train_sub 6668、holdout 351（seed 0）。clean 协议框数（343205/38759/75102）与本机第三方 COCO 转换版完全一致。本机原有的 VisDrone COCO json（`C:\dataset\…`、`F:\2data\…`）是第三方转换版（无忽略区域），不用作输入。
 
+## 数据集范围决定（用户，2026-10-28）
+
+- **两个主数据集**：AI-TOD-v2（主）、VisDrone。训练与评测都在这两个上做。
+- **合成数据（`synthetic_e1`）**：机制基准（已知亚像素真值，检验 GCM/PGBR 机制，H1–H3）。
+- **SIRST**：假设检查（物理模型最接近成立的场景，H7）。
+- **SODA-D**：推迟，当前不做（原图与原始 json 已在 `$GEOPHYS_DATA/raw/sodad`，切图与 `prepare.sh sodad` 暂不运行）。
+- 用户没有提到 TinyPerson、IRSTD-1K、NUDT-SIRST：视为不在当前范围，需要时再问，不自行加入。
+- 影响：P3 的红外外推（H7）以 SIRST 为准；需要时下载 SIRST（公开仓库）。P2 训练算力按两个数据集估算。
+
 ## 已完成：P-1 设计与合成预研究（CPU）
 
 - NumPy 参考实现与 11 项单元测试

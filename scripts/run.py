@@ -78,10 +78,15 @@ def main():
         if os.path.isdir(d):
             third[name] = git_state(d)
 
-    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_id = f"{a.phase}-{a.hypothesis}-{stamp}-s{a.seed}"
-    run_dir = os.path.join(ROOT, "outputs", run_id)
-    os.makedirs(run_dir, exist_ok=False)
+    now = dt.datetime.now()
+    while True:   # 同一秒启动的两个实验（并行运行）会得到同一个 ID：目录已被占用就顺延一秒，不覆盖
+        run_id = f"{a.phase}-{a.hypothesis}-{now.strftime('%Y%m%d-%H%M%S')}-s{a.seed}"
+        run_dir = os.path.join(ROOT, "outputs", run_id)
+        try:
+            os.makedirs(run_dir)
+            break
+        except FileExistsError:
+            now += dt.timedelta(seconds=1)
     out = os.path.join(run_dir, "metrics.json")
     cmd = [c.replace("{out}", out).replace("{run_dir}", run_dir) for c in cmd]
     if "--seed" not in cmd and any("experiments/" in c for c in cmd):
