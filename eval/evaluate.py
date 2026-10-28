@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 
 import numpy as np
 
@@ -51,16 +52,29 @@ def rel(path):
         return os.path.abspath(path).replace("\\", "/")
 
 
-def run_faster(gt_path, dets, params, aitod):
-    """用 faster_coco_eval(_aitod) 计算 precision；返回 (precision 或 None, 实际参数, 说明)。未运行过（本环境无此库）。"""
+def run_faster(gt, gt_path, dets, params, aitod):
+    """用 faster_coco_eval(_aitod) 计算 precision；返回 (precision 或 None, 实际参数, 说明, gt id 平移量)。
+
+    pycocotools 一系（faster_coco_eval 同样）用 gt 的 id 记录匹配，id 0 被当成“未匹配”：匹配到它的检测记成误检、
+    它本身记成漏检。AI-TOD-v2 的标注 id 从 0 开始。NumPy 实现记的是序号，不受影响。指标与 id 的取值无关，
+    所以 id ≤ 0 时在临时副本里整体平移，使最小 id 为 1（数据文件不改）。"""
     try:
         if aitod:
             from faster_coco_eval_aitod import COCO, COCOeval_faster
         else:
             from faster_coco_eval import COCO, COCOeval_faster
     except ImportError as e:
-        return None, None, f"未安装：{e}"
-    gt = COCO(gt_path)
+        return None, None, f"未安装：{e}", 0
+    ids = [a["id"] for a in gt["annotations"]]
+    shift = 1 - min(ids) if ids and min(ids) <= 0 else 0
+    if shift:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "gt.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(dict(gt, annotations=[dict(a, id=a["id"] + shift) for a in gt["annotations"]]), f)
+            gt = COCO(p)
+    else:
+        gt = COCO(gt_path)
     dt = gt.loadRes(dets) if dets else COCO()
     E = COCOeval_faster(gt, dt, iouType="bbox", print_function=print, separate_eval=True)
     lib_default = dict(areaRng=[list(map(float, a)) for a in E.params.areaRng], maxDets=list(E.params.maxDets))
@@ -70,7 +84,7 @@ def run_faster(gt_path, dets, params, aitod):
     E.evaluate()
     E.accumulate()
     prec = getattr(E, "eval", {}).get("precision") if isinstance(getattr(E, "eval", None), dict) else None
-    return (np.asarray(prec) if prec is not None else None), lib_default, "ok"
+    return (np.asarray(prec) if prec is not None else None), lib_default, "ok", shift
 
 
 def main(argv=None):
@@ -103,8 +117,9 @@ def main(argv=None):
     acc = E.accumulate()
     res["metrics"] = E.summarize(acc)
     if a.backend in ("faster", "both"):
-        prec, lib_default, note = run_faster(gt_path, dets, params, aitod=(params.areaRngLbl[1] == "verytiny"))
-        res["faster"] = dict(note=note, lib_default_params=lib_default)
+        prec, lib_default, note, shift = run_faster(gt, gt_path, dets, params,
+                                                    aitod=(params.areaRngLbl[1] == "verytiny"))
+        res["faster"] = dict(note=note, lib_default_params=lib_default, gt_id_shift=shift)
         if note != "ok":
             fail.append(f"faster 后端不可用：{note}")
         else:

@@ -142,6 +142,33 @@ def test_break_rule_hand():
         assert np.allclose(P, ne.COCOEvalNP(gt, dets).evaluate().accumulate()["precision"])
 
 
+def test_gt_id_zero():
+    # AI-TOD-v2 的标注 id 从 0 开始；pycocotools 一系把 id 0 当成“未匹配”（P0-H0-20261028-145122-s0 的 FAIL 原因）
+    gt, dets = make_data(1)
+    gt0 = dict(gt, annotations=[dict(a, id=a["id"] - 1) for a in gt["annotations"]])     # id 从 0 开始
+    p = ne.COCOEvalNP(gt, dets, ne.params_aitod()).evaluate().accumulate()["precision"]
+    p0 = ne.COCOEvalNP(gt0, dets, ne.params_aitod()).evaluate().accumulate()["precision"]
+    assert np.array_equal(p, p0), "NumPy 实现的结果不应依赖 gt id 的取值"
+    try:
+        import faster_coco_eval_aitod  # noqa: F401
+    except ImportError:
+        SKIPPED.append("faster_gt_id_zero（未安装 faster_coco_eval_aitod）")
+        return
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from eval.evaluate import run_faster
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "gt0.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(gt0, f)
+        with contextlib.redirect_stdout(io.StringIO()):
+            pf, _, note, shift = run_faster(gt0, path, dets, ne.params_aitod(), aitod=True)
+    assert note == "ok" and shift == 1, (note, shift)
+    assert np.allclose(pf, p0, atol=1e-6), "id 平移后 faster 应与 NumPy 一致"
+
+
 # ---------------- 不依赖外部实现的性质测试 ----------------
 def test_perfect_detections_give_ap_1():
     gt, _ = make_data(3)
