@@ -43,6 +43,14 @@ def sha256(path):
     return h.hexdigest()
 
 
+def rel(path):
+    """相对项目根的路径；数据在另一个盘符时（Windows）无相对路径，记绝对路径。"""
+    try:
+        return os.path.relpath(path, ROOT).replace("\\", "/")
+    except ValueError:
+        return os.path.abspath(path).replace("\\", "/")
+
+
 def run_faster(gt_path, dets, params, aitod):
     """用 faster_coco_eval(_aitod) 计算 precision；返回 (precision 或 None, 实际参数, 说明)。未运行过（本环境无此库）。"""
     try:
@@ -75,17 +83,17 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
 
-    rel, pfn, ignore, ir = DATASETS[a.dataset]
+    gt_rel, pfn, ignore, ir = DATASETS[a.dataset]
     data_root = os.environ.get("GEOPHYS_DATA", os.path.join(ROOT, "data"))
-    gt_path = a.gt or os.path.join(data_root, rel)
+    gt_path = a.gt or os.path.join(data_root, gt_rel)
     gt = json.load(open(gt_path, encoding="utf-8"))
     dets = json.load(open(a.pred, encoding="utf-8"))
     n_raw = len(dets)
     if ignore:
         dets = extras.filter_ignore_regions(gt, dets, 0.5)
     params = pfn()
-    res = dict(dataset=a.dataset, gt=os.path.relpath(gt_path, ROOT), gt_sha256=sha256(gt_path),
-               pred=os.path.relpath(a.pred, ROOT), pred_sha256=sha256(a.pred),
+    res = dict(dataset=a.dataset, gt=rel(gt_path), gt_sha256=sha256(gt_path),
+               pred=rel(a.pred), pred_sha256=sha256(a.pred),
                n_images=len(gt["images"]), n_pred_raw=n_raw, n_pred_after_ignore_filter=len(dets),
                params=dict(maxDets=params.maxDets, areaRng=params.areaRng, areaRngLbl=params.areaRngLbl),
                score_thr=a.score_thr, backend=a.backend)
