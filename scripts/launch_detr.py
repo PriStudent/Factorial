@@ -47,7 +47,18 @@ def main(argv=None):
     sys.path.insert(0, ROOT)
     import geophys.adapters.dome_detr  # noqa: F401  注册 NWDHungarianMatcher 与导出评测器
     sys.argv = [os.path.join(rdir, "train.py")] + rest
-    runpy.run_path(sys.argv[0], run_name="__main__")
+    run_train(sys.argv[0])
+
+
+def run_train(path):
+    """两个仓库里唯一不带退出码的退出是 HGNetV2 加载预训练权重失败时的 exit()（Dome-DETR hgnetv2.py:554），
+    退出码为 0，run.py 会把没训练的运行记成成功；正常结束不会抛 SystemExit，所以 0/None 一律按失败处理。"""
+    try:
+        runpy.run_path(path, run_name="__main__")
+    except SystemExit as e:
+        if e.code in (None, 0):
+            raise SystemExit(f"{path} 调用了 exit() 但没有给出非零退出码（例如 HGNetV2 预训练权重加载失败），按失败处理") from e
+        raise
 
 
 if __name__ == "__main__":

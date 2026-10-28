@@ -73,6 +73,21 @@ def test_launcher_parse():
             pass
 
 
+def test_bare_exit_is_failure():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        for body, want in (("exit()\n", 1), ("import sys; sys.exit(0)\n", 1), ("import sys; sys.exit(3)\n", 3), ("x = 1\n", None)):
+            p = os.path.join(d, "train.py")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(body)
+            try:
+                launch_detr.run_train(p)
+                got = None
+            except SystemExit as e:
+                got = e.code if isinstance(e.code, int) else 1     # 字符串退出码 → 进程退出码 1
+            assert got == want, (body, got)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
