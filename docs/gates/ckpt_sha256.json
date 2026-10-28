@@ -1,0 +1,58 @@
+{
+  "aitod-s-best.pth": {
+    "sha256": "1b10ac2c78a83363b9577ddd74d1001ac8414a479476fea22138fc769a016ba8",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-s-best.pth",
+    "baseline": "dome_detr",
+    "variant": "S",
+    "source": "README.md:50"
+  },
+  "aitod-m-best.pth": {
+    "sha256": "d0242732410ac329a441e2a39b484bbfbb5f7196170cc0379a761ac0cf835d6b",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-m-best.pth",
+    "baseline": "dome_detr",
+    "variant": "M",
+    "source": "README.md:51"
+  },
+  "aitod-l-best.pth": {
+    "sha256": "08525b4bd445e1f193bbc2bb252ddae0f144f542912a95a38111c9a4b9a53cbe",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/aitod-l-best.pth",
+    "baseline": "dome_detr",
+    "variant": "L",
+    "source": "README.md:52"
+  },
+  "dome-s-visdrone_converted.pth": {
+    "sha256": "42874302fd97e17c2a23a46a8ec35d2ea4d2ffe479f0d632c1327fafbf910eb7",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-s-visdrone_converted.pth",
+    "baseline": "dome_detr",
+    "variant": "S-VisDrone",
+    "source": "README.md:53"
+  },
+  "dome-m-visdrone_converted.pth": {
+    "sha256": "3a0d1db3c68fac5239e1b43b4c6f765b1330e6961070113f4ea39dbdbf8846a6",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-m-visdrone_converted.pth",
+    "baseline": "dome_detr",
+    "variant": "M-VisDrone",
+    "source": "README.md:54"
+  },
+  "dome-l-visdrone_converted.pth": {
+    "sha256": "e230db14242f95097efa8f19e9420e17f9fe7a61c4e6d4f7f1881d48f6789039",
+    "url": "https://huggingface.co/RicePasteM/Dome-DETR/resolve/main/best_ckpts_dome_2026/dome-l-visdrone_converted.pth",
+    "baseline": "dome_detr",
+    "variant": "L-VisDrone",
+    "source": "README.md:55"
+  },
+  "butr_s_aitodv2.pth": {
+    "sha256": "83e7aa585b4e549c58cfba2c2fced2593ce544ed16e71b7f76b222ff781c9a4e",
+    "url": "https://github.com/zhangyi-magic/BUTR/releases/download/checkpoints/butr_s_aitodv2.pth",
+    "baseline": "butr",
+    "variant": "S",
+    "source": "README.md:30"
+  },
+  "butr_l_aitodv2.pth": {
+    "sha256": "e54489f397fe263cbe517ef80e6d9b356abdd09b8b687fa01115a0ebb78bf20e",
+    "url": "https://github.com/zhangyi-magic/BUTR/releases/download/checkpoints/butr_l_aitodv2.pth",
+    "baseline": "butr",
+    "variant": "L",
+    "source": "README.md:32"
+  }
+}
