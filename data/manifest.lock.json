@@ -362,5 +362,33 @@
       "missing_image_files": 0,
       "ann_sha256": "3e203ba3d77dac89a3429ce4238c292fa02b4033ab6a9ab928102e9145f3f84b"
     }
+  },
+  "sirst": {
+    "trainval": {
+      "images": 341,
+      "annotations": 424,
+      "categories": [
+        [
+          1,
+          "target"
+        ]
+      ],
+      "mean_object_size_px": 5.915,
+      "missing_image_files": 0,
+      "ann_sha256": "aab94f93d750d023e713f22d12dcdecdd7a9bd5fb01952b487640e3ba2c29598"
+    },
+    "test": {
+      "images": 86,
+      "annotations": 109,
+      "categories": [
+        [
+          1,
+          "target"
+        ]
+      ],
+      "mean_object_size_px": 5.89,
+      "missing_image_files": 0,
+      "ann_sha256": "5069fe6f71bbc456637b985ecb9f7c7dbf9d3cde184836d88b486001c6bd32f9"
+    }
   }
 }

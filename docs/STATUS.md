@@ -21,7 +21,8 @@
 - **SIRST**：假设检查（物理模型最接近成立的场景，H7）。
 - **SODA-D**：推迟，当前不做（原图与原始 json 已在 `$GEOPHYS_DATA/raw/sodad`，切图与 `prepare.sh sodad` 暂不运行）。
 - 用户没有提到 TinyPerson、IRSTD-1K、NUDT-SIRST：视为不在当前范围，需要时再问，不自行加入。
-- 影响：P3 的红外外推（H7）以 SIRST 为准；需要时下载 SIRST（公开仓库）。P2 训练算力按两个数据集估算。
+- 影响：P3 的红外外推（H7）以 SIRST 为准。P2 训练算力按两个数据集估算。
+- SIRST 已下载、转换并冻结锁文件（2026-10-28）：来自 github.com/YimianDai/sirst @ 9ad1a3f（文档里固定的提交），`images.zip`/`masks.zip` 去掉 macOS 垃圾文件后放入 `$GEOPHYS_DATA/raw/sirst/`，来源与 zip 哈希见该目录 `PROVENANCE.txt`。427 张图 = trainval 341 + test 86（与官方 `idx_427` 一致，文档 D-IR-6 的实测数），以掩膜 8 连通域为目标：trainval 424 个、test 109 个，1 类，平均边长约 5.9 px。Misc_111 的掩膜尺寸与图像不一致，按 D-IR-4 最近邻缩放（转换时有 WARN）。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
 
