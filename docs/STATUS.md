@@ -19,7 +19,7 @@
 - **两个主数据集**：AI-TOD-v2（主）、VisDrone。训练与评测都在这两个上做。
 - **合成数据（`synthetic_e1`）**：机制基准（已知亚像素真值，检验 GCM/PGBR 机制，H1–H3）。
 - **SIRST**：假设检查（物理模型最接近成立的场景，H7）。
-- **SODA-D**：推迟，当前不做（原图与原始 json 已在 `$GEOPHYS_DATA/raw/sodad`，切图与 `prepare.sh sodad` 暂不运行）。
+- **SODA-D**：实验推迟，数据已就绪（2026-10-28 核对）：`$GEOPHYS_DATA/raw/sodad` 有原图 24828 张（全部 .jpg，平铺在一个 `Images/`）+ 官方格式 train/val/test.json （12383 / 5017 / 7428 张 = 24828，与原图文件一一对应，无缺失、无多余、无重复；抽样 201 张图的尺寸与 json 一致）。标注共 432409 条，其中类别 10 `ignore` 153976 条，其余 278433 条目标，9 类。24828 对应 TPAMI 正式版（manifest 里 arXiv v1 的 24704 不是这一份）。`prepare.sh sodad` 已运行，只生成了切图配置 `work/sodad/configs/split_{train,val,test}.json`（800×800，步长 150，interAreaIgnThr 0.4）；**切图本身未运行**：CFINet 的 `sodad_split.py` 需要 `pycocotools`、`shapely`（env-dfine 里没有；`cv2`、`tqdm` 已有），产物很大，等取消推迟时再装并运行，运行前先估算磁盘。
 - 用户没有提到 TinyPerson、IRSTD-1K、NUDT-SIRST：视为不在当前范围，需要时再问，不自行加入。
 - 影响：P3 的红外外推（H7）以 SIRST 为准。P2 训练算力按两个数据集估算。
 - SIRST 已下载、转换并冻结锁文件（2026-10-28）：来自 github.com/YimianDai/sirst @ 9ad1a3f（文档里固定的提交），`images.zip`/`masks.zip` 去掉 macOS 垃圾文件后放入 `$GEOPHYS_DATA/raw/sirst/`，来源与 zip 哈希见该目录 `PROVENANCE.txt`。427 张图 = trainval 341 + test 86（与官方 `idx_427` 一致，文档 D-IR-6 的实测数），以掩膜 8 连通域为目标：trainval 424 个、test 109 个，1 类，平均边长约 5.9 px。Misc_111 的掩膜尺寸与图像不一致，按 D-IR-4 最近邻缩放（转换时有 WARN）。
@@ -64,7 +64,7 @@
 | Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 |
 | Q-EVAL-3 | **已关闭（2026-10-28）**：`export_eval.py` 的覆盖注册生效，测试步产生 `predictions_test.json`（P0-H0-20261028-142530-s0） | P0.4 |
 | Q-EVAL-4 | `--backend both` 在冒烟预测上失败（P0-H0-20261028-145122-s0）。原因已查明：gt 标注 id 0 被 faster_coco_eval_aitod 当成未匹配（不是同分排序）。已在 `run_faster` 中修复，容差未改。**已关闭（2026-10-28）**：全量重跑 P0-H0-20261028-155255-s0 退出码 0，`precision_equal: true`，`gt_id_shift: 1`，`fail: []` | P0.4 |
-| Q-DATA-1 | SODA-D 原图目录是否按划分分子目录 | 下载 SODA-D 时 |
+| Q-DATA-1 | **已关闭（2026-10-28）**：本机的 SODA-D 原图平铺在一个 `Images/`，不分子目录（24828 张 .jpg 与三个 json 的 file_name 一一对应），不设 `SODAD_PER_SPLIT` | 下载 SODA-D 时 |
 | Q-DATA-2 | BasicIRSTD 包内 SIRST-v1 的测试划分是否等于 sirst 官方 idx_427/test.txt | 下载 BasicIRSTD 包时 |
 | Q-DATA-3 | **已记录（2026-10-28）**：本机的 v2 标注文件名为 `aitodv2_{trainval,test,train,val}.json`（来自用户 Downloads，与 mmdet-aitod 配置里的 `small_*_v2_2.0.json` 不同名）；图像数（trainval 14018 / test 14018，共 28036）与文件名逐一对应 AI-TOD.zip 内的图像，无缺失无多余。标注内容与官方 v2 是否逐字相同未能核实（无官方哈希） | 下载时 |
 | Q-BASE-1 | BUTR 重建版的参数兼容性（公开权重评测与 README 之差） | P0.5 |
