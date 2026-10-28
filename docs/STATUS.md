@@ -1,7 +1,13 @@
 # 项目状态
 
-**当前阶段**：P0（尚未开始）。需要 GPU 服务器。执行手册：`docs/GUIDE.md`。
-**最后更新**：2026-10-27
+**当前阶段**：P0 进行中（P0.1 完成，P0.2 的 AI-TOD-v2 部分完成，VisDrone 缺原始标注）。执行手册：`docs/GUIDE.md`。
+**最后更新**：2026-10-28
+
+## P0 进度（本机：Windows 11，RTX 3090，env-dfine = Python 3.11.9 + torch 2.5.1+cu121）
+
+- P0.1 环境：`verify_all.sh` 无失败；`verify_manifest.py --strict` 58 项通过、`verify_baselines.py --strict` 40 项通过；`test_torch_parity.py` 的 `torch_ops`（NWD、PSF 渲染）在本机第一次真正运行并 PASS。`envs/locks/env-dfine.{txt,check.json}` 已提交。
+- 修复：`third_party/pins.tsv` 漏了 `NWD`（清单已登记其提交 9775ac2），导致 strict 失败；已补并拉取。Windows 上 `make_cmd.py`、`make_sodad_split_configs.py` 生成反斜杠路径，已改为正斜杠。
+- P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 只有图像，缺带忽略区域的原始标注，等待用户重新下载。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
 
@@ -28,7 +34,7 @@
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
 | Q1 | `orig_size` 在 Dome-DETR 的数据变换后是否仍在 targets 中 | P0 任务 5 |
-| Q2 | PyTorch 代码（torch_ops、adapters、启动器）从未运行过 | P0 任务 3 |
+| Q2 | PyTorch 代码（torch_ops、adapters、启动器）从未运行过。进展：`torch_ops` 的 NWD 与 PSF 渲染已通过 `tests/test_torch_parity.py`（2026-10-28，本机 GPU 环境）；adapters 与启动器仍未运行 | P0 任务 3 |
 | Q3 | Dome-DETR 官方 AI-TOD 配置中的数据路径为作者本机路径，需本地配置覆盖 | P0 任务 6 |
 | Q4 | `kappa_power`、`prior_std`、σ_p、Δ 只在合成数据上设过值 | P1 任务 1–3 |
 | Q5 | IRSTD-1K 图像数公开来源不一致（1000 vs 1001）；SODA-D 不同版本数字不同 | 下载时实测并记录 |
@@ -40,11 +46,11 @@
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
 | Q-EVAL-1 | Dome-DETR 自带评测打印的 AP 与 `eval/` 是否一致 | P0.5 |
-| Q-EVAL-2 | `faster_coco_eval_aitod.COCOeval_faster` 的默认 areaRng/maxDets 是否等于 cocoapi-aitod 官方（F21） | P0.1（`envs/check_env.py`） |
+| Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 |
 | Q-EVAL-3 | `export_eval.py` 的同名覆盖注册在真实环境中是否生效（是否产生 predictions_*.json） | P0.4 |
 | Q-DATA-1 | SODA-D 原图目录是否按划分分子目录 | 下载 SODA-D 时 |
 | Q-DATA-2 | BasicIRSTD 包内 SIRST-v1 的测试划分是否等于 sirst 官方 idx_427/test.txt | 下载 BasicIRSTD 包时 |
-| Q-DATA-3 | AI-TOD-v2 标注下载的原始文件名 | 下载时 |
+| Q-DATA-3 | **已记录（2026-10-28）**：本机的 v2 标注文件名为 `aitodv2_{trainval,test,train,val}.json`（来自用户 Downloads，与 mmdet-aitod 配置里的 `small_*_v2_2.0.json` 不同名）；图像数（trainval 14018 / test 14018，共 28036）与文件名逐一对应 AI-TOD.zip 内的图像，无缺失无多余。标注内容与官方 v2 是否逐字相同未能核实（无官方哈希） | 下载时 |
 | Q-BASE-1 | BUTR 重建版的参数兼容性（公开权重评测与 README 之差） | P0.5 |
 | Q-BASE-2 | 非 DETR 系基线（mmdet、DQ-DETR、RF-DETR、SDS-Net）导出 COCO 结果文件的方式 | P4 各基线首次运行时 |
 | Q-ENV-1 | env-dino、env-mmdet2、env-irstd 中由本项目选择的 Python 版本（官方未写明）是否可用 | 搭建时 |

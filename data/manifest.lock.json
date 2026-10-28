@@ -1,0 +1,168 @@
+{
+  "aitodv2": {
+    "trainval": {
+      "images": 14018,
+      "annotations": 376625,
+      "categories": [
+        [
+          0,
+          "airplane"
+        ],
+        [
+          1,
+          "bridge"
+        ],
+        [
+          2,
+          "storage-tank"
+        ],
+        [
+          3,
+          "ship"
+        ],
+        [
+          4,
+          "swimming-pool"
+        ],
+        [
+          5,
+          "vehicle"
+        ],
+        [
+          6,
+          "person"
+        ],
+        [
+          7,
+          "wind-mill"
+        ]
+      ],
+      "mean_object_size_px": 12.672,
+      "missing_image_files": 0,
+      "ann_sha256": "5d18a108b1e440d236a47669fd0a2ecf2cb5c57f588684c11975a03e28ecd262"
+    },
+    "test": {
+      "images": 14018,
+      "annotations": 376121,
+      "categories": [
+        [
+          0,
+          "airplane"
+        ],
+        [
+          1,
+          "bridge"
+        ],
+        [
+          2,
+          "storage-tank"
+        ],
+        [
+          3,
+          "ship"
+        ],
+        [
+          4,
+          "swimming-pool"
+        ],
+        [
+          5,
+          "vehicle"
+        ],
+        [
+          6,
+          "person"
+        ],
+        [
+          7,
+          "wind-mill"
+        ]
+      ],
+      "mean_object_size_px": 12.657,
+      "missing_image_files": 0,
+      "ann_sha256": "9817a75f9bc4a84015881f2ddbf39bcc29635654a0266b210fd382743c927d98"
+    },
+    "train_sub": {
+      "images": 13317,
+      "annotations": 357202,
+      "categories": [
+        [
+          0,
+          "airplane"
+        ],
+        [
+          1,
+          "bridge"
+        ],
+        [
+          2,
+          "storage-tank"
+        ],
+        [
+          3,
+          "ship"
+        ],
+        [
+          4,
+          "swimming-pool"
+        ],
+        [
+          5,
+          "vehicle"
+        ],
+        [
+          6,
+          "person"
+        ],
+        [
+          7,
+          "wind-mill"
+        ]
+      ],
+      "mean_object_size_px": 12.661,
+      "missing_image_files": 0,
+      "ann_sha256": "4c36a0f89b62102dea088296d04d84e8e9ad64a7eca416a74e0853ecca39f829"
+    },
+    "holdout": {
+      "images": 701,
+      "annotations": 19423,
+      "categories": [
+        [
+          0,
+          "airplane"
+        ],
+        [
+          1,
+          "bridge"
+        ],
+        [
+          2,
+          "storage-tank"
+        ],
+        [
+          3,
+          "ship"
+        ],
+        [
+          4,
+          "swimming-pool"
+        ],
+        [
+          5,
+          "vehicle"
+        ],
+        [
+          6,
+          "person"
+        ],
+        [
+          7,
+          "wind-mill"
+        ]
+      ],
+      "mean_object_size_px": 12.874,
+      "missing_image_files": 0,
+      "ann_sha256": "07f289bf96f93a555ec9d0a3d8c05386112dd86c1f56ebfd634a0be6af5f5a86"
+    }
+  }
+}

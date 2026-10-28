@@ -43,3 +43,6 @@
 [submodule "third_party/BasicIRSTD"]
 	path = third_party/BasicIRSTD
 	url = https://github.com/XinyiYing/BasicIRSTD.git
+[submodule "third_party/NWD"]
+	path = third_party/NWD
+	url = https://github.com/jwwangchn/NWD.git
