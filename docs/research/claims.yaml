@@ -208,3 +208,21 @@ claims:
   value: 0.29152985443045887
   tol: 1.0e-09
   status: neutral
+- id: P0-REL-BUTRS-AITOD-1
+  statement: AI-TOD-v2 test、官方协议、BUTR-S 公开权重（butr_s_aitodv2.pth）在**重建版**BUTR 代码（work/butr_rebuilt）上、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 32.7（baselines/registry.yaml，README.md:30），差 0.02，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-220211-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.326791508457762
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-BUTRL-AITOD-1
+  statement: AI-TOD-v2 test、官方协议、BUTR-L 公开权重（butr_l_aitodv2.pth）在**重建版**BUTR 代码（work/butr_rebuilt）上、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 35.7（baselines/registry.yaml，README.md:32），差 0.04，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-223539-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.35741702112660984
+  tol: 1.0e-09
+  status: supports
