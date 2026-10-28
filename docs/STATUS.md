@@ -53,7 +53,7 @@
 | Q-EVAL-1 | Dome-DETR 自带评测打印的 AP 与 `eval/` 是否一致 | P0.5 |
 | Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 |
 | Q-EVAL-3 | **已关闭（2026-10-28）**：`export_eval.py` 的覆盖注册生效，测试步产生 `predictions_test.json`（P0-H0-20261028-142530-s0） | P0.4 |
-| Q-EVAL-4 | `--backend both` 在冒烟预测上失败（P0-H0-20261028-145122-s0）。原因已查明：gt 标注 id 0 被 faster_coco_eval_aitod 当成未匹配（不是同分排序）。已在 `run_faster` 中修复，容差未改；全量重跑结果见 P0 进度 | P0.4 |
+| Q-EVAL-4 | `--backend both` 在冒烟预测上失败（P0-H0-20261028-145122-s0）。原因已查明：gt 标注 id 0 被 faster_coco_eval_aitod 当成未匹配（不是同分排序）。已在 `run_faster` 中修复，容差未改。**已关闭（2026-10-28）**：全量重跑 P0-H0-20261028-155255-s0 退出码 0，`precision_equal: true`，`gt_id_shift: 1`，`fail: []` | P0.4 |
 | Q-DATA-1 | SODA-D 原图目录是否按划分分子目录 | 下载 SODA-D 时 |
 | Q-DATA-2 | BasicIRSTD 包内 SIRST-v1 的测试划分是否等于 sirst 官方 idx_427/test.txt | 下载 BasicIRSTD 包时 |
 | Q-DATA-3 | **已记录（2026-10-28）**：本机的 v2 标注文件名为 `aitodv2_{trainval,test,train,val}.json`（来自用户 Downloads，与 mmdet-aitod 配置里的 `small_*_v2_2.0.json` 不同名）；图像数（trainval 14018 / test 14018，共 28036）与文件名逐一对应 AI-TOD.zip 内的图像，无缺失无多余。标注内容与官方 v2 是否逐字相同未能核实（无官方哈希） | 下载时 |
