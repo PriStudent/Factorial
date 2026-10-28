@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import os
 import shlex
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,6 +110,17 @@ def main(argv=None):
         with open(os.path.join(a.run_dir, "command.txt"), "w", encoding="utf-8") as f:
             f.write(line + "\n")
         sys.stdout.flush()
+        if os.name == "nt":
+            # Windows 的 os.execvp 不会传回子进程退出码（失败的训练会被记成成功），改用 subprocess。
+            # 没有 env 命令：把前缀 VAR=value 转成环境变量。torch 2.5 的 Windows 版没有 libuv，须 USE_LIBUV=0。
+            child_env = dict(os.environ, USE_LIBUV=os.environ.get("USE_LIBUV", "0"))
+            argv = list(cmd)
+            if argv[0] == "env":
+                argv.pop(0)
+                while argv and "=" in argv[0] and not argv[0].startswith("-"):
+                    k, v = argv.pop(0).split("=", 1)
+                    child_env[k] = v
+            return subprocess.call(argv, env=child_env)
         os.execvp(cmd[0], cmd)
     return 0
 

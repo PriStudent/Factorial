@@ -8,6 +8,7 @@
 - P0.1 环境：`verify_all.sh` 无失败；`verify_manifest.py --strict` 58 项通过、`verify_baselines.py --strict` 40 项通过；`test_torch_parity.py` 的 `torch_ops`（NWD、PSF 渲染）在本机第一次真正运行并 PASS。`envs/locks/env-dfine.{txt,check.json}` 已提交。
 - 修复：`third_party/pins.tsv` 漏了 `NWD`（清单已登记其提交 9775ac2），导致 strict 失败；已补并拉取。Windows 上 `make_cmd.py`、`make_sodad_split_configs.py` 生成反斜杠路径，已改为正斜杠。
 - P0.3：Q1 已关闭（见下表）。注意：Dome-DETR 仓库把 `.pyc` 提交进了 git，用 Python 3.11 运行会改写它们并使 `verify_third_party` 失败；已设置用户环境变量 `PYTHONDONTWRITEBYTECODE=1`，若再出现用 `git -C third_party/Dome-DETR checkout -- .` 恢复（只丢弃字节码缓存）。
+- P0.4 冒烟训练第一次尝试（P0-H0-20261028-113837-s0）：**实际失败**，log 末尾为 `RuntimeError: use_libuv was requested but PyTorch was build without libuv support`（torch 2.5.1 Windows 版的 torchrun），但 run_card/registry 记成了退出码 0 —— 原因是 `make_cmd.py --exec` 在 Windows 上用 `os.execvp`，不传回子进程退出码。该记录保留不删（规则 8），**不得当作成功的运行引用**。修复：Windows 上改用 `subprocess` 传回真实退出码、把 `env VAR=…` 前缀转成环境变量、默认 `USE_LIBUV=0`；重跑使用新的实验 ID。
 - P0.2 数据：数据根目录 `GEOPHYS_DATA=F:/geophys-data`（索引见该目录下 `DATASETS.md`）。AI-TOD-v2 已准备并冻结锁文件：trainval 14018 张 / 376625 框，test 14018 张 / 376121 框，共 28036 张（与 manifest 一致），8 类；train_sub 13317、holdout 701（seed 0）。VisDrone 只有图像，缺带忽略区域的原始标注，等待用户重新下载。
 
 ## 已完成：P-1 设计与合成预研究（CPU）
