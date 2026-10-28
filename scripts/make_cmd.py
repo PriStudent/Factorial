@@ -122,12 +122,12 @@ def main(argv=None):
                     child_env[k] = v
             if argv[0] == "torchrun":
                 # torch 2.5 的 torchrun（static_tcp_rendezvous）固定用 libuv，Windows 版没有且不读 USE_LIBUV。
-                # 单卡时绕开 torchrun：自己设好 env:// 需要的变量，直接运行启动器（env:// 初始化会读 USE_LIBUV=0）。
+                # 单卡时绕开 torchrun，直接运行启动器。不设 RANK 等变量：Windows 的默认进程组只有 CPU 的 gloo，
+                # DDP 会报 "No backend type associated with device type cuda"；Dome-DETR 的 setup_distributed
+                # 在 env:// 初始化失败时走"未初始化分布式"分支，warp_model 随之不包 DDP（单进程单卡）。
                 nproc = int(argv[1].split("=", 1)[1])
-                port = argv[2].split("=", 1)[1]
                 if nproc != 1:
                     raise SystemExit("Windows 上只支持 --ngpu 1（无 NCCL；torchrun 在此 torch 版本不可用）")
-                child_env.update(RANK="0", LOCAL_RANK="0", WORLD_SIZE="1", MASTER_ADDR="127.0.0.1", MASTER_PORT=port)
                 argv = [sys.executable] + argv[3:]
             return subprocess.call(argv, env=child_env)
         os.execvp(cmd[0], cmd)
