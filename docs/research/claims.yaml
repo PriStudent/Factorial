@@ -100,3 +100,21 @@ claims:
   value: 44.03958333333333
   tol: 1.0e-09
   status: refutes
+- id: P0-REL-DOMEM-AITOD-1
+  statement: AI-TOD-v2 test、官方协议、Dome-DETR-M 公开权重（aitod-m-best.pth）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。公开数字为 34.0（baselines/registry.yaml，README.md:51），差 0.03，在 P0.5 规定的 0.5 AP 以内
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-180929-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.33971037319327796
+  tol: 1.0e-09
+  status: supports
+- id: P0-REL-DOMEM-AITOD-2
+  statement: AI-TOD-v2 test、官方协议、Dome-DETR-M 公开权重、本项目 eval/ 评测：AP_verytiny（尺寸档 0–8 像素）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-180929-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.19151398740068648
+  tol: 1.0e-09
+  status: neutral
