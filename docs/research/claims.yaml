@@ -271,3 +271,21 @@ claims:
   value: 0.07567153196689909
   tol: 1.0e-09
   status: neutral
+- id: P0-SHORT-DOMES-AITOD-6
+  statement: AI-TOD-v2 test、受控协议、Dome-DETR-S、**12 epoch 短配方**（batch 4，LR 里程碑 6/9，增强关闭 epoch 8，**种子 2**，单卡；训练 P0-H0-20261121-094401-s2，测试 P0-H0-20261121-202225-s2）的epoch-11 检查点（best_stg2.pth，last_epoch 11）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP。短配方的结果，不可与公开数字 32.1（160 epoch、官方协议）比较
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.17775519351755512
+  tol: 1.0e-09
+  status: neutral
+- id: P0-SHORT-DOMES-AITOD-7
+  statement: AI-TOD-v2 test、受控协议、Dome-DETR-S、**12 epoch 短配方**（batch 4，LR 里程碑 6/9，增强关闭 epoch 8，**种子 2**，单卡；训练 P0-H0-20261121-094401-s2，测试 P0-H0-20261121-202225-s2）的epoch-11 检查点（best_stg2.pth，last_epoch 11）、本项目 eval/ 评测（--backend both，两套实现 precision 一致）：AP_verytiny。短配方的结果，不可与公开数字 32.1（160 epoch、官方协议）比较
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07810359838062476
+  tol: 1.0e-09
+  status: neutral
