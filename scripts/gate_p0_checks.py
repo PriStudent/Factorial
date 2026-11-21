@@ -20,6 +20,8 @@ STEPS = {
 
 
 def main():
+    os.environ.setdefault("COCOAPI_DIR", "work/refs/cocoapi")          # 与 verify_all.sh 相同
+    os.environ.setdefault("COCOAPI_AITOD_DIR", "work/refs/cocoapi-aitod")
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
     a = p.parse_args()
