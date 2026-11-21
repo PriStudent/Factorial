@@ -1,6 +1,6 @@
 """Dome-DETR 适配：在匈牙利匹配代价中加入 NWD 项（提案方法 E 节第 3 条）。
 
-⚠ 状态：本环境无法安装 PyTorch，此文件【未运行过】。
+状态：forward 已由 tests/test_adapters.py 在 CPU 上运行（NWD 权重为 0 时与原 HungarianMatcher 给出相同分配；NWD 项能改变分配）。未做过用该匹配器的训练。
 
 改动来源：third_party/Dome-DETR/src/zoo/dome/matcher.py（提交 2dde3bc，Apache-2.0，
 原文件标注 “Copied from D-FINE”）。原实现的代价为
