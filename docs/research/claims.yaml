@@ -289,3 +289,111 @@ claims:
   value: 0.07810359838062476
   tol: 1.0e-09
   status: neutral
+- id: P0-GATE-VERIFY-1
+  statement: P0 关口：verify_manifest.py --strict 的退出码（0 = 全部通过，P0.7 之后重跑）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: verify_manifest_strict.returncode
+  value: 0
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-VERIFY-2
+  statement: P0 关口：verify_baselines.py --strict 的退出码（0 = 全部通过）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: verify_baselines_strict.returncode
+  value: 0
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-VERIFY-3
+  statement: P0 关口：verify_third_party.py 的退出码（0 = 第三方未改动、在锁定提交）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: verify_third_party.returncode
+  value: 0
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-PARITY-1
+  statement: P0 关口：tests/test_torch_parity.py 在本机（env-dfine，RTX 3090）真正运行并 PASS 的测试数（SKIP 数为 0，见同一文件 test_torch_parity.n_skip_lines）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: test_torch_parity.n_pass_lines
+  value: 2
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-Q2-1
+  statement: Q2：tests/test_adapters.py（NWDHungarianMatcher.forward 在 CPU 上真实运行：NWD 权重为 0 时与原 HungarianMatcher 分配相同；NWD 项能改变分配）PASS 的测试数。启动器 tests/test_launch.py 的 PASS 数见 test_launch.n_pass_lines；适配器的导出评测器与启动器已在全部训练/测试运行中使用。尚未用该匹配器做过训练
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: test_adapters.n_pass_lines
+  value: 3
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-Q2-2
+  statement: Q2：tests/test_launch.py（启动器与命令生成器）PASS 的测试数
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: test_launch.n_pass_lines
+  value: 7
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-EVAL-1
+  statement: 评测器测试（含与官方 cocoapi / cocoapi-aitod 逐元素比对，参考目录已设置）PASS 的测试数，SKIP 数为 0
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: test_eval.n_pass_lines
+  value: 13
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-Q1-1
+  statement: Q1：训练与验证 targets 中 orig_size 均保留（1 = 是；实验 P0-H0-20261028-113106-s0，AI-TOD-v2 图像 800×800）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-113106-s0/metrics.json
+  json_path: orig_size_present_everywhere
+  value: 1
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-QEVAL1-1
+  statement: Q-EVAL-1：Dome-DETR 测试步日志里打印的 AP（3 位小数）与 eval/ 的 AP 四舍五入到 3 位后相等的对数（共 5 对：Dome-M 与 Dome-S 公开权重各 1，短配方 3 个种子各 1；官方协议与受控协议各自的测试步）。两者一致到打印精度
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-221916-s0/metrics.json
+  json_path: n_equal_at_3_decimals
+  value: 5
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-QEVAL1-2
+  statement: Q-EVAL-1：上述 5 对中 Dome 日志 AP 与 eval/ AP 的最大绝对差（日志只打印 3 位小数，所以差不超过 0.0005）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-221916-s0/metrics.json
+  json_path: max_abs_diff
+  value: 0.0002896268067220653
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-QEVAL2-1
+  statement: Q-EVAL-2：faster-coco-eval-aitod 的默认尺寸档与官方 cocoapi-aitod 一致（1 = 一致；envs/locks/env-dfine.check.json 的 matches_cocoapi_aitod）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: env_matches_cocoapi_aitod
+  value: 1
+  tol: 1.0e-09
+  status: neutral
+- id: P0-GATE-QEVAL3-1
+  statement: Q-EVAL-3：测试步产生了非空的 predictions_test.json（1 = 是；实验 P0-H0-20261028-142530-s0）
+  hypothesis: H0
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-222020-s0/metrics.json
+  json_path: q_eval_3_predictions_exist
+  value: 1
+  tol: 1.0e-09
+  status: neutral

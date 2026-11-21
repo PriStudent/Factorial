@@ -88,6 +88,7 @@ python -m eval.evaluate --dataset visdrone --gt $GEOPHYS_DATA/coco/visdrone/anno
 - [ ] `eval.evaluate --backend both` 在至少一个真实预测文件上 PASS
 - [ ] Dome-DETR-M 公开权重在本项目评测下与公开数字差 ≤ 0.5 AP，或差异原因已查明并登记
 - [ ] 受控协议下 Dome-DETR-M 三个种子的结果已登记（这是 P2 的对照组）
+  - **修订（2026-11-21，经用户同意）**：改为 Dome-DETR-S、12 epoch 短配方、三个种子（退路第 2 条 + 用户确认的 12 epoch 缩减；P2 同样用 S 与该短配方）。该条件只表示“短配方对照组已登记”，不代表官方 160 epoch 配方的复现；官方协议完整训练（种子 0）另算 P0.7 的未完成项，不是本关口的条件。
 
 ## 退路
 - 公开权重复现不达标：先排查（数据版本、标注文件、评测参数、图像尺寸），记录过程；仍不达标则以本项目复现值为基线，在论文中如实说明。

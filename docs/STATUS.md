@@ -64,8 +64,8 @@
 
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
-| Q1 | **已关闭（2026-10-28）**：`orig_size` 在训练与验证的 targets 中都保留（实验 P0-H0-20261028-113106-s0，`orig_size_present_everywhere: true`；AI-TOD-v2 图像 800×800）。NWD 匹配器可用 | P0.3 |
-| Q2 | PyTorch 代码（torch_ops、adapters、启动器）从未运行过。进展：`torch_ops` 的 NWD 与 PSF 渲染已通过 `tests/test_torch_parity.py`（2026-10-28，本机 GPU 环境）；adapters 与启动器仍未运行 | P0 任务 3 |
+| Q1 | **已关闭（2026-10-28）**：`orig_size` 在训练与验证的 targets 中都保留（实验 P0-H0-20261028-113106-s0，`orig_size_present_everywhere: true`；AI-TOD-v2 图像 800×800）。NWD 匹配器可用 | P0.3 | 论断 P0-GATE-Q1-1。
+| Q2 | **已关闭（2026-11-21）**：`torch_ops` 的 NWD 与 PSF 渲染通过 `tests/test_torch_parity.py`（P0-GATE-PARITY-1）；启动器 `tests/test_launch.py` 7 项 PASS（P0-GATE-Q2-2），并已驱动全部训练/测试运行；`NWDHungarianMatcher.forward` 已由 `tests/test_adapters.py` 在 CPU 上运行（P0-GATE-Q2-1）。**限制**：该匹配器尚未用于任何训练，仅有单元级检查 | P0 任务 3 |
 | Q3 | Dome-DETR 官方 AI-TOD 配置中的数据路径为作者本机路径，需本地配置覆盖 | P0 任务 6 |
 | Q4 | `kappa_power`、`prior_std`、σ_p、Δ 只在合成数据上设过值 | P1 任务 1–3 |
 | Q5 | IRSTD-1K 图像数公开来源不一致（1000 vs 1001）；SODA-D 不同版本数字不同 | 下载时实测并记录 |
@@ -76,9 +76,9 @@
 
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
-| Q-EVAL-1 | Dome-DETR 自带评测打印的 AP 与 `eval/` 是否一致 | P0.5 |
-| Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 |
-| Q-EVAL-3 | **已关闭（2026-10-28）**：`export_eval.py` 的覆盖注册生效，测试步产生 `predictions_test.json`（P0-H0-20261028-142530-s0） | P0.4 |
+| Q-EVAL-1 | **已关闭（2026-11-21）**：Dome-DETR 测试步日志打印的 AP（3 位小数）与 `eval/` 的 AP 在 5 对实验中全部一致到打印精度，最大差 0.00029（P0-GATE-QEVAL1-1/2）。训练中 holdout 评测会把 id 0 的 gt 记成漏检，其 AP 偏低，不用于证据 | P0.5 |
+| Q-EVAL-2 | **已关闭（2026-10-28）**：`envs/locks/env-dfine.check.json` 中 `matches_cocoapi_aitod: true`（faster-coco-eval-aitod 1.0.2；areaRng 为 all/verytiny/tiny/small/medium，maxDets [1,100,1500]） | P0.1 | 论断 P0-GATE-QEVAL2-1。
+| Q-EVAL-3 | **已关闭（2026-10-28）**：`export_eval.py` 的覆盖注册生效，测试步产生 `predictions_test.json`（P0-H0-20261028-142530-s0） | P0.4 | 论断 P0-GATE-QEVAL3-1。
 | Q-EVAL-4 | `--backend both` 在冒烟预测上失败（P0-H0-20261028-145122-s0）。原因已查明：gt 标注 id 0 被 faster_coco_eval_aitod 当成未匹配（不是同分排序）。已在 `run_faster` 中修复，容差未改。**已关闭（2026-10-28）**：全量重跑 P0-H0-20261028-155255-s0 退出码 0，`precision_equal: true`，`gt_id_shift: 1`，`fail: []` | P0.4 |
 | Q-DATA-1 | **已关闭（2026-10-28）**：本机的 SODA-D 原图平铺在一个 `Images/`，不分子目录（24828 张 .jpg 与三个 json 的 file_name 一一对应），不设 `SODAD_PER_SPLIT` | 下载 SODA-D 时 |
 | Q-DATA-2 | BasicIRSTD 包内 SIRST-v1 的测试划分是否等于 sirst 官方 idx_427/test.txt | 下载 BasicIRSTD 包时 |
