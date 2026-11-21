@@ -514,3 +514,39 @@ claims:
   value: 305
   tol: 1.0e-09
   status: neutral
+- id: P1-REFINE-HOLDOUT-1
+  statement: AI-TOD-v2 holdout（调参划分）、Dome-DETR-S 12 epoch 短配方种子 0 的预测（P1-H2-20261121-223620-s0），对分数≥0.3 的框做物理 MAP 细化（σ_p=1.0、Δ=0，prior_std=1.4，kappa_power=0.5；细化 P1-H2-20261121-225446-s0，比较 P1-H2-20261121-231159-s0，bootstrap 仅 100 次、用于调参）：AP75 的变化（细化后−细化前）。95% 区间为 [-0.0946, -0.0421]，不含 0，方向为下降。只对这一组参数成立，调参扫描中的结果，不是关口判定
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-231159-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: -0.0673316414867012
+  tol: 1.0e-09
+  status: refutes
+- id: P1-REFINE-HOLDOUT-2
+  statement: AI-TOD-v2 holdout（调参划分）、Dome-DETR-S 12 epoch 短配方种子 0 的预测（P1-H2-20261121-223620-s0），对分数≥0.3 的框做物理 MAP 细化（σ_p=1.0、Δ=0.5，prior_std=1.4，kappa_power=0.5；细化 P1-H2-20261122-001345-s0，比较 P1-H2-20261122-001710-s0，bootstrap 仅 100 次、用于调参）：AP75 的变化（细化后−细化前）。95% 区间为 [-0.0654, -0.0267]，不含 0，方向为下降。只对这一组参数成立，调参扫描中的结果，不是关口判定
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-001710-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: -0.04588756013474815
+  tol: 1.0e-09
+  status: refutes
+- id: P1-REFINE-HOLDOUT-3
+  statement: AI-TOD-v2 holdout（调参划分）、Dome-DETR-S 12 epoch 短配方种子 0 的预测（P1-H2-20261121-223620-s0），对分数≥0.3 的框做物理 MAP 细化（σ_p=1.0、Δ=1.0，prior_std=1.4，kappa_power=0.5；细化 P1-H2-20261122-011845-s0，比较 P1-H2-20261122-012205-s0，bootstrap 仅 100 次、用于调参）：AP75 的变化（细化后−细化前）。95% 区间为 [-0.0532, -0.0257]，不含 0，方向为下降。只对这一组参数成立，调参扫描中的结果，不是关口判定
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-012205-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: -0.041237096113813904
+  tol: 1.0e-09
+  status: refutes
+- id: P1-REFINE-HOLDOUT-4
+  statement: AI-TOD-v2 holdout（调参划分）、Dome-DETR-S 12 epoch 短配方种子 0 的预测（P1-H2-20261121-223620-s0），对分数≥0.3 的框做物理 MAP 细化（σ_p=1.7、Δ=0.5，prior_std=1.4，kappa_power=0.5；细化 P1-H2-20261122-022341-s0，比较 P1-H2-20261122-022657-s0，bootstrap 仅 100 次、用于调参）：AP75 的变化（细化后−细化前）。95% 区间为 [-0.0774, -0.0378]，不含 0，方向为下降。只对这一组参数成立，调参扫描中的结果，不是关口判定
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-022657-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: -0.05697528945791186
+  tol: 1.0e-09
+  status: refutes
