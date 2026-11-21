@@ -139,7 +139,7 @@ def _background_noise(win, origin, box0, resid_bg, m2d, pad):
 def fit_box(win: np.ndarray, origin: tuple[float, float], box0: np.ndarray, sigma: float,
             prior_std: float | None = 1.0, gate_ratio: float = 0.7, kappa_power: float = 0.5,
             max_iter: int = 15, max_step: float = 0.5, mask: np.ndarray | None = None,
-            min_size: float = 1.0, bic_margin: float = 10.0) -> FitResult:
+            min_size: float = 1.0, bic_margin: float = 10.0, min_pixels: int = 20) -> FitResult:
     """在窗口 win 内，从初始框 box0 出发拟合物理模型（MAP 估计）。
 
     prior_std: 检测器给出的框的先验标准差（像素）。None 表示不用先验（纯最大似然，仅供对照）。
@@ -150,6 +150,8 @@ def fit_box(win: np.ndarray, origin: tuple[float, float], box0: np.ndarray, sigm
     kappa_power: 空间相关修正的强度。1 为完整的 AR(1) 有效样本修正（最保守），0 为不修正。
         它决定“安全”与“收益”的取舍，取值必须在验证集上选，见 experiments/pre2 的扫描结果。
     mask: 与 win 同形的 0/1 权重，用于掩掉相邻目标（D 节“邻近目标掩膜”）。
+    min_pixels: 掩膜后有效像素少于该数（模型有 8 个参数）时不拟合，原样返回 box0 且 accepted=False
+        （相邻框把整个窗口掩光的密集场景在真实 AI-TOD 数据上出现过：lstsq 不收敛）。
     max_step: 每次迭代每条边最多移动的像素数。
     """
     y = np.asarray(win, float).ravel()
@@ -157,6 +159,9 @@ def fit_box(win: np.ndarray, origin: tuple[float, float], box0: np.ndarray, sigm
     n = int(m.sum())
     box0 = np.asarray(box0, float)
     box = box0.copy()
+    if n < min_pixels:
+        return FitResult(box=box, A=0.0, bg=np.zeros(3), rss=0.0, rss_bg_only=0.0, delta_bic=float("-inf"),
+                         accepted=False, n_iter=0, post_std=np.full(4, np.inf), kappa=1.0)
 
     # 仅背景模型（平面）
     Xb = _design(win, box, origin, sigma)[0][:, :3]

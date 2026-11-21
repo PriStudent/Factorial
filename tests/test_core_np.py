@@ -149,6 +149,14 @@ def test_gcm_false_peaks_grow_with_clutter():
     assert stats[0] <= stats[-1]
 
 
+def test_fit_box_fully_masked_window_is_rejected_not_crash():
+    """真实 AI-TOD 中相邻 GT 框把整个窗口掩光（密集场景）曾使 lstsq 不收敛；应原样返回并判为未接受。"""
+    win = np.random.default_rng(0).normal(size=(17, 17))
+    box0 = np.array([5.0, 5.0, 11.0, 11.0])
+    r = psf.fit_box(win, (0.0, 0.0), box0, 0.8, prior_std=None, mask=np.zeros_like(win))
+    assert not r.accepted and np.allclose(r.box, box0)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
