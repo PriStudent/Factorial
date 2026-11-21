@@ -1,6 +1,6 @@
 # 项目状态
 
-**当前阶段**：P0 关口 2026-11-21 通过（带限制，见 docs/gates/P0.md），等待用户确认后进入 P1。P0.7 未完成项：官方协议完整训练与官方 vs 受控对比。执行手册：`docs/GUIDE.md`。
+**当前阶段**：P1 进行中（2026-11-21 用户确认进入）。P0 关口通过（带限制，见 docs/gates/P0.md）。P1 基线：Dome-S 12 epoch 种子 0 在 holdout 上的预测与评测已完成（P1-BASE-HOLDOUT-1..5）；P1 文档写的是 Dome-M，这里按 P0 的决定改用 S。`/lit-check` 尚未执行。P0.7 未完成项：官方协议完整训练与官方 vs 受控对比。执行手册：`docs/GUIDE.md`。
 **最后更新**：2026-10-28
 
 ## P0 进度（本机：Windows 11，RTX 3090，env-dfine = Python 3.11.9 + torch 2.5.1+cu121）

@@ -397,3 +397,48 @@ claims:
   value: 1
   tol: 1.0e-09
   status: neutral
+- id: P1-BASE-HOLDOUT-1
+  statement: AI-TOD-v2 holdout（701 张，调参用）、受控协议、Dome-DETR-S 12 epoch 短配方种子 0 的 epoch-11 检查点（best_stg2.pth；训练 P0-H0-20261119-214639-s0；预测 P1-H2-20261121-223620-s0）、本项目 eval/ 评测（--backend both，precision 一致）：AP。P1 细化前后比较的细化前基线，短配方结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.211878820177357
+  tol: 1.0e-09
+  status: neutral
+- id: P1-BASE-HOLDOUT-2
+  statement: AI-TOD-v2 holdout（701 张，调参用）、受控协议、Dome-DETR-S 12 epoch 短配方种子 0 的 epoch-11 检查点（best_stg2.pth；训练 P0-H0-20261119-214639-s0；预测 P1-H2-20261121-223620-s0）、本项目 eval/ 评测（--backend both，precision 一致）：AP75。P1 细化前后比较的细化前基线，短配方结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.17769883156350072
+  tol: 1.0e-09
+  status: neutral
+- id: P1-BASE-HOLDOUT-3
+  statement: AI-TOD-v2 holdout（701 张，调参用）、受控协议、Dome-DETR-S 12 epoch 短配方种子 0 的 epoch-11 检查点（best_stg2.pth；训练 P0-H0-20261119-214639-s0；预测 P1-H2-20261121-223620-s0）、本项目 eval/ 评测（--backend both，precision 一致）：AP_verytiny。P1 细化前后比较的细化前基线，短配方结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10297757340961437
+  tol: 1.0e-09
+  status: neutral
+- id: P1-BASE-HOLDOUT-4
+  statement: AI-TOD-v2 holdout（701 张，调参用）、受控协议、Dome-DETR-S 12 epoch 短配方种子 0 的 epoch-11 检查点（best_stg2.pth；训练 P0-H0-20261119-214639-s0；预测 P1-H2-20261121-223620-s0）、本项目 eval/ 评测（--backend both，precision 一致）：AP_tiny。P1 细化前后比较的细化前基线，短配方结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.20585300391617609
+  tol: 1.0e-09
+  status: neutral
+- id: P1-BASE-HOLDOUT-5
+  statement: AI-TOD-v2 holdout（701 张，调参用）、受控协议、Dome-DETR-S 12 epoch 短配方种子 0 的 epoch-11 检查点（best_stg2.pth；训练 P0-H0-20261119-214639-s0；预测 P1-H2-20261121-223620-s0）、本项目 eval/ 评测（--backend both，precision 一致）：AP_small。P1 细化前后比较的细化前基线，短配方结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2643024244735978
+  tol: 1.0e-09
+  status: neutral
