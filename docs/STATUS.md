@@ -1,6 +1,6 @@
 # 项目状态
 
-**当前阶段**：P0 进行中（P0.1、P0.2 完成：AI-TOD-v2 与 VisDrone 已冻结；P0.4 冒烟训练/测试/`--backend both` 通过）。执行手册：`docs/GUIDE.md`。
+**当前阶段**：P0 进行中，关口 2026-11-21 判定未通过（见 docs/gates/P0.md）（P0.1、P0.2 完成：AI-TOD-v2 与 VisDrone 已冻结；P0.4 冒烟训练/测试/`--backend both` 通过）。执行手册：`docs/GUIDE.md`。
 **最后更新**：2026-10-28
 
 ## P0 进度（本机：Windows 11，RTX 3090，env-dfine = Python 3.11.9 + torch 2.5.1+cu121）
@@ -91,5 +91,5 @@
 
 | 关口 | 状态 | 报告 |
 | --- | --- | --- |
-| P0 | 未开始 | — |
+| P0 | **未通过**（2026-11-21：Q2、Q-EVAL-1 未关闭；M 三种子改为 S 12 epoch 三种子待用户确认） | docs/gates/P0.md |
 | P1 关口 1（H3）、关口 2（H2） | 未开始 | — |
