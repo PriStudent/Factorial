@@ -442,3 +442,75 @@ claims:
   value: 0.2643024244735978
   tol: 1.0e-09
   status: neutral
+- id: P1-PRIOR-VERYTINY-1
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 verytiny：pooled_std_px（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.verytiny.all.pooled_std_px
+  value: 1.0625058755844061
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-VERYTINY-2
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 verytiny：matched box count（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.verytiny.all.n
+  value: 1442
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-TINY-1
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 tiny：pooled_std_px（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.tiny.all.pooled_std_px
+  value: 1.3600768118697322
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-TINY-2
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 tiny：matched box count（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.tiny.all.n
+  value: 13000
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-SMALL-1
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 small：pooled_std_px（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.small.all.pooled_std_px
+  value: 2.147377039999439
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-SMALL-2
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 small：matched box count（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.small.all.n
+  value: 2336
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-MEDIUM-1
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 medium：pooled_std_px（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.medium.all.pooled_std_px
+  value: 4.522351750259896
+  tol: 1.0e-09
+  status: neutral
+- id: P1-PRIOR-MEDIUM-2
+  statement: AI-TOD-v2 holdout、Dome-DETR-S 12 epoch 短配方种子 0（预测 P1-H2-20261121-223620-s0）与 GT 在 IoU≥0.5 下一对一贪心匹配（分数从高到低），GT 面积档 medium：matched box count（四条边误差预测−GT 合并后的标准差，像素）。匹配要求 IoU≥0.5 会截掉最大的误差，标准差可能偏小；用作 H2 的 prior_std 参考，短配方的结果
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-224615-s0/metrics.json
+  json_path: result.medium.all.n
+  value: 305
+  tol: 1.0e-09
+  status: neutral
