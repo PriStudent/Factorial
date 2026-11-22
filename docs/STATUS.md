@@ -2,11 +2,12 @@
 
 **v2 重构（2026-11-22，见 PROTOCOL 第 0 节）**：研究问题改为“极小目标的 AP 损失在哪里、多少可挽回、多少受标注限制、可挽回部分能否在小算力下学到”。
 原因（均已登记）：PSF 物理模型描述不了真实标注框（P1-ORACLE-*；P1-REFINE-HOLDOUT-1..4），P1 退路“物理辅助损失”用的是同一模型，**不做**（是取舍，不是检验结果）。
-- H8（预登记）在 holdout 上**被推翻**：very tiny 档修中心增益 > 修尺寸（P1-H8-ORCENTER-VT vs P1-H8-ORSIZE-VT），换成类别先验或同图共识尺寸都使 AP_vt 大降（P1-H8-CLSPRIOR-VT、P1-H8-IMGCONS-VT；bootstrap 区间计算中）。
+- H8（预登记）**被推翻**，依据现在是条件 (c)：holdout 上 class_prior 使 AP_vt 下降，配对 bootstrap 区间上界 < 0（P1-H8-CLSPRIOR-VT-DELTA、P1-H8-CLSPRIOR-VT-CIHI）。条件 (a)（修中心增益 ≥ 修尺寸）在 holdout 上成立（P1-H8-ORCENTER-VT vs P1-H8-ORSIZE-VT），但在 **test 种子 0（同一检查点）上不成立**：中心增益 0.032 < 尺寸增益 0.050（P1-H8-TEST-S0-ORCENTER-VT、P1-H9-TEST-S0-ORSIZE-VT）。holdout 只有 701 张，(a) 的 holdout 结果不应再被当作结论；“中心比尺寸重要”**撤回**。test 上 ratio_w/ratio_h 为 0.61/0.57（P1-H8-TEST-S0-SIZEINFO-W/H），(b) 仍不成立
 - 探索（非预登记）：匹配预测换成 gt 框后 holdout AP_vt 0.103 → 0.558（P1-H9-HOLDOUT-ORBOTH-VT）。据此预登记 H9–H12。
-- 进行中：H9 在 AI-TOD-v2 test 上（Dome-S 3 种子三种 oracle；5 个公开权重 oracle_both），H11 的 eval 评测。改写后的 test 预测（每份约 2 GB）写在 `$GEOPHYS_DATA/work/diag/<实验ID>/`，sha256 记在诊断运行的 metrics.json。
-- H11 初步（P1-H11-20261122-230916-s0，未登记）：v1 与 v2 的 very tiny 匹配框中约 96% 坐标完全相同 → v1/v2 一致性主要反映“重标改了多少”，**不能**作为标注噪声的独立估计（预登记时已注明此情形）。标注噪声是否限制 AP_vt 仍未决（Q-V2-2）。
-- VisDrone H4 单种子：NWD AP 0.218 vs 基线 0.233（P2-NWD-VISHOLD-1/3），配对 bootstrap 运行中；H4 推迟（已发表方法，非本项目贡献）。
+- H9 test 种子 0（预登记标准）：oracle_both AP_vt 0.4265 vs 原 0.0716（P1-H9-TEST-S0-ORBOTH-VT、P0-SHORT-DOMES-AITOD-3），约 5.95 倍 ≥ 2；单项修正最大增益（尺寸）= oracle_both 增益的 0.14 < 1/3（P1-H9-TEST-S0-ORSIZE-VT）→ 种子 0 支持。种子 1/2 与 5 个公开权重运行中
+- H11（P1-H11-V1V2-HIT75-VT）：v1 当预测时 v2 very tiny hit@0.75 = 0.894，Dome-S 三种子 0.065–0.070（P1-H11-DOMES-HIT75-VT-S0/S1/S2）→ 按预登记标准“支持”，但 identical_frac 0.964（P1-H11-V1V2-IDENT-VT）：v2 大多保留 v1 原框，这是**弱证据**，不能说明标注噪声小
+- VisDrone H4 单种子：NWD AP 0.218 vs 基线 0.233（P2-NWD-VISHOLD-1/3），差的 95% 区间上界 < 0（P2-NWD-VISHOLD-CI-AP-HI；AP_small 同，P2-NWD-VISHOLD-CI-APS-HI）。单种子，不作 H4 判定；H4 推迟（已发表方法，非本项目贡献）
+- 2026-11-23 夜间故障：4 个 holdout 比较与 1 个 test 评测并行，64 GB 内存耗尽，3 个比较以 numpy OOM 失败（P1-H8-20261122-224115/224118/224133-s0，退出码 1，保留）；已改为逐个重跑。为避免同样问题，公开权重的 H9 运行改到 Dome-S 种子跑完之后，已启动的第一次尝试被手动终止（P1-H9-20261123-020131-s0，保留）。实测：test 评测进程常驻约 28 GB，诊断进程 ≥ 11 GB；test 上**不得**并行两个评测
 
 ### v2 未决问题
 
