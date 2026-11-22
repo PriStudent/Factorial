@@ -48,6 +48,8 @@ def test_oracles_and_priors():
     assert _ap(gt, s) > ap0 and _ap(gt, c) > ap0
     both, _ = D.make_variant("oracle_center", s, D.match(gt, s, 1500), {}, 16, 0.3, 3)
     assert abs(_ap(gt, both) - 1.0) < 1e-9
+    ob, n = D.make_variant("oracle_both", dets, matched, {}, 16, 0.3, 3)
+    assert n == len(dets) and abs(_ap(gt, ob) - 1.0) < 1e-9
     # oracle_size 不改中心
     for d0, d1 in zip(dets, s):
         b0, b1 = d0["bbox"], d1["bbox"]

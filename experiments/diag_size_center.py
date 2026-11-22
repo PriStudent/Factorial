@@ -35,7 +35,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from eval.extras import _greedy  # noqa: E402
 from eval.np_cocoeval import params_aitod, params_visdrone  # noqa: E402
 
-VARIANTS = ("original", "oracle_size", "oracle_center", "class_prior", "image_consensus")
+VARIANTS = ("original", "oracle_size", "oracle_center", "oracle_both", "class_prior", "image_consensus")
+# oracle_both（2026-11-22 在 H8 结果之后加入，不属于 H8 预登记）：匹配预测直接换成 gt 框 = “定位完全正确”时 AP 的上界；
+# 与 original 的差距 = 定位能挽回的全部；与 1 的差距 = 漏检、误检、排序（分数）造成的、定位改不了的部分。
 
 
 def _wmedian(x, w):
@@ -85,10 +87,12 @@ def make_variant(name, dets, matched, priors, apply_below, peer_score, min_peers
     n_changed = 0
     if name == "original":
         return out, 0
-    if name in ("oracle_size", "oracle_center"):
+    if name in ("oracle_size", "oracle_center", "oracle_both"):
         for i, g in matched.items():
             b, gb = out[i]["bbox"], g["bbox"]
-            if name == "oracle_size":
+            if name == "oracle_both":
+                out[i]["bbox"] = list(map(float, gb))
+            elif name == "oracle_size":
                 out[i]["bbox"] = _set_size(b, np.log(gb[2]), np.log(gb[3]))
             else:
                 gcx, gcy = gb[0] + gb[2] / 2, gb[1] + gb[3] / 2
