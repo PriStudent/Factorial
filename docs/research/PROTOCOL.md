@@ -23,6 +23,7 @@
 | H5 | 物理残差反馈到浅层（闭环）优于单向前馈 | P3 消融 | 同 H4 | 尚无 |
 | H6 | 人工标注框相对物理边界存在稳定的系统外扩 Δ；不校准 Δ 时物理修正会降低 AP75 | P1：在 train 上估 Δ，在 val 上检验稳定性与有无 Δ 的差异 | Δ 在不同划分间不稳定，或不校准也不降 | 尚无 |
 | H7 | 上述收益可迁移到 VisDrone、SODA-D 与红外 | P3/P4 | 迁移后无收益 | 尚无 |
+| H8 | （2026-11-22 预登记，结果出来前写入）极小目标（AI-TOD < 8 px）的定位损失主要来自**尺寸**而非中心；检测器预测的尺寸携带的信息很少超出类别先验 | `experiments/diag_size_center.py`：对匹配预测分别换成 gt 尺寸（oracle_size）/ gt 中心（oracle_center）后的 AP_vt 增益；`size_information` 的 ratio = Var(log gt − log 预测) / Var(log gt − 类别先验)；把小预测的尺寸换成类别先验（class_prior）后的 AP_vt 变化。先 holdout（探索），后 test（Dome-S 3 种子 + 已复现的公开权重） | 任一条成立即推翻：(a) verytiny 档 oracle_center 的 AP_vt 增益 ≥ oracle_size 的增益；(b) verytiny 档 ratio_w 与 ratio_h 都 < 0.5；(c) class_prior 使 AP_vt 下降且配对 bootstrap 95% 区间不含 0 | 尚无 |
 
 假设被推翻时：在 `docs/STATUS.md` 记录，在 `claims.yaml` 以 `status: refuted` 登记证据，按阶段文档中的“退路”调整，**不得删除或改写已有结果**。
 
