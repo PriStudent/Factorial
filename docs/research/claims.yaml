@@ -991,3 +991,111 @@ claims:
   value: -0.0003044140030441511
   tol: 1.0e-09
   status: neutral
+- id: P2-NWD-VISHOLD-1
+  statement: VisDrone holdout（351 张，受控协议调参划分）、Dome-DETR-S 12 epoch 短配方种子 0、NWD 匹配代价 cost_nwd=2（训练 P2-H4-20261122-094511-s0，best_stg2 = epoch 11；预测 P2-H4-20261122-200705-s0）、eval/ 评测（--backend both，precision 一致，忽略区域过滤）：AP。单种子、单个 cost_nwd，只是管线与信号检查，不能判定 H4
+  hypothesis: H4
+  scope: visdrone
+  evidence: outputs/P2-H4-20261122-200914-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.21819352155768845
+  tol: 1.0e-09
+  status: neutral
+- id: P2-NWD-VISHOLD-2
+  statement: 同 P2-NWD-VISHOLD-1（NWD 臂）：AP_small（COCO 档，面积 < 32²）
+  hypothesis: H4
+  scope: visdrone
+  evidence: outputs/P2-H4-20261122-200914-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.1515231132290755
+  tol: 1.0e-09
+  status: neutral
+- id: P2-NWD-VISHOLD-3
+  statement: VisDrone holdout、Dome-DETR-S 12 epoch 短配方种子 0、官方匹配代价（基线臂，训练 P2-H4-20261122-145927-s0，best_stg2 = epoch 11；预测 P2-H4-20261122-200809-s0）、eval/ 评测（--backend both，precision 一致）：AP。与 P2-NWD-VISHOLD-1 同配方同种子的对照
+  hypothesis: H4
+  scope: visdrone
+  evidence: outputs/P2-H4-20261122-200934-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.23301376814431754
+  tol: 1.0e-09
+  status: neutral
+- id: P2-NWD-VISHOLD-4
+  statement: 同 P2-NWD-VISHOLD-3（基线臂）：AP_small
+  hypothesis: H4
+  scope: visdrone
+  evidence: outputs/P2-H4-20261122-200934-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.15921250190523795
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H8-ORIG-VT
+  statement: AI-TOD-v2 holdout（701 张，探索划分）、Dome-DETR-S 12 epoch 短配方种子 0 的预测（P1-H2-20261121-223620-s0）经 diag_size_center 原样复制（original，诊断运行 P1-H8-20261122-221809-s0）、eval/ 评测（--backend np）：AP_verytiny。H8 各变体的对照
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-221850-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10297757340961437
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H8-ORSIZE-VT
+  statement: 同 P1-H8-ORIG-VT，但与 gt 贪心匹配（IoU≥0.1）的预测中心不变、宽高换成 gt 宽高（oracle_size）：AP_verytiny。用测试划分 gt 的诊断上界，不是方法
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-222134-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.14591425737529964
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H8-ORCENTER-VT
+  statement: 同 P1-H8-ORIG-VT，但匹配预测宽高不变、中心换成 gt 中心（oracle_center）：AP_verytiny。增益（+0.060）大于 oracle_size（+0.043，P1-H8-ORSIZE-VT），满足 H8 预登记的推翻条件 (a)：very tiny 档修中心比修尺寸增益大。holdout、单种子、未做 bootstrap（区间计算中）
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-222335-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.16305487144749262
+  tol: 1.0e-09
+  status: refutes
+- id: P1-H8-CLSPRIOR-VT
+  statement: 同 P1-H8-ORIG-VT，但预测边长 < 16 px 的框中心不变、宽高换成 train_sub 中边长 < 16 px 的同类 gt 的 log 中位数（class_prior）：AP_verytiny，从 0.103 降到 0.024。点估计满足 H8 推翻条件 (c)（检测器的尺寸预测携带超出类别先验的信息）；区间待 bootstrap。已知设计弱点：先验取自 < 16 px 而施加于 < 8 px 的预测，会系统性放大框，这一检验对 H8 偏严
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-222536-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.024186704384724186
+  tol: 1.0e-09
+  status: refutes
+- id: P1-H8-IMGCONS-VT
+  statement: 同 P1-H8-ORIG-VT，但小预测的宽高换成同图同类、分数 ≥ 0.3 的其他预测（≥ 3 个）的 log 宽高分数加权中位数（image_consensus）：AP_verytiny（下降）。同图尺度一致性用作替换时有害
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-222750-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.0625001300668971
+  tol: 1.0e-09
+  status: refutes
+- id: P1-H8-SIZEINFO-W
+  statement: 同一诊断运行（P1-H8-20261122-221809-s0）的匹配对（IoU≥0.1，有选择偏差）中，very tiny 档 Var(log gt_w − log pred_w) / Var(log gt_w − 同档同类 log 中位数) 的比值。< 1 表示检测器宽度比类别先验更接近 gt；H8 条件 (b) 要求宽高都 < 0.5 才推翻，此值 0.53 未满足
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-221809-s0/metrics.json
+  json_path: size_information.verytiny.ratio_w
+  value: 0.5321494525419024
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H8-SIZEINFO-H
+  statement: 同 P1-H8-SIZEINFO-W，高度：0.52（未满足条件 (b)）
+  hypothesis: H8
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-221809-s0/metrics.json
+  json_path: size_information.verytiny.ratio_h
+  value: 0.5177291401586089
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H9-HOLDOUT-ORBOTH-VT
+  statement: 同 P1-H8-ORIG-VT，但匹配预测（IoU≥0.1）直接换成 gt 框（oracle_both，诊断运行 P1-H8-20261122-224203-s0）：AP_verytiny 0.558（原 0.103，P1-H8-ORIG-VT）。“定位完全正确”时的上界；IoU≥0.1 的匹配较宽松，上界偏乐观。H8 结果之后加入，**非预登记**，探索性结果；促成了 H9 的预登记（test 上检验）
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H8-20261122-224214-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.5583210867420335
+  tol: 1.0e-09
+  status: neutral
