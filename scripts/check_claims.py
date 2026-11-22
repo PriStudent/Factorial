@@ -29,7 +29,7 @@ def sha256(path):
 
 def get_path(obj, dotted):
     for k in dotted.split("."):
-        obj = obj[k]
+        obj = obj[int(k)] if isinstance(obj, list) else obj[k]  # 列表用整数下标，如 hit_curve.verytiny.3
     return obj
 
 
