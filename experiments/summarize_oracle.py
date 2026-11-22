@@ -53,7 +53,7 @@ def summarize(runs):
                       "mean_before": float(np.mean(bef)), "mean_after": float(np.mean(aft)),
                       "mean_delta": float(np.mean(dl)), "max_delta": float(np.max(dl)),
                       "n_boxes_seed_min": int(min(by_seed[s][1][b]["n"] for s in seeds))}
-        out.setdefault(ds, {})[kappa] = rec
+        out.setdefault(ds, {})["k" + kappa.replace(".", "p")] = rec     # 键里不能有点（claims 的 json_path 用点分隔）
     return out
 
 

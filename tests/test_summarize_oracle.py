@@ -26,7 +26,7 @@ def test_mean_and_max_delta_and_filters():
         _mk(t, "e", "holdout refine something kappa=0.5 dil=0.0", 0, 0.9, 0.1)          # 非 oracle：排除
         res = S.summarize(S.collect(t))
         assert list(res) == ["aitod_holdout"]
-        r = res["aitod_holdout"]["0.5"]["all"]
+        r = res["aitod_holdout"]["k0p5"]["all"]
         assert r["seeds"] == [0, 1]
         assert abs(r["mean_delta"] - 0.0) < 1e-12 and abs(r["max_delta"] - 0.1) < 1e-12
 
