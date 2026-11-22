@@ -1,0 +1,15 @@
+# 在 Dome-DETR 官方 Dome-S-VisDrone 配置上，只把匹配器换成带 NWD 代价的版本（H4，VisDrone 开发集）。
+# 与基线相比唯一差异是 DomeCriterion.matcher：HungarianMatcher -> NWDHungarianMatcher，权重 cost_nwd=2（起点，按 holdout 调）。
+# 只改一对一（one-to-one）匹配；one-to-many 分支保持原实现（见 matcher_nwd.py 的 return_topk 分支）。
+# __include__ 按本文件所在目录解析（Dome-DETR src/core/yaml_utils.py）。数据集路径由 make_cmd.py 用 -u 覆盖。
+
+__include__: [
+  '../../third_party/Dome-DETR/configs/dome/Dome-S-VisDrone.yml',
+]
+
+output_dir: ./outputs/dome_s_visdrone_nwdcost
+
+DomeCriterion:
+  matcher:
+    type: NWDHungarianMatcher
+    weight_dict: {cost_class: 2, cost_bbox: 5, cost_giou: 2, cost_nwd: 2}
