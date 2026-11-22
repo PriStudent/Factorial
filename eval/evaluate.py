@@ -33,6 +33,8 @@ DATASETS = {
     "nudt_sirst": ("coco/nudt_sirst/annotations/test.json", params_aitod, False, True),
     "irstd1k": ("coco/irstd1k/annotations/test.json", params_aitod, False, True),
     "holdout_aitodv2": ("coco/aitodv2/annotations/holdout.json", params_aitod, False, False),
+    # VisDrone 受控协议的留出集（调参用，351 张）；与 visdrone 测试评测相同的忽略区域过滤（D-VIS-1）
+    "holdout_visdrone": ("coco/visdrone/annotations/holdout.json", params_visdrone, True, False),
 }
 
 
