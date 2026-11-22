@@ -550,3 +550,444 @@ claims:
   value: -0.05697528945791186
   tol: 1.0e-09
   status: refutes
+- id: P1-ORACLE-AITOD-K0P0-ALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.358、后 0.152。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.all.mean_delta
+  value: -0.20580947136563876
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P0-ALL-MAX
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（同上，κ=0.0，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.all.max_delta
+  value: -0.20223017621145373
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K0P0-VERYTINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.054、后 0.026。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.verytiny.mean_delta
+  value: -0.028368794326241134
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P0-TINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.308、后 0.139。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.tiny.mean_delta
+  value: -0.16832657076109672
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P0-SMALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.756、后 0.287。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.small.mean_delta
+  value: -0.4695593676421123
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P0-MEDIUM-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.982、后 0.317。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p0.medium.mean_delta
+  value: -0.6643835616438356
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P25-ALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.358、后 0.219。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.all.mean_delta
+  value: -0.13927129221732745
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P25-ALL-MAX
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（同上，κ=0.25，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.all.max_delta
+  value: -0.13573788546255505
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K0P25-VERYTINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.054、后 0.031。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.verytiny.mean_delta
+  value: -0.023167848699763596
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P25-TINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.308、后 0.194。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.tiny.mean_delta
+  value: -0.11422599286856017
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P25-SMALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.756、后 0.448。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.small.mean_delta
+  value: -0.3084426505213589
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P25-MEDIUM-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.982、后 0.500。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p25.medium.mean_delta
+  value: -0.4817351598173516
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P5-ALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.358、后 0.301。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.all.mean_delta
+  value: -0.05726872246696033
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P5-ALL-MAX
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（同上，κ=0.5，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.all.max_delta
+  value: -0.05520374449339205
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K0P5-VERYTINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.054、后 0.043。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.verytiny.mean_delta
+  value: -0.010401891252955082
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P5-TINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.308、后 0.257。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.tiny.mean_delta
+  value: -0.05108815935079306
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P5-SMALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.756、后 0.652。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.small.mean_delta
+  value: -0.10460813992600064
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K0P5-MEDIUM-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.982、后 0.790。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k0p5.medium.mean_delta
+  value: -0.1917808219178082
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K1P0-ALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.358、后 0.344。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.all.mean_delta
+  value: -0.013812408223201178
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K1P0-ALL-MAX
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（同上，κ=1.0，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.all.max_delta
+  value: -0.012389867841409719
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K1P0-VERYTINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.054、后 0.052。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.verytiny.mean_delta
+  value: -0.001891252955082745
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K1P0-VERYTINY-MAX
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（同上，κ=1.0，Δ=0）：very tiny（0–8 px）档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.verytiny.max_delta
+  value: 0.0014184397163120518
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-AITOD-K1P0-TINY-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.308、后 0.292。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.tiny.mean_delta
+  value: -0.01592278372064428
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K1P0-SMALL-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.756、后 0.747。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.small.mean_delta
+  value: -0.00941809619912548
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-AITOD-K1P0-MEDIUM-MEAN
+  statement: AI-TOD-v2 holdout（701 张，调参划分）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.982、后 0.959。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H2
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.aitod_holdout.k1p0.medium.mean_delta
+  value: -0.022831050228310557
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P0-ALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.646、后 0.270。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.all.mean_delta
+  value: -0.37553392808867264
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P0-ALL-MAX
+  statement: VisDrone 官方 val（548 张）上，oracle（同上，κ=0.0，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.all.max_delta
+  value: -0.37380373073803735
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K0P0-VERYTINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.044、后 0.028。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.verytiny.mean_delta
+  value: -0.01662367440527372
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P0-TINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.294、后 0.129。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.tiny.mean_delta
+  value: -0.1645123384253819
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P0-SMALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.812、后 0.270。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.small.mean_delta
+  value: -0.5421319041238648
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P0-MEDIUM-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.997、后 0.503。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p0.medium.mean_delta
+  value: -0.49416539827498734
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P25-ALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.646、后 0.431。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.all.mean_delta
+  value: -0.21446336847796701
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P25-ALL-MAX
+  statement: VisDrone 官方 val（548 张）上，oracle（同上，κ=0.25，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.all.max_delta
+  value: -0.21281427412814274
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K0P25-VERYTINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.044、后 0.038。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.verytiny.mean_delta
+  value: -0.00630553167096589
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P25-TINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.294、后 0.199。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.tiny.mean_delta
+  value: -0.0943987465726596
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P25-SMALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.812、后 0.502。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.small.mean_delta
+  value: -0.3101086794700014
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P25-MEDIUM-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.25，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.997、后 0.715。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p25.medium.mean_delta
+  value: -0.2821917808219178
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P5-ALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.646、后 0.610。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.all.mean_delta
+  value: -0.035820492024871586
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P5-ALL-MAX
+  statement: VisDrone 官方 val（548 张）上，oracle（同上，κ=0.5，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.all.max_delta
+  value: -0.03503649635036499
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K0P5-VERYTINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.044、后 0.042。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.verytiny.mean_delta
+  value: -0.002579535683576953
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K0P5-TINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.294、后 0.275。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.tiny.mean_delta
+  value: -0.01880141010575792
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P5-SMALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.812、后 0.755。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.small.mean_delta
+  value: -0.05701950275420572
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K0P5-MEDIUM-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=0.5，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.997、后 0.961。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k0p5.medium.mean_delta
+  value: -0.0363267376966007
+  tol: 1.0e-09
+  status: refutes
+- id: P1-ORACLE-VIS-K1P0-ALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：全部档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.646、后 0.644。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.all.mean_delta
+  value: -0.0014328196809948828
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K1P0-ALL-MAX
+  statement: VisDrone 官方 val（548 张）上，oracle（同上，κ=1.0，Δ=0）：全部档 IoU≥0.75 命中率变化的三种子最大值（>0 表示至少有一个种子的命中率上升）
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.all.max_delta
+  value: -0.001135442011354404
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K1P0-VERYTINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：very tiny（0–8 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.044、后 0.044。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.verytiny.mean_delta
+  value: -0.0008598452278589843
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K1P0-TINY-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：tiny（8–16 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.294、后 0.292。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.tiny.mean_delta
+  value: -0.002252252252252248
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K1P0-SMALL-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：small（16–32 px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.812、后 0.810。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.small.mean_delta
+  value: -0.001786511835640862
+  tol: 1.0e-09
+  status: neutral
+- id: P1-ORACLE-VIS-K1P0-MEDIUM-MEAN
+  statement: VisDrone 官方 val（548 张）上，oracle（真实 GT 框加 1.4 px 高斯抖动，PSF 物理 MAP 修正；σ_p=1.0，prior_std=1.4，κ=1.0，Δ=0，每种子前 200 张图，种子 0/1/2 的跨种子均值）：medium（32+ px）档 IoU≥0.75 命中率的变化（修正后−修正前），均值前 0.997、后 0.997。调参划分上的实验，仅 3 个种子，未做按图 bootstrap；只对这一组参数成立
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P1-H2-20261122-103521-s0/metrics.json
+  json_path: oracle_summary.visdrone_val.k1p0.medium.mean_delta
+  value: -0.0003044140030441511
+  tol: 1.0e-09
+  status: neutral
