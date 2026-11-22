@@ -166,22 +166,34 @@ def error_breakdown(gt, dets, score_thr=0.3, iou_tp=0.5, iou_loc=0.1):
 # ---------------- 配对自助法 ----------------
 def paired_bootstrap(E1: COCOEvalNP, E2: COCOEvalNP, metric="AP", n_boot=1000, seed=0):
     """同一组图像重采样上 metric(E1) − metric(E2) 的分布。返回点估计、95% 区间、≤0 的比例。"""
+    return paired_bootstrap_multi(E1, E2, [metric], n_boot, seed)[metric]
+
+
+def paired_bootstrap_multi(E1: COCOEvalNP, E2: COCOEvalNP, metrics, n_boot=1000, seed=0):
+    """多个指标一次完成：每个重采样只 accumulate 一次，所有指标从同一次 summarize 取值。
+    与逐个指标调用 paired_bootstrap（每次都用同一 seed 重新生成随机数）抽到的重采样序列相同，结果逐位相同
+    （tests/test_eval.py::test_bootstrap_multi_identical）；只是不再对每个指标重复 accumulate。"""
     if E1.img_ids != E2.img_ids:
         raise ValueError("两个评测的图像集合不同，不能配对")
     for E in (E1, E2):
         if E.eval_imgs is None:
             E.evaluate()
-    delta = E1.summarize()[metric] - E2.summarize()[metric]
+    s1, s2 = E1.summarize(), E2.summarize()
     rng = np.random.default_rng(seed)
     ids = np.array(E1.img_ids)
-    boots = []
+    boots = {m: [] for m in metrics}
     for _ in range(n_boot):
         s = ids[rng.integers(0, len(ids), len(ids))]
-        boots.append(E1.summarize(E1.accumulate(s))[metric] - E2.summarize(E2.accumulate(s))[metric])
-    boots = np.array(boots)
-    lo, hi = np.percentile(boots, [2.5, 97.5])
-    return dict(metric=metric, delta=float(delta), ci95=[float(lo), float(hi)],
-                frac_le_0=float((boots <= 0).mean()), n_boot=n_boot, seed=seed)
+        b1, b2 = E1.summarize(E1.accumulate(s)), E2.summarize(E2.accumulate(s))
+        for m in metrics:
+            boots[m].append(b1[m] - b2[m])
+    out = {}
+    for m in metrics:
+        b = np.array(boots[m])
+        lo, hi = np.percentile(b, [2.5, 97.5])
+        out[m] = dict(metric=m, delta=float(s1[m] - s2[m]), ci95=[float(lo), float(hi)],
+                      frac_le_0=float((b <= 0).mean()), n_boot=n_boot, seed=seed)
+    return out
 
 
 # ---------------- 红外 Pd ----------------

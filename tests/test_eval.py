@@ -236,6 +236,33 @@ def test_paired_bootstrap_sign():
     assert same["delta"] == 0 and same["ci95"] == [0.0, 0.0], same
 
 
+def _bootstrap_old(E1, E2, metric, n_boot, seed):
+    """2026-11-22 之前 paired_bootstrap 的逐指标实现（原样保留作参考）。"""
+    delta = E1.summarize()[metric] - E2.summarize()[metric]
+    rng = np.random.default_rng(seed)
+    ids = np.array(E1.img_ids)
+    boots = []
+    for _ in range(n_boot):
+        s = ids[rng.integers(0, len(ids), len(ids))]
+        boots.append(E1.summarize(E1.accumulate(s))[metric] - E2.summarize(E2.accumulate(s))[metric])
+    boots = np.array(boots)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return dict(metric=metric, delta=float(delta), ci95=[float(lo), float(hi)],
+                frac_le_0=float((boots <= 0).mean()), n_boot=n_boot, seed=seed)
+
+
+def test_bootstrap_multi_identical():
+    """多指标一次完成的实现与旧的逐指标实现逐位相同（同一 seed → 同一重采样序列）。"""
+    gt, dets = make_data(7, n_img=25)
+    E1 = ne.COCOEvalNP(gt, dets).evaluate()
+    E2 = ne.COCOEvalNP(gt, [dict(d, score=d["score"] * (0.5 if i % 3 else 1)) for i, d in enumerate(dets)]).evaluate()
+    ms = ["AP", "AP50", "AP75", "AP_small"]
+    multi = extras.paired_bootstrap_multi(E1, E2, ms, n_boot=40, seed=3)
+    for m in ms:
+        assert multi[m] == _bootstrap_old(E1, E2, m, 40, 3), m
+        assert extras.paired_bootstrap(E1, E2, metric=m, n_boot=40, seed=3) == multi[m]
+
+
 def test_ir_pd_rule():
     gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "t"}],
           "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "area": 9, "iscrowd": 0,

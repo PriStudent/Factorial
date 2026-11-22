@@ -39,8 +39,9 @@ def main(argv=None):
         Es.append(COCOEvalNP(gt, d, pfn()).evaluate())
     res = dict(dataset=a.dataset, gt_sha256=sha256(gt_path), pred_a=a.pred_a, pred_a_sha256=sha256(a.pred_a),
                pred_b=a.pred_b, pred_b_sha256=sha256(a.pred_b), comparisons={})
+    allr = extras.paired_bootstrap_multi(Es[0], Es[1], a.metrics, n_boot=a.n_boot, seed=a.seed)
     for m in a.metrics:
-        r = extras.paired_bootstrap(Es[0], Es[1], metric=m, n_boot=a.n_boot, seed=a.seed)
+        r = allr[m]
         r["ci_excludes_0"] = bool(r["ci95"][0] > 0 or r["ci95"][1] < 0)
         res["comparisons"][m] = r
         print(m, r)
