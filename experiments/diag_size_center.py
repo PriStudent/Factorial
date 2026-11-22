@@ -40,6 +40,15 @@ VARIANTS = ("original", "oracle_size", "oracle_center", "oracle_both", "class_pr
 # 与 original 的差距 = 定位能挽回的全部；与 1 的差距 = 漏检、误检、排序（分数）造成的、定位改不了的部分。
 
 
+def _sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _wmedian(x, w):
     o = np.argsort(x)
     x, w = np.asarray(x)[o], np.asarray(w)[o]
@@ -176,6 +185,8 @@ def main(argv=None):
     p.add_argument("--min-peers", type=int, default=3)
     p.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=VARIANTS)
     p.add_argument("--seed", type=int, default=0, help="本实验无随机性；为符合实验规则而保留")
+    p.add_argument("--pred-dir", help="改写后的预测文件写到这里（默认与 --out 同目录）；test 集的预测每份约 2 GB，"
+                   "放到数据盘的 work/ 下，文件 sha256 记入 metrics.json，评测时 eval.evaluate 也会记录")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
 
@@ -187,14 +198,17 @@ def main(argv=None):
     matched = match(gt, dets, params.maxDets[-1])
     out_dir = os.path.dirname(os.path.abspath(a.out))
     os.makedirs(out_dir, exist_ok=True)
+    pred_dir = os.path.join(os.path.abspath(a.pred_dir), os.path.basename(out_dir)) if a.pred_dir else out_dir  # 每个运行一个子目录（实验 ID）
+    os.makedirs(pred_dir, exist_ok=True)
     res = dict(args=vars(a), n_pred=len(dets), n_matched=len(matched),
                class_priors={str(c): dict(log_w=v[0], log_h=v[1], n=v[2]) for c, v in priors.items()},
                variants={})
     for v in a.variants:
         mod, n = make_variant(v, dets, matched, priors, a.apply_below, a.peer_score, a.min_peers)
-        path = os.path.join(out_dir, f"pred_{v}.json")
-        json.dump(mod, open(path, "w", encoding="utf-8"))
-        res["variants"][v] = dict(file=os.path.basename(path), n_changed=n)
+        path = os.path.join(pred_dir, f"pred_{v}.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(mod, f)
+        res["variants"][v] = dict(file=os.path.basename(path), path=path.replace("\\", "/"), sha256=_sha256(path), n_changed=n)
         print(v, "changed", n, flush=True)
     res["size_information"] = size_information(dets, matched, params, prior_gt)
     json.dump(res, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
