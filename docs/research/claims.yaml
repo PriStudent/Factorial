@@ -1459,3 +1459,93 @@ claims:
   value: 0.6160278526196312
   tol: 1.0e-09
   status: supports
+- id: P1-H10-TRAIN-HIT75-VT
+  statement: 训练图像探针（train_sub 中随机 701 张，P1-H10-20261123-101928-s0；预测 P1-H10-20261123-101932-s0），Dome-S 短配方种子 0（best_stg2，检查点 P0-H0-20261119-214639-s0）：very tiny 档 IoU≥0.75 的 gt 比例。holdout 同一检查点为 P1-H10-HOLDOUT-HIT75-VT，比值 0.89，在 ±20% 内 → 按预登记判定：误差在训练图像上同样存在（不是泛化差距；容量/表示或标注噪声）。两组各约 2.3k 个匹配的 very tiny 框，未做区间
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P1-H10-20261123-102221-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.06340508806262231
+  tol: 1.0e-09
+  status: supports
+- id: P1-H10-HOLDOUT-HIT75-VT
+  statement: AI-TOD-v2 holdout（701 张），Dome-S 短配方种子 0（best_stg2，检查点 P0-H0-20261119-214639-s0）：very tiny 档 IoU≥0.75 的 gt 比例（H10 的对照，评测 P1-H2-20261121-223818-s0）
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.07139991977537104
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-TRAIN-AP-VT
+  statement: 同 P1-H10-TRAIN-HIT75-VT 的训练图像探针：AP_verytiny（holdout 同检查点为 P1-BASE-HOLDOUT-3）
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P1-H10-20261123-102221-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11115133151248986
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-TRAIN-HIT75-TINY
+  statement: 同 P1-H10-TRAIN-HIT75-VT，tiny 档 IoU≥0.75 的 gt 比例（holdout 同检查点 P1-H10-HOLDOUT-HIT75-TINY）
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P1-H10-20261123-102221-s0/metrics.json
+  json_path: hit_curve.tiny.3
+  value: 0.37452663468821007
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-HOLDOUT-HIT75-TINY
+  statement: 同 P1-H10-HOLDOUT-HIT75-VT，tiny 档
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P1-H2-20261121-223818-s0/metrics.json
+  json_path: hit_curve.tiny.3
+  value: 0.37172699957075406
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-REL-DOMES-HIT75-VT
+  statement: AI-TOD-v2 test，公开发布的 Dome-S 权重（官方协议，测试集参与了选模）：very tiny 档 IoU≥0.75 的 gt 比例。用于读 H10：同一套 v2 标注上，完整训练的检测器能达到的 very tiny 定位精度至少为此值，故短配方的 0.06–0.07（P1-H11-DOMES-HIT75-VT-S0/S1/S2）不是标注噪声的上限
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.17730802415875754
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-REL-DOMEM-HIT75-VT
+  statement: AI-TOD-v2 test，公开发布的 Dome-M 权重（官方协议，测试集参与了选模）：very tiny 档 IoU≥0.75 的 gt 比例。用于读 H10：同一套 v2 标注上，完整训练的检测器能达到的 very tiny 定位精度至少为此值，故短配方的 0.06–0.07（P1-H11-DOMES-HIT75-VT-S0/S1/S2）不是标注噪声的上限
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-180929-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.2094909404659189
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-REL-DOMEL-HIT75-VT
+  statement: AI-TOD-v2 test，公开发布的 Dome-L 权重（官方协议，测试集参与了选模）：very tiny 档 IoU≥0.75 的 gt 比例。用于读 H10：同一套 v2 标注上，完整训练的检测器能达到的 very tiny 定位精度至少为此值，故短配方的 0.06–0.07（P1-H11-DOMES-HIT75-VT-S0/S1/S2）不是标注噪声的上限
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-193021-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.2196074201898188
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-REL-BUTRS-HIT75-VT
+  statement: AI-TOD-v2 test，公开发布的 BUTR-S 权重（官方协议，测试集参与了选模）：very tiny 档 IoU≥0.75 的 gt 比例。用于读 H10：同一套 v2 标注上，完整训练的检测器能达到的 very tiny 定位精度至少为此值，故短配方的 0.06–0.07（P1-H11-DOMES-HIT75-VT-S0/S1/S2）不是标注噪声的上限
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-220211-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.19680759275237272
+  tol: 1.0e-09
+  status: neutral
+- id: P1-H10-REL-BUTRL-HIT75-VT
+  statement: AI-TOD-v2 test，公开发布的 BUTR-L 权重（官方协议，测试集参与了选模）：very tiny 档 IoU≥0.75 的 gt 比例。用于读 H10：同一套 v2 标注上，完整训练的检测器能达到的 very tiny 定位精度至少为此值，故短配方的 0.06–0.07（P1-H11-DOMES-HIT75-VT-S0/S1/S2）不是标注噪声的上限
+  hypothesis: H10
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-223539-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.22836496980155307
+  tol: 1.0e-09
+  status: neutral
