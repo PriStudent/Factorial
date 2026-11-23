@@ -195,3 +195,21 @@ if __name__ == "__main__":
         print("SKIP", s)
     print(f"\n{len(fns) - failed}/{len(fns)} 通过（含跳过 {len(SKIPPED)} 项）")
     sys.exit(1 if failed else 0)
+
+
+def test_make_probe_deterministic_subset():
+    """H10 训练图像探针：确定性、是输入的子集、标注随图像筛选、id 与框不变。"""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "data"))
+    import make_probe
+    coco = dict(images=[dict(id=i, file_name=f"{i}.png") for i in range(50, 0, -1)],
+                annotations=[dict(id=100 + i, image_id=i, bbox=[1.0, 2.0, 3.0, 4.0], category_id=1) for i in range(1, 51)],
+                categories=[dict(id=1, name="c")])
+    a, b, c = make_probe.probe(coco, 7, 0), make_probe.probe(coco, 7, 0), make_probe.probe(coco, 7, 1)
+    ids = {im["id"] for im in a["images"]}
+    assert ids == {im["id"] for im in b["images"]} and len(ids) == 7
+    assert ids != {im["id"] for im in c["images"]}
+    assert {x["image_id"] for x in a["annotations"]} == ids and all(x["id"] == 100 + x["image_id"] for x in a["annotations"])
+    # 与 make_holdout 同一抽取方式：排序后 default_rng(seed) 置换取前 n
+    import numpy as np
+    srt = sorted(range(1, 51))
+    assert ids == {srt[i] for i in np.random.default_rng(0).permutation(50)[:7]}

@@ -33,7 +33,9 @@ SPLITS = {
     "aitodv2": {"trainval": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/trainval.json"),
                 "train_sub": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/train_sub.json"),
                 "holdout": ("coco/aitodv2/images/trainval", "coco/aitodv2/annotations/holdout.json"),
-                "test": ("coco/aitodv2/images/test", "coco/aitodv2/annotations/test.json")},
+                "test": ("coco/aitodv2/images/test", "coco/aitodv2/annotations/test.json"),
+                # H10 训练图像探针：train_sub 的 701 张（scripts/data/make_probe.py，seed 0）；只用于诊断，不得调参/选模
+                "train_probe": ("coco/aitodv2/images/trainval", "work/aitodv2/train_probe.json")},
     "visdrone": {"trainval": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/trainval.json"),
                  "train_sub": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/train_sub.json"),
                  "holdout": ("coco/visdrone/images/trainval", "coco/visdrone/annotations/holdout.json"),
@@ -94,7 +96,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--ngpu", type=int, default=1)
     p.add_argument("--ckpt")
-    p.add_argument("--eval-split", choices=["test", "holdout", "val"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重）")
+    p.add_argument("--eval-split", choices=["test", "holdout", "val", "train_probe"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重；train_probe 只有 AI-TOD，仅 H10 诊断）")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--epochs", type=int, help="只用于冒烟测试")
     p.add_argument("--port-offset", type=int, default=0)

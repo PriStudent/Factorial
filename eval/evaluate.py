@@ -35,6 +35,8 @@ DATASETS = {
     "holdout_aitodv2": ("coco/aitodv2/annotations/holdout.json", params_aitod, False, False),
     # VisDrone 受控协议的留出集（调参用，351 张）；与 visdrone 测试评测相同的忽略区域过滤（D-VIS-1）
     "holdout_visdrone": ("coco/visdrone/annotations/holdout.json", params_visdrone, True, False),
+    # H10 训练图像探针（train_sub 中 701 张，scripts/data/make_probe.py）；只用于诊断
+    "train_probe_aitodv2": ("work/aitodv2/train_probe.json", params_aitod, False, False),
 }
 
 

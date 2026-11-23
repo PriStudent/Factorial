@@ -100,3 +100,11 @@ if __name__ == "__main__":
             print(f"FAIL {f.__name__}: {e!r}")
     print(f"\n{len(fns) - failed}/{len(fns)} 通过")
     sys.exit(1 if failed else 0)
+
+
+def test_test_mode_train_probe_split():
+    """H10：train_probe 只换评测划分（图像在 trainval 目录），预测文件名带划分名。"""
+    s = " ".join(build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "test", "--seed", "0",
+                        "--eval-split", "train_probe", "--ckpt", "/c.pth", "--run-dir", "/r"]))
+    assert "work/aitodv2/train_probe.json" in s and "images/trainval" in s and "test.json" not in s, s
+    assert "predictions_train_probe.json" in s
