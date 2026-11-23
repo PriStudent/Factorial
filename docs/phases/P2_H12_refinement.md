@@ -161,3 +161,8 @@ ctrl 每种子 N × 约 45 分钟；test 评测每个约 40 分钟 × 12 份新�
 | dome.cfg.val_convert | configs/dome/include/dataloader.yml:36 | `- {type: ConvertPILImage, dtype: 'float32', scale: True}` | 只缩放到 [0,1]，无均值方差归一化 |
 
 另：feat 臂加载模型、前向骨干所需的配置加载与模型构建入口，在写代码前按 `/extract` 确认并追加。
+
+**2026-11-23，步骤 0b 判定（test 实测之后、任何 H12 test 预测之前）**：test 上（env-dfine，P2-H12-20261123-145620-s0）自助法每次重采样 8.66 s（P2-H12-COST-TEST-FAST-S），
+外推一次 test 比较 1000 次 = 6.07 h（P2-H12-COST-TEST-1000-H）> 6 h → 按第 6 节步骤 0b 的规则，**H12 全部比较（12 个，或 d 推翻时 18 个）统一用 500 次**，
+外推 3.67 h/个（P2-H12-COST-TEST-500-H）。峰值内存 50.8 GB（P2-H12-COST-TEST-PEAKMEM）≤ 55 GB → 不改内存；比较一次只跑一个，期间不并行其他大内存任务。
+1000 次只超出阈值约 1%，但规则是预先写定的，照规则执行，不调整阈值。

@@ -15,7 +15,7 @@
 
 | 编号 | 问题 | 何时解决 |
 | --- | --- | --- |
-| Q-V2-1 | AI-TOD test（14018 张）上 bootstrap 的代价：一次 accumulate 约 70 s（由 holdout 3.5 s/701 张按图像数外推，**未实测**），1000 次 × 2 ≈ 39 h/比较，H12 的 3 种子判定不可行。需实测并优化 accumulate，或预先确定较少的 n_boot 并写明 | H12 之前。2026-11-23：accumulate 向量化 + 自助法只算最后一列（LastMaxDetAccumulator），与原实现逐位相同（单元测试 + holdout 实测）。env-dfine 中 holdout 实测（P2-H12-20261123-134353-s0）：每次重采样 0.35 s（原循环 3.55 s），外推一次 holdout 比较 0.26 h。test 实测（P2-H12-20261123-145620-s0）运行中，按设计步骤 0b 的规则定 1000 或 500 次 |
+| Q-V2-1 | AI-TOD test（14018 张）上 bootstrap 的代价：一次 accumulate 约 70 s（由 holdout 3.5 s/701 张按图像数外推，**未实测**），1000 次 × 2 ≈ 39 h/比较，H12 的 3 种子判定不可行。需实测并优化 accumulate，或预先确定较少的 n_boot 并写明 | H12 之前。2026-11-23：accumulate 向量化 + 自助法只算最后一列（LastMaxDetAccumulator），与原实现逐位相同（单元测试 + holdout 实测）。env-dfine 中 holdout 实测（P2-H12-20261123-134353-s0）：每次重采样 0.35 s（原循环 3.55 s），外推一次 holdout 比较 0.26 h。test 实测（P2-H12-20261123-145620-s0）：每次重采样 8.66 s，外推 1000 次 6.07 h > 6 h → **用 500 次**（3.67 h/个），峰值内存 50.8 GB（P2-H12-COST-TEST-*）。已关闭 |
 | Q-V2-2 | 标注噪声是否限制 AP_vt：v1/v2 不独立。不做人工重标（用户 2026-11-22 否决：单人小样本测到的是“重标者与数据集的差异”，混入重标者自身噪声，且不推进核心问题）。改用不需新标注的检验：H10（训练图像拟合）与 H9 中 5 个公开权重的容量趋势（S→M→L 的 very tiny 定位误差是否下降） | H12 之前 |
 | Q-V2-3 | AI-TOD v1 标注（`C:/Users/nova/Downloads/AI-TODv1/`）尚未登记到 `data/manifest.yaml`；目前只在运行输出中记录 sha256 | 下次整理数据时 |
 | Q-V2-4 | class_prior 设计弱点：先验取自 < 16 px 的 gt、施加于 < 8 px 的预测（P1-H8-CLSPRIOR-VT 已注明）；若需要，按档先验另行预登记，不替换已有结果 | 需要时 |
