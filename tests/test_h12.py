@@ -210,6 +210,20 @@ def test_refine_only_changes_small_boxes():
         assert dets[0]["bbox"] == [100.0, 100.0, 6.0, 5.0]                     # 输入列表未被改写
 
 
+def test_refine_skips_classes_the_head_has_not_seen():
+    """Dome 有 9 个输出，AI-TOD-v2 只有 0–7；种子 1 的 test 预测里有 8 个 id 8 的框（2026-11-23，P2-H12-20261123-224334-s1 在这里崩溃）。
+    n_cls 之外的类别不精修、不报错，并计数；其余照常。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        paths, s = _toy(tmp, 2)
+        m, _ = _train_once("head", 0, paths, s)
+        dets = [dict(image_id=1, category_id=m.n_cls, score=0.9, bbox=[100.0, 100.0, 6.0, 5.0]),
+                dict(image_id=1, category_id=2, score=0.9, bbox=[120.0, 100.0, 6.0, 5.0]),
+                dict(image_id=2, category_id=m.n_cls + 1, score=0.9, bbox=[300.0, 300.0, 4.0, 4.0])]
+        new, st = R.refine(m, dets, {1: "0.png", 2: "1.png"}, tmp, device=torch.device("cpu"), batch_images=1, amp=False)
+        assert st["n_refined"] == 1 and st["n_skipped_unknown_class"] == 2, st
+        assert new[0]["bbox"] == dets[0]["bbox"] and new[2]["bbox"] == dets[2]["bbox"] and new[1]["bbox"] != dets[1]["bbox"]
+
+
 def test_build_samples_matched_small_only():
     gt = dict(images=[dict(id=1, file_name="a.png")], categories=[dict(id=1), dict(id=2)],
               annotations=[dict(id=1, image_id=1, category_id=1, bbox=[100, 100, 6, 6], iscrowd=0, area=36),

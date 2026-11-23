@@ -119,7 +119,11 @@ def refine(model, dets, file_of_id, img_dir, *, device, backbone=None, batch_ima
     """返回 (新预测列表, 统计)。只改 sqrt(w·h) < 16 px 的预测的 bbox。"""
     model.to(device).eval()
     boxes = np.array([d["bbox"] for d in dets], np.float64).reshape(-1, 4)
-    small = np.nonzero(G.applies(boxes))[0]
+    cat = np.array([d["category_id"] for d in dets], np.int64)
+    cand = G.applies(boxes)
+    known = cand & (cat >= 0) & (cat < model.n_cls)         # 类别嵌入只有 n_cls 项；检测器的第 9 个输出（id 8）在 AI-TOD-v2 没有标注，头没见过 → 不精修
+    n_unknown = int((cand & ~known).sum())
+    small = np.nonzero(known)[0]
     img_of = np.array([dets[i]["image_id"] for i in small], np.int64)
     order = np.argsort(img_of, kind="mergesort")
     small, img_of = small[order], img_of[order]
@@ -144,7 +148,7 @@ def refine(model, dets, file_of_id, img_dir, *, device, backbone=None, batch_ima
     out = list(dets)
     for k, i in enumerate(small):
         out[i] = dict(dets[i], bbox=[float(v) for v in new[k]])
-    stats = dict(n_dets=len(dets), n_refined=int(len(small)), n_images_refined=int(len(ids)),
+    stats = dict(n_dets=len(dets), n_refined=int(len(small)), n_skipped_unknown_class=n_unknown, n_images_refined=int(len(ids)),
                  frac_clipped=float((np.abs(raw) > G.CLIP).any(axis=1).mean()) if len(raw) else 0.0,
                  mean_abs_raw=[float(v) for v in np.abs(raw).mean(axis=0)] if len(raw) else None,
                  t_refine_s=time.perf_counter() - t0, t_backbone_s=timer[0])
