@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .np_cocoeval import COCOEvalNP, box_iou
+from .np_cocoeval import COCOEvalNP, LastMaxDetAccumulator, box_iou
 
 
 # ---------------- 忽略区域（F20） ----------------
@@ -182,9 +182,15 @@ def paired_bootstrap_multi(E1: COCOEvalNP, E2: COCOEvalNP, metrics, n_boot=1000,
     rng = np.random.default_rng(seed)
     ids = np.array(E1.img_ids)
     boots = {m: [] for m in metrics}
+    # 指标都只依赖 maxDets[-1] 时用逐位相同的快速 accumulate（np_cocoeval.LastMaxDetAccumulator）
+    F1 = LastMaxDetAccumulator(E1)
+    if F1.supports(metrics):
+        acc1, acc2 = F1.accumulate, LastMaxDetAccumulator(E2).accumulate
+    else:
+        acc1, acc2 = E1.accumulate, E2.accumulate
     for _ in range(n_boot):
         s = ids[rng.integers(0, len(ids), len(ids))]
-        b1, b2 = E1.summarize(E1.accumulate(s)), E2.summarize(E2.accumulate(s))
+        b1, b2 = E1.summarize(acc1(s)), E2.summarize(acc2(s))
         for m in metrics:
             boots[m].append(b1[m] - b2[m])
     out = {}

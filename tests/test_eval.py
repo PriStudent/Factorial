@@ -281,6 +281,31 @@ def test_accumulate_vectorized_identical():
     assert np.array_equal(a["precision"], b["precision"]) and np.array_equal(a["recall"], b["recall"])
 
 
+
+def test_last_maxdet_accumulator_identical():
+    """LastMaxDetAccumulator 在 maxDets[-1] 列上与 accumulate 逐位相同，其余列为 -1；指标汇总相同。"""
+    rng = np.random.default_rng(12)
+    for seed, params in ((5, ne.Params), (6, ne.params_aitod), (9, ne.params_visdrone)):
+        gt, dets = make_data(seed, n_img=30)
+        dets = [dict(d, score=round(d["score"], 1)) for d in dets]
+        E = ne.COCOEvalNP(gt, dets, params()).evaluate()
+        F = ne.LastMaxDetAccumulator(E)
+        samples = [None] + [np.array(E.img_ids)[rng.integers(0, len(E.img_ids), len(E.img_ids))] for _ in range(6)]
+        for s in samples:
+            a, b = F.accumulate(s), E.accumulate(s)
+            assert np.array_equal(a["precision"][..., -1], b["precision"][..., -1])
+            assert np.array_equal(a["recall"][..., -1], b["recall"][..., -1])
+            assert (a["precision"][..., :-1] == -1).all()
+            sa, sb = E.summarize(a), E.summarize(b)
+            for k in sb:
+                if not k.startswith("AR@") or k == f"AR@{E.p.maxDets[-1]}":
+                    assert sa[k] == sb[k], k
+    assert F.supports(["AP", "AP75", "AP_small", f"AR@{E.p.maxDets[-1]}"]) and not F.supports(["AP", "AR@1"])
+    E = ne.COCOEvalNP(make_data(8, n_img=6)[0], []).evaluate()             # 没有任何检测
+    a, b = ne.LastMaxDetAccumulator(E).accumulate(), E.accumulate()
+    assert np.array_equal(a["precision"][..., -1], b["precision"][..., -1]) and np.array_equal(a["recall"][..., -1], b["recall"][..., -1])
+
+
 def test_ir_pd_rule():
     gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "t"}],
           "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "area": 9, "iscrowd": 0,

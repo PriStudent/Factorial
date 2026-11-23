@@ -239,3 +239,91 @@ class COCOEvalNP:
         for lbl in p.areaRngLbl[1:]:
             out[f"AR_{lbl}"] = ar(area=lbl)
         return out
+
+
+class LastMaxDetAccumulator:
+    """自助法专用的 accumulate：只算 maxDets[-1] 这一列（AP*、AR@<最大>、AR_<档> 都只用这一列），与
+    COCOEvalNP.accumulate 在这一列上**逐位相同**，其余列保持 -1。
+
+    为什么相同（tests/test_eval.py::test_last_maxdet_accumulator_identical）：
+      1. 对所有 IoU 阈值都被忽略的检测（tp、fp 全为 False）不改变 tp/fp 累计和；它的精度值等于前一个检测的精度
+         （或在最前面时为 0），所以不改变任何保留检测处的“右侧累计最大”，按召回阈值取值时也不会被选中
+         （它的召回与前一个相同，searchsorted 取第一个达到阈值的位置）；因此预先删除它们，结果不变。
+      2. 每图的检测在预计算时按原顺序截断到 maxDets[-1] 再删除；重采样时按样本顺序拼接，保留的检测相对顺序
+         与原拼接相同，稳定排序（mergesort）后相对顺序也相同。
+      3. npig = 样本中各图非忽略 gt 数之和（重复的图重复计数），与原实现拼接 gtIgnore 后计数相同。
+    预计算一次（对每个类别 × 面积档 × 图像），之后每次重采样只做向量化的拼接、排序、累计和。"""
+
+    def __init__(self, E: "COCOEvalNP"):
+        if E.eval_imgs is None:
+            E.evaluate()
+        self.p, self.cat_ids, self.img_ids = E.p, list(E.cat_ids), list(E.img_ids)
+        self.pos = {i: j for j, i in enumerate(self.img_ids)}
+        md, n = self.p.maxDets[-1], len(self.img_ids)
+        self.cells = {}
+        for k, cat in enumerate(self.cat_ids):
+            for a in range(len(self.p.areaRng)):
+                sc, tp, fp = [], [], []
+                cnt, npg = np.zeros(n, np.int64), np.zeros(n, np.int64)
+                for j, i in enumerate(self.img_ids):
+                    e = E.eval_imgs[cat, a, i]
+                    if e is None:
+                        continue
+                    npg[j] = np.count_nonzero(~e["gtIgnore"])
+                    dtm, dig = e["dtMatched"][:, :md], e["dtIgnore"][:, :md]
+                    t, f = dtm & ~dig, ~dtm & ~dig
+                    keep = (t | f).any(axis=0)
+                    cnt[j] = int(keep.sum())
+                    if cnt[j]:
+                        sc.append(e["dtScores"][:md][keep])
+                        tp.append(t[:, keep])
+                        fp.append(f[:, keep])
+                if npg.sum() == 0:                       # 任何重采样的 npig 都是 0 → 原实现留 -1
+                    continue
+                T = len(self.p.iouThrs)
+                off = np.zeros(n + 1, np.int64)
+                off[1:] = np.cumsum(cnt)
+                self.cells[k, a] = dict(
+                    scores=np.concatenate(sc) if sc else np.zeros(0),
+                    tp=np.concatenate(tp, axis=1) if tp else np.zeros((T, 0), bool),
+                    fp=np.concatenate(fp, axis=1) if fp else np.zeros((T, 0), bool),
+                    off=off, cnt=cnt, npg=npg)
+
+    def accumulate(self, img_sample=None):
+        p = self.p
+        T, R, K, A, M = len(p.iouThrs), len(p.recThrs), len(self.cat_ids), len(p.areaRng), len(p.maxDets)
+        precision = -np.ones((T, R, K, A, M))
+        recall = -np.ones((T, K, A, M))
+        pos = np.arange(len(self.img_ids)) if img_sample is None else np.array([self.pos[i] for i in img_sample], np.int64)
+        m = M - 1
+        for (k, a), c in self.cells.items():
+            npig = int(c["npg"][pos].sum())
+            if npig == 0:
+                continue
+            cnt = c["cnt"][pos]
+            nd = int(cnt.sum())
+            if nd:
+                starts = c["off"][pos]
+                idx = np.repeat(starts - (np.cumsum(cnt) - cnt), cnt) + np.arange(nd)   # 按样本顺序拼接各图的区段
+                g = idx[np.argsort(-c["scores"][idx], kind="mergesort")]
+                tp_sum = np.cumsum(c["tp"][:, g], axis=1, dtype=np.float64)
+                fp_sum = np.cumsum(c["fp"][:, g], axis=1, dtype=np.float64)
+                rc_all = tp_sum / npig
+                pr_all = tp_sum / (fp_sum + tp_sum + np.spacing(1))
+                recall[:, k, a, m] = rc_all[:, -1]
+                env = np.maximum.accumulate(pr_all[:, ::-1], axis=1)[:, ::-1]
+                for t in range(T):
+                    q = np.zeros(R)
+                    ix = np.searchsorted(rc_all[t], p.recThrs, side="left")
+                    ok = ix < nd
+                    q[ok] = env[t, ix[ok]]
+                    precision[t, :, k, a, m] = q
+            else:
+                recall[:, k, a, m] = 0
+                precision[:, :, k, a, m] = 0
+        return dict(precision=precision, recall=recall)
+
+    def supports(self, metrics):
+        """这些指标是否只依赖 maxDets[-1] 一列（AR@1、AR@100 等不是）。"""
+        last = f"AR@{self.p.maxDets[-1]}"
+        return all(not mm.startswith("AR@") or mm == last for mm in metrics)
