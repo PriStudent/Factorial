@@ -13,7 +13,13 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
   同一 v2 标注上完整训练的公开权重 hit@0.75_vt 达到 0.18–0.23（P1-H10-REL-*-HIT75-VT），所以 0.07 不是标注上限（推断）。
 - H10 的另一个推论：检测器在训练图像上的预测误差分布与 holdout 相近，所以**用训练图像上的预测训练第二阶段**不会遇到“训练时误差太小”的分布偏移。这是本设计可行的前提，也是它与“直接多训练检测器”可能不同的地方。
 
-问题：一个只看小框周围高分辨率像素、联合回归中心与尺寸的轻量头，能否挽回这部分定位损失，**并且比把同样的 GPU 时间用来继续训练检测器更好**，**并且确实用到了像素**（不只是学到检测器的系统偏差）？
+问题：一个只看小框周围高分辨率像素、联合回归中心与尺寸的轻量头，能否挽回这部分定位损失，**并且比把同样的 GPU 时间用来继续训练检测器更好**，**并且确实用到了像素**（不只是学到检测器的系统偏差），
+**并且比在冻结检测器的特征上做同样的精修更好**？
+
+**修订 1（2026-11-23，lit-check 之后、任何 H12 代码之前；用户选择“差异化”）**：RefineBox（arXiv 2307.11828，会议未确认，related_work_log 2026-11-23）已经做了
+“冻结 DETR + 轻量框精修网络”，输入是检测器骨干特征上的 ROI Align。所以“冻结检测器 + 精修头”本身不是新意。H12 的新问题改为：
+**对极小目标，原图像素是否携带检测器特征已经丢失的定位信息？** 机制上的理由：Dome-S 的最细特征层步长为 4（`configs/dome/Dome-S-AITOD.yml` 的 feat_strides，
+输入 800×800，AI-TOD 图像本身为 800×800），< 8 px 的目标在最细层上不到 2×2 个格子。为此增加第 5 个臂 feat 与判定 (d)。
 
 ## 2. 三个臂与判定（预登记）
 
@@ -24,6 +30,7 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
 | orig | 检测器原预测（已有：P0-H0-20261120-205956-s0、P0-H0-20261121-091839-s1、P0-H0-20261121-202225-s2） | — |
 | head | orig + 像素精修头（第 3 节），头的种子 = s | orig、ctrl、box |
 | box | 同一个头、同样训练，但**图像输入全为 0**，只有框坐标、分数、类别 | head |
+| feat | 同一个头、同样训练，但窗口里放的是**冻结检测器的骨干特征**（ROI Align，第 3 节），不是像素 = RefineBox 式的特征精修（不是 RefineBox 的复现） | head |
 | ctrl | 检测器从 best_stg2 **继续训练**，额外 GPU 时间 ≥ head 的额外 GPU 时间（第 4 节） | head |
 
 所有比较：`python -m eval.compare --dataset aitodv2`，按图配对 bootstrap，1000 次（若第 6 节步骤 0 实测不可行，统一改为 500 次，对 9 个比较一致适用）。
@@ -33,27 +40,39 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
 | H12a 有效 | 任一种子 head − orig 的 AP_vt 或 AP75 的 95% 区间含 0 或在 0 以下；或任一尺寸档（vt、tiny、small、medium）head − orig 的区间上界 < 0 |
 | H12b 不是算力 | 任一种子 head − ctrl 的 AP_vt 的 95% 区间含 0 或在 0 以下 |
 | H12c 用到了像素 | 任一种子 head − box 的 AP_vt 的 95% 区间含 0 或在 0 以下 |
+| H12d 像素优于特征 | 任一种子 head − feat 的 AP_vt 的 95% 区间含 0 或在 0 以下 |
 
-结论只有三种写法：
-- a、b、c 都不推翻 → “在 AI-TOD-v2、Dome-S 短配方上，像素精修头提高 AP_vt 与 AP75，且优于等算力续训与无像素对照”（只限这个数据集、检测器与训练量）。
+结论的写法（按顺序判断，只限 AI-TOD-v2、Dome-S 短配方这个检测器与训练量）：
+- a 推翻 → H12 被推翻。
 - a 不推翻、b 推翻 → “增益可以由等量的继续训练得到”，H12 作为方法**被推翻**。
 - a、b 不推翻、c 推翻 → “增益来自对检测器系统偏差的校准，不来自高分辨率像素”。
-- a 推翻 → H12 被推翻。
+- a、b、c 不推翻、d 推翻 → “像素精修有效，但不优于在冻结特征上做同样的精修”：主张降为“RefineBox 式精修在极小目标上能挽回多少”，
+  此时（且只在此时）追加两组比较 feat − orig、feat − ctrl（各 3 种子，同样的 bootstrap），作为对已发表思路在极小目标上的检验来报告。
+- a、b、c、d 都不推翻 → “对极小目标，原图像素携带了冻结检测器特征中没有的定位信息：像素精修头优于等算力续训、无像素对照与特征精修对照”。
 每个种子都必须通过（交集检验），所以不做多重比较校正。负结果照常登记；那时论文的贡献是 H9/H10/H11 的分解与这个负结果。
 
 描述性（不参与判定）：head 挽回的比例 = (AP_vt(head) − AP_vt(orig)) / (AP_vt(oracle_both) − AP_vt(orig))，分母用已登记的 P1-H9-TEST-S*-ORBOTH-VT。
 
-## 3. 精修头（head 与 box 共用，唯一差别是图像输入是否置 0）
+## 3. 精修头（head、box、feat 共用同一个网络与训练，只有窗口里的输入不同）
 
 - **作用对象**：预测框边长 sqrt(w·h) < 16 px 的预测（very tiny + tiny）；其余预测不动。分数、类别、框的数量都不变（与 H9 的 oracle 一样只改框，所以 AP 变化只来自定位）。
 - **输入**：以预测中心为中心、边长 S = max(16, c × sqrt(w·h)) 像素的原图窗口（越界补 0），双线性重采样到 64×64；c 为上下文倍数（调参）。
   另加标量：log w、log h（像素）、分数、类别嵌入（8 维）。
+- **feat 臂的输入**：同一个窗口（同样的中心、S、64×64 输出），但从冻结检测器的骨干 4 层输出（Dome-S：通道 64/256/512/1024，步长 4/8/16/32，
+  `configs/dome/Dome-S-AITOD.yml` 的 in_channels 与 feat_strides）上做 ROI Align（双线性，每层先经一个可训练 1×1 卷积降到 64 通道，4 层拼接为 256 通道）。
+  RefineBox 的做法同样是“骨干特征金字塔 + ROI Align + 轻量网络”；这里为了只改变输入、其余完全相同，不照搬它的级联 Refiner 与 GIoU 损失（写明“RefineBox 式”，不说“复现”）。
+  骨干权重与产生该预测的权重相同：Dome-DETR 在 test-only 时用 EMA 模型（`src/solver/det_solver.py:220`），所以取 best_stg2 的 EMA 权重；
+  图像预处理与评测时相同（Resize 800×800、ConvertPILImage float32 scale，无均值方差归一化，`configs/dome/include/dataloader.yml:35-36`）。骨干只前向、不求梯度、BN 用评测模式。
 - **网络**：4 个卷积块（3×3 卷积 + BN + ReLU，通道 32/64/96/128，每块后 stride 2），全局平均池化后与标量拼接，2 层 MLP 输出 4 个数。从头训练，不用预训练权重（避免引入外部数据与依赖）。
+  三个臂只有第一个卷积的输入通道不同（head 3、box 3（全 0）、feat 256 + 4 个 1×1 降维层），其余参数相同；参数量写进第 8 节。
 - **输出与解码**：(dx/S, dy/S, dlog w, dlog h)；新框中心 = 旧中心 + (dx, dy)，宽高 = 旧宽高 × exp(dlog)。每个量裁剪到 [−0.5, 0.5]（防止跳到别的目标）。
 - **训练目标**：检测器在 train_sub 全部 13,317 张图上的预测，与 gt 一对一贪心匹配（IoU ≥ 0.1，`experiments/diag_size_center.match`，与 H9 相同）后，作用对象中被匹配的那些；目标是对应 gt 框的 4 个残差。损失：smooth L1（β = 0.1），4 项等权。未匹配的预测不参与训练，推理时照样被头处理。
-- **训练**：AdamW，权重衰减 1e-4，batch 512，余弦退火，固定 8 个 epoch（对匹配样本），混合精度；头种子决定初始化与采样顺序。
+- **训练**：AdamW，权重衰减 1e-4，余弦退火，固定 8 个 epoch，混合精度；头种子决定初始化与采样顺序。
+  批次按图像组织（每批 8 张图的全部训练样本），三个臂相同——feat 臂必须逐图运行骨干，所以 head 与 box 也用同样的批次组成，保证优化过程只差输入。
+  feat 臂的骨干前向时间计入它自己的训练时间，单独记录，不计入 T_head。
 - **调参（只在 holdout、只用检测器种子 0）**：c ∈ {2, 3, 4} × 学习率 ∈ {1e-3, 3e-4}，共 6 个配置；按 holdout AP_vt 点估计选一个，并列时选较小的 c。
-  box 臂用 head 选出的配置，不单独调参（它没有图像，c 对它无意义）。选定后把配置写进本文件第 8 节并提交，然后才生成 test 预测。
+  box 臂用 head 选出的配置，不单独调参（它没有图像，c 对它无意义）。
+  feat 臂**单独**按同一网格调参（c × 学习率，6 个配置，同样按 holdout AP_vt 选）：特征与像素的最佳上下文、学习率可能不同，只用 head 的配置会偏向 head。选定后把配置写进本文件第 8 节并提交，然后才生成 test 预测。
 - holdout 只有 701 张，H8 已经显示 holdout 点估计会与 test 相反（P1-H8-TEST-S0-ORCENTER-VT）；网格因此限制在 6 个，不扩充。
 
 ## 4. 等算力对照 ctrl（核心）
@@ -70,7 +89,9 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
 ## 5. 产出与登记
 
 - 代码（全部未写）：`experiments/h12/`（窗口提取、数据集、网络、训练、推理写 COCO 结果文件），`scripts/make_cmd.py` 增加训练模式的 `--resume`，ctrl 的每 epoch 存档适配层。
-- 测试（写代码时一起写，跑过才算数）：窗口坐标与框坐标的正反变换；残差编码/解码往返；裁剪限幅；box 臂的图像输入确实为 0；固定种子两次训练结果相同；不改 ≥ 16 px 的预测。
+- feat 臂需要加载 Dome-S 模型并只跑骨干：通过 Dome-DETR 自己的配置加载机制与检查点（只调用、不复制、不改 third_party），所用位置先登记 manifest（附录）。
+- 测试（写代码时一起写，跑过才算数）：窗口坐标与框坐标的正反变换；残差编码/解码往返；裁剪限幅；box 臂的图像输入确实为 0；固定种子两次训练结果相同；不改 ≥ 16 px 的预测；
+  feat 臂的 ROI Align 窗口与像素窗口覆盖同一原图区域（合成特征图上核对坐标换算，含步长 4/8/16/32）；骨干在 eval 模式、无梯度；加载的 EMA 骨干对一张图的输出与 Dome-DETR 自己前向的骨干输出一致。
 - 每个运行走 `scripts/run.py --phase P2 --hypothesis H12`；每个数字登记 `claims.yaml`。
 
 ## 6. 步骤（每步结束有可核对的产出；未经用户同意不开始训练）
@@ -81,13 +102,15 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
       判定：1000 次的 test 比较 ≤ 6 小时则用 1000 次；否则用 500 次；峰值内存 > 55 GB 则先降内存（不改结果），否则不做比较。
    c. 把附录的 manifest 条目登记并通过 `verify_manifest.py`。
 1. 检测器种子 0/1/2 在 train_sub 上的预测（`make_cmd --mode test --eval-split train_sub`，需在 make_cmd 加这个划分；只用于训练头）。holdout 预测只需种子 0（已有，P1-H2-20261121-223620-s0），因为调参只用种子 0。
-2. 写 head/box 代码与测试，跑测试看到输出，提交。
-3. 种子 0 holdout 调参（6 个配置），选定后写入第 8 节并提交。实测 T_head，按第 4 节算 N，写入第 8 节并提交。
-4. 三个种子的 head、box 训练与 test 推理；三个种子的 ctrl 续训与 test 推理。
-5. 每个 test 预测文件 `eval.evaluate` 一次（**一次只跑一个**：test 评测常驻约 28 GB，见 STATUS 2026-11-23 故障）；9 个比较（head−orig、head−ctrl、head−box，各 3 种子）。
+2. 写 head/box/feat 代码与测试，跑测试看到输出，提交。
+3. 种子 0 holdout 调参：head 6 个配置、feat 6 个配置；选定后写入第 8 节并提交。实测 T_head，按第 4 节算 N，写入第 8 节并提交。
+4. 三个种子的 head、box、feat 训练与 test 推理；三个种子的 ctrl 续训与 test 推理。
+5. 每个 test 预测文件 `eval.evaluate` 一次（**一次只跑一个**：test 评测常驻约 28 GB，见 STATUS 2026-11-23 故障）；12 个比较（head−orig、head−ctrl、head−box、head−feat，各 3 种子）；
+   仅当第 2 节的 d 推翻时再加 feat−orig、feat−ctrl（6 个）。
 6. 按第 2 节判定，登记，更新 STATUS 与 PROTOCOL，`/phase-gate P2`。
 
-算力估计（**估计，不是实测**）：train_sub 推理每种子约 20 分钟（按 test 14,018 张约 22 分钟外推）；头训练每种子预算 ≤ 1 小时；ctrl 每种子 N × 约 45 分钟；test 评测每个约 40 分钟 × 9 份新预测；比较的时间取决于步骤 0b。合计约 2–3 天机器时间，比较部分可能更长。
+算力估计（**估计，不是实测**）：train_sub 推理每种子约 20 分钟（按 test 14,018 张约 22 分钟外推）；头训练每臂每种子预算 ≤ 1 小时（feat 另加骨干前向，未测）；
+ctrl 每种子 N × 约 45 分钟；test 评测每个约 40 分钟 × 12 份新预测；比较 12（或 18）个，每个的时间取决于步骤 0b。合计约 3–4 天机器时间，比较部分可能更长。
 
 ## 7. 已知偏差与威胁
 
@@ -95,6 +118,9 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
 - 匹配阈值 IoU ≥ 0.1 宽松：一些训练目标可能是邻近的另一个目标。与 H9 的 oracle 相同的定义，不改。
 - holdout 只有 701 张，调参的选择可能不稳定；test 只评一次，不回头调参。
 - 结论只对 Dome-S 短配方成立；完整训练的检测器（公开权重）的欠拟合程度不同，不外推。VisDrone 上是否成立属于 H7，另行预登记。
+- feat 臂只用**骨干**特征（与 RefineBox 相同的选择），不用 Dome-DETR 编码器之后的特征（同样 256 通道、步长 4/8/16/32）；编码器特征可能更好。
+  若 d 成立，结论只能写“优于骨干特征上的精修”，不能写“优于任何特征”。
+- feat 不是 RefineBox 的复现（没有级联 Refiner、没有 GIoU 损失、检测器不同）；论文中只能称“RefineBox 式的特征精修对照”。
 - 精修可能把重复检测都拉到同一个 gt 上：重复检测本来就是误检，AP 影响应小；在误差分解（`error_breakdown`）中报告 duplicate 数的变化。
 
 ## 8. 提交后追加的选择（按时间顺序，只追加）
@@ -111,3 +137,10 @@ v1 的 P2 任务（`P2_training.md` 中的物理辅助损失、几何中心精�
 | dome.solver.start_epoch | src/solver/det_solver.py:63 | `start_epoch = self.last_epoch + 1` | 续训轮数 = epoches − 12 |
 | dome.solver.save_best_stg2 | src/solver/det_solver.py:146 | `self.state_dict(), self.output_dir / "best_stg2.pth"` | stop_epoch 之后只在提升时写 best_stg2 |
 | dome.train.resume_arg | train.py:75 | `parser.add_argument("-r", "--resume", ...` | 续训参数 |
+| dome.solver.val_uses_ema | src/solver/det_solver.py:220 | `module = self.ema.module if self.ema else self.model` | test-only 用 EMA 权重 → feat 臂取 EMA 骨干 |
+| dome.cfg.s_aitod_backbone_channels | configs/dome/Dome-S-AITOD.yml:33 | `in_channels: [64, 256, 512, 1024]` | Dome-S 骨干 4 层通道 |
+| dome.cfg.s_aitod_feat_strides | configs/dome/Dome-S-AITOD.yml:34 | `feat_strides: [4, 8, 16, 32]` | 步长（行 34 为 HybridEncoder 段；行 26 为 DomeTransformer 段，同值） |
+| dome.cfg.val_resize | configs/dome/include/dataloader.yml:35 | `- {type: Resize, size: [800, 800], }` | 评测预处理（行 11 为训练段同文） |
+| dome.cfg.val_convert | configs/dome/include/dataloader.yml:36 | `- {type: ConvertPILImage, dtype: 'float32', scale: True}` | 只缩放到 [0,1]，无均值方差归一化 |
+
+另：feat 臂加载模型、前向骨干所需的配置加载与模型构建入口，在写代码前按 `/extract` 确认并追加。
