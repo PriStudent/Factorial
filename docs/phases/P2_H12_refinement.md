@@ -125,7 +125,24 @@ ctrl 每种子 N × 约 45 分钟；test 评测每个约 40 分钟 × 12 份新�
 
 ## 8. 提交后追加的选择（按时间顺序，只追加）
 
-（空）
+**2026-11-23，步骤 2（写代码时；此时没有任何 H12 训练或精修结果）**。代码：`experiments/h12/`（geometry、model、dome_backbone、data、build_samples、refine），测试 `tests/test_h12.py`（13 项，`verify_all.sh` 第 15 步）。
+设计没有规定、写代码时确定的实现细节（三个臂相同，除非注明）：
+1. 卷积块：“每块后 stride 2”实现为 3×3 卷积 stride 2（padding 1）+ BN + ReLU，64→32→16→8→4。MLP 隐藏层 128；最后一层权重与偏置初始化为 0（初始输出 = 不改框）。
+2. 损失作用在**未裁剪**的输出上；裁剪 [−0.5, 0.5] 只在解码时做（训练目标也不裁剪）。
+3. 窗口采样：三个臂都用 `grid_sample`（双线性、越界补 0、align_corners=False），特征步长 s 的格子 k 覆盖原图 [k·s, (k+1)·s)。
+   S ≤ 64 px、输出 64×64，所以每个输出格点单点双线性即重采样。不用 torchvision `roi_align`：它在 [−1, 0) 内取边缘值，与设计的“越界补 0”不同。
+   合成特征图测试核对了像素与步长 4/8/16/32 的窗口覆盖原图同一区域。
+4. feat 臂按设计“每层先经 1×1 卷积”：先降维到 64 通道再采样（逐点线性映射与采样可交换，只在越界补 0 处差一个偏置项）。
+5. 精度：冻结骨干在 fp32、no_grad 下前向（与 Dome 评测相同，`use_amp: False`）；头与降维层用 fp16 autocast + GradScaler；推理也用 fp16 autocast，每次最多 256 个窗口。
+6. 调度：按迭代余弦退火到 0，无预热；批次 = numpy `default_rng(头种子)` 每个 epoch 一个新排列中连续 8 张图（只含有训练样本的图）的全部样本。
+7. 类别嵌入的类别数 = gt 中最大类别 id + 1（AI-TOD 为 9）。要求图像为 800×800（AI-TOD 全部如此）；不是则报错，不静默缩放。
+8. 可复现性：CPU 上固定种子两次训练逐位相同（测试）；CUDA 上 feat 臂对特征求梯度，`grid_sample` 反向用原子加，不保证逐位可复现。
+9. 训练样本：`experiments/diag_size_center.match`（maxDets 1500，在**全部**预测上匹配，与 H9 相同），再保留预测框边长 < 16 px 的匹配对。
+10. 可训练参数量（`refine.py` 的 n_params_trainable，冒烟运行读出；正式值以训练运行的 metrics.json 为准）：head 204,324；box 204,324；feat 396,228（多出的 191,904 是 4 个 1×1 降维层，以及第一个卷积的 256 输入通道）。
+11. T_head 的计法（比第 4 节更严格）：除第 4 节的三项外，**再计入**构建训练样本（`build_samples`，CPU 匹配）的运行时间；全部按 run_card 起止时间（墙钟），不只是 GPU 时间。
+12. 仍未写的代码：ctrl 的每 epoch 存档适配层与 `make_cmd` 的训练 `--resume`（第 4、5 节）；在开始 ctrl 之前写、测，并在本节写明选模用 AP_vt 还是退路的总 AP。
+
+冒烟运行（不登记，不是结果）：holdout 前 40 张图、gt 加抖动当预测，三个臂各 2 个 epoch，GPU、AMP、2 个数据进程，CLI 训练→推理→重新加载权重推理，输出逐字节相同。
 
 ## 附录：需要登记的 manifest 条目（已在锁定提交 2dde3bc 上 Read 确认行号，**尚未写入** `third_party/extraction_manifest.yaml`）
 

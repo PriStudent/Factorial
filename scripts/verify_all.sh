@@ -31,6 +31,7 @@ step "11. 基线数据视图（链接不悬空）"          "$PY" scripts/data/m
 step "12. 实验脚本冒烟测试"                    "$PY" tests/test_experiments.py
 step "13. Dome-DETR 适配器（NWD 匹配器真实运行）" "$PY" tests/test_adapters.py
 step "14. P1 标定脚本（边误差配对与拟合）" "$PY" tests/test_pre0.py
+step "15. H12 精修头（窗口几何、三个臂、Dome EMA 骨干一致性）" "$PY" tests/test_h12.py
 
 echo
 if [ $status -ne 0 ]; then

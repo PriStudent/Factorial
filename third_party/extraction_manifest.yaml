@@ -291,6 +291,55 @@ repos:
         action: read
         phase: P2
         use: 评测预处理只缩放到 [0,1]，无均值方差归一化（H12 feat 臂骨干输入）
+      - id: dome.pkg.register_imports
+        file: src/__init__.py
+        anchor: "from . import data, nn, optim, zoo"
+        line: 6
+        action: run
+        phase: P2
+        use: 导入 src 即注册全部组件（H12 feat 臂构建 Dome-S 模型前必须导入）
+      - id: dome.core.yaml_config
+        file: src/core/yaml_config.py
+        anchor: "class YAMLConfig(BaseConfig):"
+        line: 19
+        action: run
+        phase: P2
+        use: 读取 Dome-S-AITOD.yml（含 __include__）构建配置（H12 feat 臂）
+      - id: dome.core.yaml_config_model
+        file: src/core/yaml_config.py
+        anchor: "def model("
+        line: 39
+        action: run
+        phase: P2
+        use: cfg.model 按配置创建 DOME 模型（H12 feat 臂）
+      - id: dome.train.no_pretrained_on_resume
+        file: train.py
+        anchor: "cfg.yaml_cfg[\"HGNetv2\"][\"pretrained\"] = False"
+        line: 56
+        action: read
+        phase: P2
+        use: 从检查点加载时关闭 HGNetV2 预训练权重下载；H12 feat 臂同样设置
+      - id: dome.ema.state_dict
+        file: src/optim/ema.py
+        anchor: "return dict(module=self.module.state_dict(), updates=self.updates)"
+        line: 75
+        action: read
+        phase: P2
+        use: "检查点 ema 项 = dict(module=模型 state_dict, updates)；H12 feat 臂加载 state['ema']['module']"
+      - id: dome.model.backbone_forward
+        file: src/zoo/dome/dome.py
+        anchor: "x = self.backbone(x)"
+        line: 40
+        action: run
+        phase: P2
+        use: DOME.forward 先过 self.backbone 得 4 层特征；H12 feat 臂只调用 model.backbone
+      - id: dome.transforms.convert_pil
+        file: src/data/transforms/_transforms.py
+        anchor: "inpt = F.pil_to_tensor(inpt)"
+        line: 152
+        action: read
+        phase: P2
+        use: ConvertPILImage = pil_to_tensor → float → /255（scale=True）；H12 两臂图像输入照此（图像经 torchvision CocoDetection 以 RGB 打开）
 
   D-FINE:
     github: Peterande/D-FINE
