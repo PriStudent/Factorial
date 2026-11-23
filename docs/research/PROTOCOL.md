@@ -28,12 +28,12 @@
 
 | 编号 | 假设 | 检验 | 推翻 / 判定条件 | 当前证据 |
 | --- | --- | --- | --- | --- |
-| H9 | very tiny 目标的 AP 损失以**定位**为主，且需要中心与尺寸**同时**正确 | `diag_size_center.py` 在 AI-TOD-v2 **test** 上：Dome-S 短配方种子 0/1/2 + 已复现的公开权重 Dome-S/M/L、BUTR-S/L（官方协议，标注“测试集参与选模”）；VisDrone 只作描述 | 推翻：任一预测集 oracle_both 的 AP_vt < 2 × 原 AP_vt；或任一 Dome-S 种子上 max(oracle_center, oracle_size) 的 AP_vt 增益 > 1/2 × oracle_both 增益（介于 1/3 与 1/2 之间记“部分支持”） | holdout 种子 0 探索：0.103 → 0.558（非预登记） |
+| H9 | very tiny 目标的 AP 损失以**定位**为主，且需要中心与尺寸**同时**正确 | `diag_size_center.py` 在 AI-TOD-v2 **test** 上：Dome-S 短配方种子 0/1/2 + 已复现的公开权重 Dome-S/M/L、BUTR-S/L（官方协议，标注“测试集参与选模”）；VisDrone 只作描述 | 推翻：任一预测集 oracle_both 的 AP_vt < 2 × 原 AP_vt；或任一 Dome-S 种子上 max(oracle_center, oracle_size) 的 AP_vt 增益 > 1/2 × oracle_both 增益（介于 1/3 与 1/2 之间记“部分支持”） | holdout 种子 0 探索：0.103 → 0.558（非预登记）。test：Dome-S 三种子**支持**（P1-H9-TEST-S0/S1/S2-ORBOTH-VT、-ORSIZE-VT）；公开 Dome-S/M 满足 2 倍（P1-H9-REL-*）；其余公开权重进行中 |
 | H10 | 检测器在**训练图像**上的 very tiny 定位误差与在 holdout 上相近（误差不是泛化差距造成的） | Dome-S 种子 0 在 train_sub 的随机 701 张（种子 0 抽取）与 holdout 上的 `hit_curve`、`localization` | 判定（双向，不是方法论断）：训练图像 hit@0.75_vt ≥ 1.5 × holdout → 泛化差距为主；在 ±20% 内 → 误差在训练图像上也存在（容量/表示或标注噪声）；其间 → 不定 | 尚无（需新建 train-probe 划分） |
 | H11 | 同一批图像的两个官方标注版本（v1、v2）之间的一致性**远高于**检测器：v1 当预测、v2 当 gt 时 very tiny 档 hit@0.75 ≥ 3 × Dome-S 短配方（3 种子均值）的 hit@0.75_vt | `label_versions.py` + `eval.evaluate --dataset aitodv2`；同时报告 identical_frac（v2 保留 v1 原框的比例） | 推翻：< 3 倍。注意：v2 由 v1 重标而来，不独立；identical_frac 高时一致性是**乐观**估计，此时“推翻”是强证据、“支持”是弱证据 | 尚无 |
 | H12 | （仅当 H9 支持、且 H10/H11 不指向“标注限制”时进行）在冻结的检测器上，只对小框做高分辨率局部精修的轻量头，能提高 AP_vt 与 AP75 | 设计在训练前写入阶段文档并提交；只用 train_sub 训练、holdout 调参、test 评一次；3 个头种子 | 推翻：任一种子 AP_vt 或 AP75 的配对 bootstrap 95% 区间含 0；或任一尺寸档 AP 下降且区间上界 < 0 | 尚无 |
 
-H8 的结果（holdout）：(a) 成立 → **H8 被推翻**（very tiny 档修中心比修尺寸增益大）；(c) 点估计成立，区间计算中。
+H8 的结果：**被推翻，依据为 (c)**（P1-H8-CLSPRIOR-VT-CIHI）。(a) 只在 holdout 点估计上成立、区间与 oracle_size 重叠，test 三个种子上都不成立（P1-H8-TEST-S0/S1/S2-ORCENTER-VT），“修中心比修尺寸重要”撤回。
 v1 假设的处理：H2 在真实数据上被推翻（见上）；H5（依赖 H2）放弃；H6 由 H11 取代；H1 只保留为合成数据上的背景；
 H3（查询中心）推迟，若 H10 指向“表示”再作为 H12 的机制分析；H4（NWD）是已发表方法（NWD-RKA），不是本项目贡献，
 VisDrone 单种子结果登记后推迟，只在算力有余时补 AI-TOD；H7 改为“H9/H12 的结论在 VisDrone 上是否成立”。
