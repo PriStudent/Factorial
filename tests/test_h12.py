@@ -97,11 +97,30 @@ def test_feat_and_pixel_windows_cover_same_region():
         assert torch.allclose(got[:, 1], ys.double()[:, :, None].expand(-1, -1, 64), atol=1e-9), s
 
 
+def test_feat_windows_non_square_image():
+    """原图 800×788（AI-TOD-v2 有 7 张非 800×800）：Dome 把它 Resize 到 800×800 再进骨干，预测在原图坐标。
+    feat 臂把窗口坐标乘 (800/W, 800/H) 后，在 800×800 输入的特征上采样到的“原图坐标”应等于像素窗口的采样点。"""
+    W, H = 800, 788
+    sx, sy = 800 / W, 800 / H
+    boxes = np.array([[300.0, 410.0, 9.0, 7.0], [123.4, 567.8, 4.0, 14.0]])
+    m = Refiner("feat", 4, 9)
+    xs, ys = grid_tensors(boxes, 4, "cpu")
+    for s in BACKBONE_STRIDES:
+        n = 800 // s
+        k = (torch.arange(n, dtype=torch.float32) + 0.5) * s
+        fmap = torch.stack([k[None, :].expand(n, n) / sx, k[:, None].expand(n, n) / sy] + [torch.zeros(n, n)] * 62)  # 原图坐标
+        red = [fmap if t == s else torch.zeros(64, 800 // t, 800 // t) for t in BACKBONE_STRIDES]
+        w = m.windows(boxes, reduced=red, scale=(sx, sy))
+        lvl = BACKBONE_STRIDES.index(s) * 64
+        assert torch.allclose(w[:, lvl], xs[:, None, :].expand(-1, 64, -1), atol=1e-3), s
+        assert torch.allclose(w[:, lvl + 1], ys[:, :, None].expand(-1, -1, 64), atol=1e-3), s
+
+
 def test_box_arm_input_is_zero():
     m = Refiner("box", 3, 9)
     w = m.windows(np.array([[10.0, 10.0, 5.0, 5.0]] * 3), device="cpu")
     assert w.shape == (3, 3, 64, 64) and not w.any()
-    assert D.ImageSet(["no/such/file.png"], load=False)[0][1].numel() == 0     # box 臂不读图像
+    assert D.MODE["box"] == "none" and D.ImageSet(["no/such/file.png"], "none")[0][1] is None     # box 臂不读图像
 
 
 def test_zero_init_keeps_boxes():
@@ -128,7 +147,8 @@ def _toy(tmp, n_img=3):
     paths, rows = [], []
     for i in range(n_img):
         p = os.path.join(tmp, f"{i}.png")
-        Image.fromarray(rng.integers(0, 255, (800, 800, 3), dtype=np.uint8)).save(p)
+        h = 788 if i == 1 else 800                                     # 一张非 800×800（与 AI-TOD-v2 的少数图像相同情形）
+        Image.fromarray(rng.integers(0, 255, (h, 800, 3), dtype=np.uint8)).save(p)
         paths.append(p)
         for _ in range(4):
             pb = [*rng.uniform(50, 700, 2), *rng.uniform(3, 14, 2)]
@@ -212,19 +232,23 @@ def _dome_inputs():
     if not os.path.isfile(CKPT):
         return None
     img_dir, ann = D.split_paths("aitodv2", "holdout")
-    if not os.path.isfile(ann):
+    tr_dir, tr_ann = D.split_paths("aitodv2", "train_sub")
+    if not (os.path.isfile(ann) and os.path.isfile(tr_ann)):
         return None
     gt = json.load(open(ann, encoding="utf-8"))
-    return os.path.join(img_dir, gt["images"][0]["file_name"])
+    odd = [im for im in json.load(open(tr_ann, encoding="utf-8"))["images"] if (im["width"], im["height"]) != (800, 800)]
+    return os.path.join(img_dir, gt["images"][0]["file_name"]), os.path.join(tr_dir, odd[0]["file_name"])
 
 
 def test_dome_backbone_matches_full_forward():
     """加载的 EMA 骨干：eval 模式、无梯度；对一张 holdout 图像的输出与 Dome 完整前向中 self.backbone 的输出逐元素相同；
-    load_image/to_float 与 Dome 评测预处理（Resize 800 + ConvertPILImage）相同。"""
-    path = _dome_inputs()
-    if path is None:
-        print("SKIP test_dome_backbone_matches_full_forward：缺少检查点或 holdout 数据")
+    load_image_dome 与 Dome 评测预处理（Resize 800 + ConvertPILImage）相同，含一张非 800×800 的 train_sub 图像；
+    800×800 图像上 load_image（原图）与 load_image_dome 相同。"""
+    paths = _dome_inputs()
+    if paths is None:
+        print("SKIP test_dome_backbone_matches_full_forward：缺少检查点或数据")
         return
+    path, odd = paths
     from experiments.h12 import dome_backbone as DB
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = DB.build_model(CKPT).to(dev)
@@ -234,11 +258,15 @@ def test_dome_backbone_matches_full_forward():
     from PIL import Image
     from src.data.transforms import Compose  # Dome-DETR 的 Compose（dome_backbone 已把仓库加入 sys.path）
     tf = Compose(ops=[dict(type="Resize", size=[800, 800]), dict(type="ConvertPILImage", dtype="float32", scale=True)])
-    ref_img = tf(Image.open(path).convert("RGB"))
-    ref_img = ref_img[0] if isinstance(ref_img, tuple) else ref_img
-    x = DB.to_float(DB.load_image(path))
-    assert torch.equal(torch.as_tensor(ref_img).float(), x), "预处理与 Dome 评测预处理不同"
-    x = x[None].to(dev)
+    for p in (path, odd):
+        with Image.open(p) as im:
+            ref = tf(im.convert("RGB"))
+            size = im.size
+        u8, wh = DB.load_image_dome(p)
+        assert wh == size and torch.equal(torch.as_tensor(ref).float(), DB.to_float(u8)), f"{p}: 预处理与 Dome 评测预处理不同"
+    assert size != (800, 800)
+    assert torch.equal(DB.load_image(path), DB.load_image_dome(path)[0])
+    x = DB.to_float(DB.load_image_dome(path)[0])[None].to(dev)
     seen = {}
     h = model.backbone.register_forward_hook(lambda m, i, o: seen.setdefault("out", [t.detach().clone() for t in o]))
     with torch.no_grad():

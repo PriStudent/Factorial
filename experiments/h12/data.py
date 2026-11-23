@@ -54,26 +54,33 @@ def epoch_batches(n_images, batch_images, rng):
     return [perm[i:i + batch_images].tolist() for i in range(0, n_images, batch_images)]
 
 
-class ImageSet(torch.utils.data.Dataset):
-    """按下标返回 (下标, uint8 图像)；load=False（box 臂）时返回空张量，批次组成不变。"""
+MODE = {"head": "orig", "feat": "dome", "box": "none"}
 
-    def __init__(self, paths, load=True):
-        self.paths, self.load = list(paths), load
+
+class ImageSet(torch.utils.data.Dataset):
+    """按下标返回 (下标, 图像)。mode：orig = 原图 uint8（head）；dome = (Dome 预处理的 800×800 uint8, 原图 (W, H))（feat）；
+    none = None（box 臂不读图像，批次组成不变）。"""
+
+    def __init__(self, paths, mode):
+        assert mode in ("orig", "dome", "none"), mode
+        self.paths, self.mode = list(paths), mode
 
     def __len__(self):
         return len(self.paths)
 
     def __getitem__(self, i):
-        img = dome_backbone.load_image(self.paths[i]) if self.load else torch.zeros(0, dtype=torch.uint8)
-        return i, img
+        if self.mode == "orig":
+            return i, dome_backbone.load_image(self.paths[i])
+        if self.mode == "dome":
+            return i, dome_backbone.load_image_dome(self.paths[i])
+        return i, None
 
 
 def collate(items):
-    idx = [i for i, _ in items]
-    imgs = [im for _, im in items]
-    return idx, (torch.stack(imgs) if imgs[0].numel() else None)
+    return [i for i, _ in items], [x for _, x in items]
 
 
-def loader(paths, batches, load, workers):
-    return torch.utils.data.DataLoader(ImageSet(paths, load), batch_sampler=batches, collate_fn=collate,
+def loader(paths, batches, mode, workers):
+    load = mode != "none"
+    return torch.utils.data.DataLoader(ImageSet(paths, mode), batch_sampler=batches, collate_fn=collate,
                                        num_workers=workers if load else 0, pin_memory=load)

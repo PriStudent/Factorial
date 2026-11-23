@@ -333,6 +333,13 @@ repos:
         action: run
         phase: P2
         use: DOME.forward 先过 self.backbone 得 4 层特征；H12 feat 臂只调用 model.backbone
+      - id: dome.transforms.resize
+        file: src/data/transforms/_transforms.py
+        anchor: "Resize = register()(T.Resize)"
+        line: 33
+        action: read
+        phase: P2
+        use: Dome 的 Resize 就是 torchvision.transforms.v2.Resize；H12 feat 臂对非 800×800 图像（train_sub 3 张、test 4 张）用同一变换
       - id: dome.transforms.convert_pil
         file: src/data/transforms/_transforms.py
         anchor: "inpt = F.pil_to_tensor(inpt)"

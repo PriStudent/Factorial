@@ -51,16 +51,18 @@ def _autocast(device, amp):
 
 
 class Prep:
-    """一批图像的公共输入：head 用浮点图像，feat 用降维后的骨干特征（降维层可训练，所以在调用方的 autocast/grad 上下文里算）。"""
+    """一批图像的公共输入：head 用原图（逐张，尺寸可不同）；feat 用 Dome 预处理的 800×800 输入上的降维骨干特征
+    （降维层可训练，所以在调用方的 autocast/grad 上下文里算）。"""
 
-    def __init__(self, model, imgs_u8, backbone, device, timer):
-        self.model, self.device, self.img, self.red = model, device, None, None
+    def __init__(self, model, imgs, backbone, device, timer):
+        self.model, self.device, self.img, self.red, self.scale = model, device, None, None, None
         if model.arm == "box":
             return
-        x = DB.to_float(imgs_u8.to(device, non_blocking=True))
         if model.arm == "head":
-            self.img = x
+            self.img = [DB.to_float(x.to(device, non_blocking=True)) for x in imgs]
             return
+        x = DB.to_float(torch.stack([t for t, _ in imgs]).to(device, non_blocking=True))
+        self.scale = [(DB.INPUT_SIZE[0] / w, DB.INPUT_SIZE[1] / h) for _, (w, h) in imgs]
         _sync(device)
         t0 = time.perf_counter()
         with torch.no_grad(), torch.autocast(device.type, enabled=False):
@@ -73,7 +75,7 @@ class Prep:
         if self.model.arm == "head":
             return self.model.windows(xywh, image=self.img[b])
         if self.model.arm == "feat":
-            return self.model.windows(xywh, reduced=[r[b] for r in self.red])
+            return self.model.windows(xywh, reduced=[r[b] for r in self.red], scale=self.scale[b])
         return self.model.windows(xywh, device=self.device)
 
 
@@ -93,7 +95,7 @@ def train(model, samples, paths, *, lr, epochs, batch_images, seed, device, back
     hist, timer, t_start = [], [0.0], time.perf_counter()
     for ep in range(epochs):
         tot, n = 0.0, 0
-        for idx, imgs in D.loader(paths, D.epoch_batches(len(ids), batch_images, rng), model.arm != "box", workers):
+        for idx, imgs in D.loader(paths, D.epoch_batches(len(ids), batch_images, rng), D.MODE[model.arm], workers):
             sel = torch.as_tensor(np.concatenate([np.arange(*offs[i]) for i in idx]))
             with _autocast(device, amp):
                 prep = Prep(model, imgs, backbone, device, timer)
@@ -128,7 +130,7 @@ def refine(model, dets, file_of_id, img_dir, *, device, backbone=None, batch_ima
     batches = [list(range(i, min(i + batch_images, len(ids)))) for i in range(0, len(ids), batch_images)]
     raw = np.zeros((len(small), 4))
     timer, t0 = [0.0], time.perf_counter()
-    for idx, imgs in D.loader(paths, batches, model.arm != "box", workers):
+    for idx, imgs in D.loader(paths, batches, D.MODE[model.arm], workers):
         with _autocast(device, amp):
             prep = Prep(model, imgs, backbone, device, timer)
             for b, i in enumerate(idx):

@@ -87,8 +87,9 @@ class Refiner(nn.Module):
         """feats: 骨干 4 层输出（B, C_l, H_l, W_l）→ 降维后的 4 层（B, 64, H_l, W_l）。"""
         return [r(f) for r, f in zip(self.reduce, feats)]
 
-    def windows(self, xywh, image=None, reduced=None, device=None):
-        """一张图：image (3, H, W) float [0,1]（head）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat）；box 臂不用图像。"""
+    def windows(self, xywh, image=None, reduced=None, device=None, scale=(1.0, 1.0)):
+        """一张图：image 原图 (3, H, W) float [0,1]（head）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat），
+        它们来自 Dome 预处理后的 800×800 输入，scale = (800/W, 800/H) 把原图坐标换到该输入；box 臂不用图像。"""
         n = len(xywh)
         if self.arm == "box":
             return torch.zeros((n, 3, G.OUT, G.OUT), device=device)
@@ -96,6 +97,7 @@ class Refiner(nn.Module):
         xs, ys = grid_tensors(xywh, self.c, ref.device)
         if self.arm == "head":
             return sample_windows(image, xs, ys, 1)
+        xs, ys = xs * scale[0], ys * scale[1]
         return torch.cat([sample_windows(f, xs, ys, s) for f, s in zip(reduced, BACKBONE_STRIDES)], dim=1)
 
     def forward(self, win, scal, cls):
