@@ -263,6 +263,24 @@ def test_bootstrap_multi_identical():
         assert extras.paired_bootstrap(E1, E2, metric=m, n_boot=40, seed=3) == multi[m]
 
 
+
+def test_accumulate_vectorized_identical():
+    """向量化 accumulate 与原循环逐位相同：全部图像、含重复的重采样、AI-TOD 参数、分数并列、空类别。"""
+    rng = np.random.default_rng(11)
+    for seed, params in ((5, None), (6, ne.params_aitod)):
+        gt, dets = make_data(seed, n_img=30)
+        dets = [dict(d, score=round(d["score"], 1)) for d in dets]          # 制造大量并列分数
+        E = ne.COCOEvalNP(gt, dets, params()).evaluate() if params else ne.COCOEvalNP(gt, dets).evaluate()
+        samples = [None] + [np.array(E.img_ids)[rng.integers(0, len(E.img_ids), len(E.img_ids))] for _ in range(5)]
+        for s in samples:
+            a, b = E.accumulate(s), E._accumulate_loop(s)
+            assert np.array_equal(a["precision"], b["precision"]) and np.array_equal(a["recall"], b["recall"])
+            assert E.summarize(a) == E.summarize(b)
+    E = ne.COCOEvalNP(*make_data(8, n_img=6)[:1], []).evaluate()            # 没有任何检测
+    a, b = E.accumulate(), E._accumulate_loop()
+    assert np.array_equal(a["precision"], b["precision"]) and np.array_equal(a["recall"], b["recall"])
+
+
 def test_ir_pd_rule():
     gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "t"}],
           "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "area": 9, "iscrowd": 0,

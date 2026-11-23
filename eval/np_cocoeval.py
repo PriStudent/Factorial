@@ -138,7 +138,18 @@ class COCOEvalNP:
 
     # ---------- 累积（可对图像重采样） ----------
     def accumulate(self, img_sample=None):
-        """img_sample: 图像 id 序列（可重复，用于自助法）；None 表示全部图像各一次。"""
+        """img_sample: 图像 id 序列（可重复，用于自助法）；None 表示全部图像各一次。
+
+        精度包络（右侧累计最大）与按召回阈值取值都向量化（2026-11-23，H12 步骤 0b）。与原来的逐元素循环
+        （保留为 _accumulate_loop）逐位相同：max 与按下标取值都是精确运算，除法逐元素不变
+        （tests/test_eval.py::test_accumulate_vectorized_identical；benchmark：experiments/bench_accumulate.py）。"""
+        return self._accumulate(img_sample, vectorized=True)
+
+    def _accumulate_loop(self, img_sample=None):
+        """原实现（逐个检测的 Python 循环），只用于核对向量化版本。"""
+        return self._accumulate(img_sample, vectorized=False)
+
+    def _accumulate(self, img_sample, vectorized):
         if self.eval_imgs is None:
             self.evaluate()
         p = self.p
@@ -165,6 +176,21 @@ class COCOEvalNP:
                     fps = ~dtm & ~dig
                     tp_sum = np.cumsum(tps, axis=1).astype(float)
                     fp_sum = np.cumsum(fps, axis=1).astype(float)
+                    if vectorized:
+                        nd = tp_sum.shape[1]
+                        rc_all = tp_sum / npig
+                        pr_all = tp_sum / (fp_sum + tp_sum + np.spacing(1))
+                        recall[:, k, a, m] = rc_all[:, -1] if nd else 0
+                        if nd:
+                            env = np.maximum.accumulate(pr_all[:, ::-1], axis=1)[:, ::-1]
+                        for t in range(T):
+                            q = np.zeros(R)
+                            if nd:
+                                idx = np.searchsorted(rc_all[t], p.recThrs, side="left")
+                                ok = idx < nd           # idx 单调不减：第一个越界之后全部越界，与原循环的 break 相同
+                                q[ok] = env[t, idx[ok]]
+                            precision[t, :, k, a, m] = q
+                        continue
                     for t in range(T):
                         tp, fp = tp_sum[t], fp_sum[t]
                         nd = len(tp)
