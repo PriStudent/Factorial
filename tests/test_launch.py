@@ -23,6 +23,8 @@ def build(args):
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--port-offset", type=int, default=0)
     ap.add_argument("-u", "--update", nargs="*")
+    ap.add_argument("--resume")
+    ap.add_argument("--save-every-epoch", action="store_true")
     return make_cmd.build(ap.parse_args(args), "/data")
 
 
@@ -103,6 +105,31 @@ def test_test_mode_train_sub_split():
                         "--eval-split", "train_sub", "--ckpt", "/c.pth", "--run-dir", "/r"]))
     assert "annotations/train_sub.json" in s and "images/trainval" in s and "test.json" not in s and "holdout.json" not in s, s
     assert "predictions_train_sub.json" in s
+
+def test_train_resume_and_save_every_epoch():
+    """H12 ctrl：训练模式续训 = Dome 的 -r；每 epoch 存档经环境变量打开；划分仍是受控协议。"""
+    c = build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "train", "--seed", "1",
+               "--resume", "/o/ckpt/best_stg2.pth", "--save-every-epoch", "--run-dir", "/r", "-u", "epoches=14"])
+    assert c[:2] == ["env", "GEOPHYS_SAVE_EVERY_EPOCH=1"], c[:3]
+    s = " ".join(c)
+    assert " -r /o/ckpt/best_stg2.pth " in s and "--test-only" not in s and "GEOPHYS_PRED_OUT" not in s, s
+    assert "train_sub.json" in s and "holdout.json" in s and "test.json" not in s and s.endswith("epoches=14"), s
+
+
+def test_train_without_resume_unchanged():
+    s = " ".join(build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "train", "--seed", "0", "--run-dir", "/r"]))
+    assert " -r " not in s and not s.startswith("env"), s
+
+
+def test_resume_refused_in_test_mode():
+    for extra in (["--resume", "/x.pth"], ["--save-every-epoch"]):
+        try:
+            build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "test", "--seed", "0",
+                   "--ckpt", "/c.pth", "--run-dir", "/r"] + extra)
+        except SystemExit:
+            continue
+        raise AssertionError(f"{extra} 在 --mode test 下应被拒绝")
+
 
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

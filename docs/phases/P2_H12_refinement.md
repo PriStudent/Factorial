@@ -212,3 +212,21 @@ T_epoch：短配方每个训练 epoch 的 `Total time`（不含每 epoch 的验�
 T_head < 任一测得的 epoch 时间 → ceil(T_head / T_epoch) = 1，取哪个 epoch 都一样 → **N = max(2, 1 + 1) = 2**（ctrl 续训 2 个 epoch，约 81–91 min，≥ 2 × T_head）。
 test 推理的第一次尝试 P2-H12-20261123-192323-s0 因命令漏写 `--out {out}`，argparse 报错退出（退出码 2，1 s，未读任何数据），保留；P2-H12-20261123-192356-s0 为重跑。
 test 推理文件 `refined_test.json` 即步骤 4 中种子 0 head 臂的 test 预测（同一权重、同一配置），步骤 4 不重复生成；在全部 test 预测齐备前不评测。
+
+**2026-11-23，ctrl 代码与步骤 4 的做法（任何 ctrl 运行之前）**：
+1. **选模指标用 AP_vt（不是退路）**：每 epoch 存档适配层已写成并测试（`geophys/adapters/dome_detr/epoch_ckpt.py`，只在 `GEOPHYS_SAVE_EVERY_EPOCH=1` 时生效，
+   把 TASKS["detection"] 换成 DetSolver 的子类；不复制训练循环，fit 期间把 det_solver 模块里的 `evaluate` 包一层，评测返回后存 `epoch<编号>.pth`；manifest 新增 14 个条目，verify_manifest 91 项通过）。
+   `make_cmd --mode train` 新增 `--resume <检查点>`（Dome 的 `-r`）与 `--save-every-epoch`。测试：tests/test_h12_ctrl.py 6/6、tests/test_launch.py 12/12。
+2. 续训前核对（读检查点）：三个种子的 best_stg2.pth 都是 last_epoch = 11（最后一个 epoch），含 model、ema（updates 39948）、optimizer、lr_scheduler（里程碑 6/9 已过，学习率 1.28e-5 / 1.28e-4）、
+   lr_warmup_scheduler（last_step 39948 ≥ 500，续训不会重新预热）。EMA 衰减：配置 0.9999 与 ema_restart_decay 0.9999 相同，续训与原训练后几个 epoch 一致。
+   所以 ctrl = `-r best_stg2.pth`、`epoches = 12 + N = 14`（训练 epoch 12、13），其余覆盖项与原训练命令逐字相同（batch 4、里程碑 [6,9]、policy.epoch 8、stop_epoch 8），种子 = 检测器种子。
+   ctrl 有 2 个额外 epoch，不会触发 Dome 的 patience（6）重载。
+3. GPU 冒烟（不登记，不是结果；临时目录）：种子 0 的 best_stg2 续训 1 个 epoch，训练集换成 701 张的 train_probe、验证 holdout。续训起点评测的总 AP = 0.211878820177357，
+   与 test-only 评测同一检查点的 P1-BASE-HOLDOUT-1 逐位相同；epoch0012.pth 与 Dome 自己同一 epoch 写的 best_stg2.pth 的 model、EMA 逐元素相同；EMA updates 39948 → 40123（175 步 = 701/4），预热步数接着走、未重新预热。
+4. **ctrl 选模规则**（`experiments/h12/select_ctrl.py`）：候选 {起点 epoch 11 = 原检查点, epoch 12, epoch 13}，各自导出 holdout 预测（`make_cmd --mode test --eval-split holdout`），
+   `eval.evaluate --backend np` 取 AP_verytiny，取最大；**并列取额外轮数少者**（含起点）。起点的 holdout 预测：种子 0 用已有的 P1-H2-20261121-223620-s0（与续训起点评测逐位相同的总 AP），种子 1、2 新导出；三个起点都用 np 后端重新评测，保证同一评测方式。
+   选中起点 → ctrl 的 test 预测就是 orig 的 test 预测（第 4 节），否则对选中检查点导出 test 预测一次。
+5. **步骤 4 的各臂运行**：配置用第 8 节选定值；头种子 = 检测器种子；样本：种子 0 P2-H12-20261123-162102-s0、1 P2-H12-20261123-191943-s1、2 P2-H12-20261123-192045-s2；
+   orig 的 test 预测：种子 0 P0-H0-20261120-205956-s0、1 P0-H0-20261121-091839-s1、2 P0-H0-20261121-202225-s2（均为 best_stg2）。
+   种子 0 的 head 与 feat 直接用调参时以选定配置训练的权重（P2-H12-20261123-162735-s0、P2-H12-20261123-175554-s0：同一配置、同一样本、同一头种子，再训练一次只是重复），
+   head 的 test 推理已有（P2-H12-20261123-192356-s0），feat 只做 test 推理；种子 0 的 box 与种子 1、2 的三个臂训练时直接 `--infer` test。test 预测在步骤 5 之前都不评测。

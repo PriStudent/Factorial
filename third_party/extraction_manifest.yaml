@@ -347,6 +347,104 @@ repos:
         action: read
         phase: P2
         use: ConvertPILImage = pil_to_tensor → float → /255（scale=True）；H12 两臂图像输入照此（图像经 torchvision CocoDetection 以 RGB 打开）
+      - id: dome.solver.tasks
+        file: src/solver/__init__.py
+        anchor: "TASKS: Dict[str, BaseSolver] = {"
+        line: 12
+        action: extend
+        phase: P2
+        use: 任务名 → 求解器类的字典；H12 ctrl 的每 epoch 存档适配层在设置环境变量时把 "detection" 换成 DetSolver 的子类
+      - id: dome.train.solver_from_tasks
+        file: train.py
+        anchor: "solver = TASKS[cfg.yaml_cfg[\"task\"]](cfg)"
+        line: 60
+        action: read
+        phase: P2
+        use: train.py 按配置的 task 在 TASKS 中取求解器类（启动器先导入适配层，所以取到子类）
+      - id: dome.cfg.task_detection
+        file: configs/dome/include/dome_hgnetv2.yml
+        anchor: "task: detection"
+        line: 1
+        action: read
+        phase: P2
+        use: Dome 配置的 task = detection
+      - id: dome.solver.fit
+        file: src/solver/det_solver.py
+        anchor: "def fit("
+        line: 18
+        action: extend
+        phase: P2
+        use: 训练循环；H12 ctrl 子类只包一层（不复制循环），在循环内每次评测前后存档
+      - id: dome.solver.evaluate_import
+        file: src/solver/det_solver.py
+        anchor: "from .det_engine import evaluate, train_one_epoch"
+        line: 14
+        action: extend
+        phase: P2
+        use: fit 通过 det_solver 模块内的名字 evaluate 调用评测；适配层在 fit 期间临时替换该名字为“评测后存档”的包装
+      - id: dome.solver.last_epoch_increment
+        file: src/solver/det_solver.py
+        anchor: "self.last_epoch += 1"
+        line: 101
+        action: read
+        phase: P2
+        use: 每个 epoch 训练与学习率步进之后、评测之前 last_epoch 加 1 → 评测时 last_epoch = 刚训练完的 epoch 编号
+      - id: dome.solver.fit_evaluate_epoch
+        file: src/solver/det_solver.py
+        anchor: "test_stats, coco_evaluator = evaluate("
+        line: 115
+        action: read
+        phase: P2
+        use: 每个 epoch 训练后用 EMA（若有）在验证集上评测（行 47 为续训起点的评测，行 221 为 val()）
+      - id: dome.dist.save_on_master
+        file: src/misc/dist_utils.py
+        anchor: "def save_on_master(*args, **kwargs):"
+        line: 124
+        action: run
+        phase: P2
+        use: 只在主进程写检查点；ctrl 每 epoch 存档用它写 solver.state_dict()（与 best_stg2 同格式）
+      - id: dome.optim.warmup_state_dict
+        file: src/optim/warmup.py
+        anchor: "def state_dict(self):"
+        line: 21
+        action: read
+        phase: P2
+        use: 预热调度器状态（last_step）随检查点保存与恢复 → 续训不会重新预热（三个种子 best_stg2 的 last_step 39948 ≥ 500）
+      - id: dome.solver.fit_calls_train
+        file: src/solver/det_solver.py
+        anchor: "self.train()"
+        line: 21
+        action: read
+        phase: P2
+        use: fit 第一步调用 self.train()（H12 ctrl 子类覆盖 train 以记下续训起点）
+      - id: dome.solver.base_train
+        file: src/solver/_solver.py
+        anchor: "def train(self):"
+        line: 158
+        action: extend
+        phase: P2
+        use: BaseSolver.train：_setup、构建优化器与数据加载器，有 resume 时加载检查点
+      - id: dome.solver.train_resume
+        file: src/solver/_solver.py
+        anchor: "self.load_resume_state(self.cfg.resume)"
+        line: 176
+        action: read
+        phase: P2
+        use: train() 中按 -r 加载检查点（恢复 last_epoch；行 189 为 eval() 中的同一调用）
+      - id: dome.solver.setup_last_epoch
+        file: src/solver/_solver.py
+        anchor: "self.last_epoch = self.cfg.last_epoch"
+        line: 143
+        action: read
+        phase: P2
+        use: _setup 把 last_epoch 设为配置的 last_epoch
+      - id: dome.core.last_epoch_default
+        file: src/core/_config.py
+        anchor: "self.last_epoch: int = -1"
+        line: 60
+        action: read
+        phase: P2
+        use: 配置的 last_epoch 默认 −1（从头训练时第一个 epoch 之后 last_epoch = 0）
 
   D-FINE:
     github: Peterande/D-FINE

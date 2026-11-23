@@ -76,11 +76,18 @@ def build(a, data_root):
     if a.mode == "test":
         if not a.ckpt:
             raise SystemExit("--mode test 需要 --ckpt")
+        if a.resume or a.save_every_epoch:
+            raise SystemExit("--resume / --save-every-epoch 只用于 --mode train")
         inner += ["--test-only", "-r", a.ckpt]
+    elif a.resume:
+        inner += ["-r", a.resume]                               # Dome-DETR 自己的续训（H12 ctrl）
     inner += ["-u"] + upd
-    env = []
+    env_vars = []
     if a.mode == "test":
-        env = ["env", f"GEOPHYS_PRED_OUT={pjoin(rd, f'predictions_{a.eval_split}.json')}"]
+        env_vars.append(f"GEOPHYS_PRED_OUT={pjoin(rd, f'predictions_{a.eval_split}.json')}")
+    if a.save_every_epoch:
+        env_vars.append("GEOPHYS_SAVE_EVERY_EPOCH=1")            # geophys/adapters/dome_detr/epoch_ckpt.py
+    env = ["env"] + env_vars if env_vars else []
     launcher = ["torchrun", f"--nproc_per_node={a.ngpu}", f"--master_port={29500 + a.port_offset + a.seed}",
                 pjoin(ROOT, "scripts", "launch_detr.py"), "--repo", a.family, "--"]
     return env + launcher + inner
@@ -99,6 +106,9 @@ def main(argv=None):
     p.add_argument("--eval-split", choices=["test", "holdout", "val", "train_probe", "train_sub"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重；train_probe 只有 AI-TOD，仅 H10 诊断；train_sub 只用于生成 H12 精修头的训练样本，不得用于评测结论）")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--epochs", type=int, help="只用于冒烟测试")
+    p.add_argument("--resume", help="--mode train：从该检查点续训（Dome-DETR 的 -r；恢复模型、EMA、优化器、调度器与 last_epoch）。"
+                   "续训到的总轮数由 -u epoches=<总数> 给出（H12 ctrl）")
+    p.add_argument("--save-every-epoch", action="store_true", help="--mode train：每个训练 epoch 之后另存 ckpt/epoch<编号>.pth（H12 ctrl 选模用）")
     p.add_argument("--port-offset", type=int, default=0)
     p.add_argument("-u", "--update", nargs="*", help="附加覆盖项（写进 command.txt，正式实验应为空）")
     p.add_argument("--exec", action="store_true")
