@@ -181,21 +181,6 @@ def test_sodad_split_configs():
         pass
 
 
-if __name__ == "__main__":
-    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
-    failed = 0
-    for f in fns:
-        try:
-            f()
-            print(("SKIP " if any(f.__name__ in s for s in SKIPPED) else "PASS ") + f.__name__)
-        except AssertionError as e:
-            failed += 1
-            print(f"FAIL {f.__name__}: {e}")
-    for s in SKIPPED:
-        print("SKIP", s)
-    print(f"\n{len(fns) - failed}/{len(fns)} 通过（含跳过 {len(SKIPPED)} 项）")
-    sys.exit(1 if failed else 0)
-
 
 def test_make_probe_deterministic_subset():
     """H10 训练图像探针：确定性、是输入的子集、标注随图像筛选、id 与框不变。"""
@@ -213,3 +198,18 @@ def test_make_probe_deterministic_subset():
     import numpy as np
     srt = sorted(range(1, 51))
     assert ids == {srt[i] for i in np.random.default_rng(0).permutation(50)[:7]}
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for f in fns:
+        try:
+            f()
+            print(("SKIP " if any(f.__name__ in s for s in SKIPPED) else "PASS ") + f.__name__)
+        except AssertionError as e:
+            failed += 1
+            print(f"FAIL {f.__name__}: {e}")
+    for s in SKIPPED:
+        print("SKIP", s)
+    print(f"\n{len(fns) - failed}/{len(fns)} 通过（含跳过 {len(SKIPPED)} 项）")
+    sys.exit(1 if failed else 0)
