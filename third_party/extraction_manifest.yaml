@@ -214,6 +214,83 @@ repos:
         action: read
         phase: P0
         use: 训练中重新加载验证集最好的权重（F24）→ 受控协议必须用留出集做验证（D-AITOD-3）
+      - id: dome.solver.state_dict
+        file: src/solver/_solver.py
+        anchor: "def state_dict(self):"
+        line: 194
+        action: read
+        phase: P2
+        use: 检查点保存全部带 state_dict 的属性（model、ema、optimizer、lr_scheduler 等）与 last_epoch → H12 等算力对照可从 best_stg2 续训
+      - id: dome.solver.load_state_dict
+        file: src/solver/_solver.py
+        anchor: "def load_state_dict(self, state):"
+        line: 209
+        action: read
+        phase: P2
+        use: -r 续训时恢复 last_epoch 与各属性状态（H12 等算力对照）
+      - id: dome.solver.resume_initial_eval
+        file: src/solver/det_solver.py
+        anchor: "if self.last_epoch > 0:"
+        line: 45
+        action: read
+        phase: P2
+        use: 续训开始时先在验证集（受控协议 = holdout）上评测起点模型，作为 best 的初值
+      - id: dome.solver.start_epoch
+        file: src/solver/det_solver.py
+        anchor: "start_epoch = self.last_epoch + 1"
+        line: 63
+        action: read
+        phase: P2
+        use: 续训从 last_epoch + 1 跑到 epoches（H12 对照的额外轮数 = epoches − 12）
+      - id: dome.solver.save_best_stg2
+        file: src/solver/det_solver.py
+        anchor: 'self.state_dict(), self.output_dir / "best_stg2.pth"'
+        line: 146
+        action: read
+        phase: P2
+        use: stop_epoch 之后只有验证集指标超过当前最好时才写 best_stg2.pth（续训无提升时新目录里没有 best_stg2）
+      - id: dome.train.resume_arg
+        file: train.py
+        anchor: 'parser.add_argument("-r", "--resume", type=str, help="resume from checkpoint")'
+        line: 75
+        action: read
+        phase: P2
+        use: 续训参数（H12 等算力对照）
+      - id: dome.solver.val_uses_ema
+        file: src/solver/det_solver.py
+        anchor: "module = self.ema.module if self.ema else self.model"
+        line: 220
+        action: read
+        phase: P2
+        use: test-only 用 EMA 权重 → H12 feat 臂取 best_stg2 的 EMA 骨干
+      - id: dome.cfg.s_aitod_backbone_channels
+        file: configs/dome/Dome-S-AITOD.yml
+        anchor: "in_channels: [64, 256, 512, 1024]"
+        line: 33
+        action: read
+        phase: P2
+        use: Dome-S 骨干 4 层输出通道（H12 feat 臂）
+      - id: dome.cfg.s_aitod_feat_strides
+        file: configs/dome/Dome-S-AITOD.yml
+        anchor: "feat_strides: [4, 8, 16, 32]"
+        line: 34
+        action: read
+        phase: P2
+        use: 骨干 4 层步长（行 34 为 HybridEncoder 段；行 26 为 DomeTransformer 段，同值）
+      - id: dome.cfg.val_resize
+        file: configs/dome/include/dataloader.yml
+        anchor: "- {type: Resize, size: [800, 800], }"
+        line: 35
+        action: read
+        phase: P2
+        use: 评测预处理 Resize 800×800（行 11 为训练段同文）
+      - id: dome.cfg.val_convert
+        file: configs/dome/include/dataloader.yml
+        anchor: "- {type: ConvertPILImage, dtype: 'float32', scale: True}"
+        line: 36
+        action: read
+        phase: P2
+        use: 评测预处理只缩放到 [0,1]，无均值方差归一化（H12 feat 臂骨干输入）
 
   D-FINE:
     github: Peterande/D-FINE
