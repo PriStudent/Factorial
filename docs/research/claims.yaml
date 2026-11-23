@@ -1585,3 +1585,111 @@ claims:
   value: 50.789180755615234
   tol: 1.0e-09
   status: neutral
+- id: P2-H12-TUNE-HEAD-C2-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-162735-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=2、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11127246647715508
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-HEAD-C2-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-163647-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=2、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-164146-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11008778088866156
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-HEAD-C3-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-164350-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=3、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-164848-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10876987999409056
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-HEAD-C3-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-165054-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=3、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-165554-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10986478510165525
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-HEAD-C4-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-165759-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=4、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-170257-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11113261101598003
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-HEAD-C4-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-170503-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：head 臂 c=4、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-171000-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10898949012765759
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C2-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-171205-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=2、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-173228-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10511417026003075
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C2-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-173431-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=2、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-175350-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10269310404425634
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C3-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-175554-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=3、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-181530-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10716320975917787
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C3-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-181734-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=3、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-183714-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10675891845225445
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C4-LR1E3-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-183919-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=4、lr=1e-3 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-185725-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10308828622766043
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TUNE-FEAT-C4-LR3E4-VT
+  statement: H12 步骤 3 调参（holdout 701 张，只用于调参；检测器 Dome-S 种子 0，原预测 P1-H2-20261121-223620-s0；头训练 P2-H12-20261123-185929-s0，train_sub 种子 0 样本 P2-H12-20261123-162102-s0，8 epoch，头种子 0）：feat 臂 c=4、lr=3e-4 精修后的 holdout AP_verytiny（eval/ np 后端）。单次运行点估计，无置信区间，只用于按预登记规则选配置
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-191739-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10504962182599606
+  tol: 1.0e-09
+  status: neutral

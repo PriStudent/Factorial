@@ -174,3 +174,26 @@ AI-TOD-v2 中 train_sub 有 3 张（800×788、800×799、800×801）、test 有
 head 臂在**原图**上按原图坐标取窗口（任意尺寸）；feat 臂的骨干输入用 Dome 的预处理（v2.Resize([800, 800]) + /255），窗口坐标乘以 (800/W, 800/H)。
 测试：非方形图像上 feat 窗口与像素窗口覆盖原图同一区域；真实的 800×801 图像上预处理与 Dome 的 Compose 逐元素相同；训练玩具数据含一张 800×788 图像（tests/test_h12.py 14/14）。
 步骤 3 从 head c=2 lr=1e-3 重新开始；种子 0 的训练样本（P2-H12-20261123-162102-s0）不受影响（只用标注与预测，不读图像），沿用。
+
+**2026-11-23，步骤 3 调参结果与选定配置（任何 H12 test 预测之前）**：12 个调参运行全部退出码 0、allow_dirty false（链脚本日志对应关系见各论断的 statement）。holdout AP_vt（点估计，单次运行，无区间）：
+
+| 臂 | c | lr | AP_vt | 论断 |
+| --- | --- | --- | --- | --- |
+| head | 2 | 1e-3 | 0.11127 | P2-H12-TUNE-HEAD-C2-LR1E3-VT |
+| head | 2 | 3e-4 | 0.11009 | P2-H12-TUNE-HEAD-C2-LR3E4-VT |
+| head | 3 | 1e-3 | 0.10877 | P2-H12-TUNE-HEAD-C3-LR1E3-VT |
+| head | 3 | 3e-4 | 0.10987 | P2-H12-TUNE-HEAD-C3-LR3E4-VT |
+| head | 4 | 1e-3 | 0.11113 | P2-H12-TUNE-HEAD-C4-LR1E3-VT |
+| head | 4 | 3e-4 | 0.10899 | P2-H12-TUNE-HEAD-C4-LR3E4-VT |
+| feat | 2 | 1e-3 | 0.10511 | P2-H12-TUNE-FEAT-C2-LR1E3-VT |
+| feat | 2 | 3e-4 | 0.10269 | P2-H12-TUNE-FEAT-C2-LR3E4-VT |
+| feat | 3 | 1e-3 | 0.10716 | P2-H12-TUNE-FEAT-C3-LR1E3-VT |
+| feat | 3 | 3e-4 | 0.10676 | P2-H12-TUNE-FEAT-C3-LR3E4-VT |
+| feat | 4 | 1e-3 | 0.10309 | P2-H12-TUNE-FEAT-C4-LR1E3-VT |
+| feat | 4 | 3e-4 | 0.10505 | P2-H12-TUNE-FEAT-C4-LR3E4-VT |
+
+（表中数值为论断值四舍五入到 5 位，原值以 claims.yaml 为准。）按第 5 节规则（最高点估计，并列取较小 c；本次无并列）：
+**head：c=2、lr=1e-3；box：同 head（c=2、lr=1e-3）；feat：c=3、lr=1e-3。** 种子 1、2 与 test 一律用这些配置，不再调整。
+说明：这是 6 个配置中的最大值，作为 holdout 上相对原预测（P1-BASE-HOLDOUT-3）的效果估计有向上的选择偏差；head 前两名（c=2 与 c=4，lr=1e-3）相差约 0.0001，选择本身不稳定（第 7 节已列此风险）。holdout 数字不用于任何结论。
+更正第 8 节第 7 条：类别嵌入的类别数按“gt 最大类别 id + 1”计算，AI-TOD-v2 的类别 id 为 0–7，所以是 **8**，不是括号中写的 9（训练运行 metrics.json 的 n_cls = 8；第 10 条的参数量即按 8 类计）。
+种子 1、2 的 train_sub 样本：P2-H12-20261123-191943-s1、P2-H12-20261123-192045-s2（同一链中生成）。
