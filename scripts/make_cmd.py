@@ -96,7 +96,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--ngpu", type=int, default=1)
     p.add_argument("--ckpt")
-    p.add_argument("--eval-split", choices=["test", "holdout", "val", "train_probe"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重；train_probe 只有 AI-TOD，仅 H10 诊断）")
+    p.add_argument("--eval-split", choices=["test", "holdout", "val", "train_probe", "train_sub"], default="test", help="--mode test 时评测哪个划分（val 只有 VisDrone，仅用于复现公开权重；train_probe 只有 AI-TOD，仅 H10 诊断；train_sub 只用于生成 H12 精修头的训练样本，不得用于评测结论）")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--epochs", type=int, help="只用于冒烟测试")
     p.add_argument("--port-offset", type=int, default=0)

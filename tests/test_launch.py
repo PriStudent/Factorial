@@ -108,3 +108,11 @@ def test_test_mode_train_probe_split():
                         "--eval-split", "train_probe", "--ckpt", "/c.pth", "--run-dir", "/r"]))
     assert "work/aitodv2/train_probe.json" in s and "images/trainval" in s and "test.json" not in s, s
     assert "predictions_train_probe.json" in s
+
+
+def test_test_mode_train_sub_split():
+    """H12 步骤 1：在训练划分上导出预测（精修头的训练样本），预测文件名带划分名，不碰 test/holdout。"""
+    s = " ".join(build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "test", "--seed", "1",
+                        "--eval-split", "train_sub", "--ckpt", "/c.pth", "--run-dir", "/r"]))
+    assert "annotations/train_sub.json" in s and "images/trainval" in s and "test.json" not in s and "holdout.json" not in s, s
+    assert "predictions_train_sub.json" in s
