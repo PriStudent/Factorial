@@ -238,3 +238,13 @@ test 推理文件 `refined_test.json` 即步骤 4 中种子 0 head 臂的 test �
 对已完成的结果无影响：种子 0 的 test 预测没有 id 8（head P2-H12-20261123-192356-s0、feat P2-H12-20261123-223319-s0、box P2-H12-20261123-223952-s0）、holdout 调参的预测也没有（调参运行未崩溃，代码路径相同）。
 测试：tests/test_h12.py 15/15（新增 `test_refine_skips_classes_the_head_has_not_seen`）。失败的运行 P2-H12-20261123-224334-s1 保留，不登记；种子 1 的 head 从头重跑（头种子相同，结果应与失败运行的 head.pt 一致，但 CUDA 上不保证逐位可复现，第 8 节第 8 条）。
 受影响的预测极少（种子 1 的 test 预测 8 个、种子 2 的 73 个，至多这些中的小框保持原样；各臂处理相同），对 AP 的影响未单独测量，也没有理由让它偏向某一个臂；写在这里。
+
+**2026-11-24，步骤 4 完成与步骤 5 的运行方式（任何 H12 test 评测之前；用户同意继续）**：
+1. 步骤 4 完成：12 个新 test 预测文件齐备（head、box、feat、ctrl 各 3 个种子）。ctrl 三个种子的 holdout 选模都选了 epoch 13（论断 P2-H12-CTRL-SEL-*），所以 ctrl 的 test 预测都是续训 2 个 epoch 的检查点，不是 orig。
+   test 预测所用的 orig：P0-H0-20261120-205956-s0、P0-H0-20261121-091839-s1、P0-H0-20261121-202225-s2；其 `eval.evaluate` 已有（P0-H0-20261120-214659-s0、P0-H0-20261121-094401-s1、P0-H0-20261121-204759-s2，`--backend both`）。
+2. 每个新 test 预测文件各跑一次 `eval.evaluate --dataset aitodv2 --backend np`（np 后端即比较所用的实现；orig 已用 both 核对过 precision 一致）。一次只跑一个。
+3. 比较：`eval.compare --dataset aitodv2 --pred-a <臂> --pred-b <对照> --n-boot 500 --seed 0`，指标一次给出：AP AP50 AP75 AP_verytiny AP_tiny AP_small AP_medium
+   （判据 a 用 AP_verytiny、AP75 与四个尺寸档；b、c、d 用 AP_verytiny；其余指标仅描述）。差 = pred-a − pred-b。bootstrap 种子 0，12 个比较相同。
+4. 运行顺序（按第 2 节“按顺序判断”）：head 的评测 → a（head−orig，3 个种子）→ ctrl 的评测 → b（head−ctrl）→ box 的评测 → c（head−box）→ feat 的评测 → d（head−feat）。
+   即使 a 或 b 先被推翻，也把 12 个比较都跑完并登记（它们已预登记，结果不依赖顺序），除非用户要求停止。
+5. 不并行（峰值内存约 51 GB）；期间不在本机运行其他大内存任务。预计：评测 12 × 约 40 分钟 + 比较 12 × 约 3.7 小时（估计，来自 P2-H12-COST-TEST-*，不是这些文件的实测）。

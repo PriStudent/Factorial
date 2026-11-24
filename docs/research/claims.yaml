@@ -1693,3 +1693,111 @@ claims:
   value: 0.10504962182599606
   tol: 1.0e-09
   status: neutral
+- id: P2-H12-CTRL-SEL-S0-E11-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 0，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-025358-s0）：续训 epoch 11（起点 = 原检查点） 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025358-s0/metrics.json
+  json_path: values.11
+  value: 0.10297757340961437
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S0-E12-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 0，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-025358-s0）：续训 epoch 12 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025358-s0/metrics.json
+  json_path: values.12
+  value: 0.11051625335347175
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S0-E13-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 0，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-025358-s0）：续训 epoch 13 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025358-s0/metrics.json
+  json_path: values.13
+  value: 0.11686507299026899
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S0-EPOCH
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 0）：按 holdout AP_verytiny 选中的续训 epoch（11 = 起点，12、13 = 额外 epoch）。三个种子都选了 epoch 13 = 最后一个额外 epoch（续训仍在上升）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025358-s0/metrics.json
+  json_path: selected_epoch
+  value: 13
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S1-E11-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 1，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-050558-s1）：续训 epoch 11（起点 = 原检查点） 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-050558-s1/metrics.json
+  json_path: values.11
+  value: 0.09559920885194441
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S1-E12-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 1，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-050558-s1）：续训 epoch 12 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-050558-s1/metrics.json
+  json_path: values.12
+  value: 0.10617024831857584
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S1-E13-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 1，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-050558-s1）：续训 epoch 13 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-050558-s1/metrics.json
+  json_path: values.13
+  value: 0.10854418642827197
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S1-EPOCH
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 1）：按 holdout AP_verytiny 选中的续训 epoch（11 = 起点，12、13 = 额外 epoch）。三个种子都选了 epoch 13 = 最后一个额外 epoch（续训仍在上升）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-050558-s1/metrics.json
+  json_path: selected_epoch
+  value: 13
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S2-E11-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 2，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-071704-s2）：续训 epoch 11（起点 = 原检查点） 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-071704-s2/metrics.json
+  json_path: values.11
+  value: 0.10331734975517168
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S2-E12-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 2，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-071704-s2）：续训 epoch 12 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-071704-s2/metrics.json
+  json_path: values.12
+  value: 0.10512224457397454
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S2-E13-VT
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 2，AI-TOD-v2 holdout 701 张，np 后端，选模运行 P2-H12-20261124-071704-s2）：续训 epoch 13 的 holdout AP_verytiny。只用于按预登记规则选模（最大值，并列取额外轮数少者），不是结论
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-071704-s2/metrics.json
+  json_path: values.13
+  value: 0.1119767277439471
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-CTRL-SEL-S2-EPOCH
+  statement: H12 步骤 4 ctrl 选模（检测器 Dome-S 种子 2）：按 holdout AP_verytiny 选中的续训 epoch（11 = 起点，12、13 = 额外 epoch）。三个种子都选了 epoch 13 = 最后一个额外 epoch（续训仍在上升）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-071704-s2/metrics.json
+  json_path: selected_epoch
+  value: 13
+  tol: 1.0e-09
+  status: neutral
