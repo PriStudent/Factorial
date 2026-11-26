@@ -2287,3 +2287,345 @@ claims:
   value: 0.3028290245621534
   tol: 1.0e-09
   status: neutral
+- id: P2-H13-PILOT-E11-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H12 ctrl 的 epoch 11 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.211878820177357
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E13-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H12 ctrl 的 epoch 13 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.23842778566112935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.24852725795566621
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1222905116893046
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2047797832097021
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.08904933814681107
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.3175263439269762
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E14-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 14 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034219-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.17240102565313897
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.25717695322455314
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1253600745719196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.21448364709223552
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.08985158443642198
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.3055414532012772
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E15-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 15 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-034621-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.16864178273950287
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.26393763195403314
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12550309505250884
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.22359842407660785
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09546730846369836
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.284933775194899
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E16-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 16 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035009-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.16637069742068988
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2722526093420952
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13165052291951204
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.23415072329321293
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09827517047733654
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.2589664224133446
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E17-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 17 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035353-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.16593023138527752
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2751427645216475
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13105573241138788
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.23015219241803156
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09907741676694745
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.2565023473589947
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E18-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 18 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-035738-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.16382243813837827
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-AP
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout 总 AP（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2818545711811339
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-VT
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout AP_verytiny（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13352949644079573
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-AP75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout AP75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24389761331248117
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-VT-HIT75
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout very tiny 档 hit@0.75（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09947853991175291
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-VT-CEN
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout very tiny 匹配对中心误差中位数（像素）（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.2494382840746237
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H13-PILOT-E19-VT-LOGS
+  statement: H13 先导（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，受控协议，从 epoch 13 以同一配方与学习率续训）：H13 先导续训 P2-H13-20261126-230535-s0 的 epoch 19 检查点的 holdout very tiny 匹配对 |对数尺度误差| 中位数（eval/ np 后端，单次运行，无区间）
+  hypothesis: H13
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.1625546234554843
+  tol: 1.0e-09
+  status: neutral
