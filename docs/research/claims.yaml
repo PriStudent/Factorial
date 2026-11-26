@@ -1801,3 +1801,489 @@ claims:
   value: 13
   tol: 1.0e-09
   status: neutral
+- id: P2-H12-TEST-A-S0-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-124847-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0029706207741067026
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-A-S0-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (a) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-124847-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.0020593161491346637
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S0-AP75-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP75 差的 95% 区间下界；≤ 0 即条件 (a) 成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-124847-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.00011489955901415498
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S0-SMALL-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_small 差的 95% 区间上界；< 0 即条件 (a) 的“任一尺寸档区间上界 < 0”成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-124847-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.004503974527245553
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S1-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-171209-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.002528255935027826
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-A-S1-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (a) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-171209-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.007972077974164117
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S1-AP75-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP75 差的 95% 区间下界；≤ 0 即条件 (a) 成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-171209-s1/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.0009920132192973892
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S1-SMALL-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_small 差的 95% 区间上界；< 0 即条件 (a) 的“任一尺寸档区间上界 < 0”成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-171209-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.0049967353631185365
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S2-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-221258-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0024145388356003744
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-A-S2-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (a) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-221258-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.002620159470136581
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S2-AP75-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP75 差的 95% 区间下界；≤ 0 即条件 (a) 成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-221258-s2/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.0017304575390435554
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-A-S2-SMALL-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减原预测 orig，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_small 差的 95% 区间上界；< 0 即条件 (a) 的“任一尺寸档区间上界 < 0”成立
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-221258-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.005818844281340191
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-B-S0-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.006091600026065153
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S0-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (b) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.01629914345945016
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-B-S0-AP-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的点估计（描述，不参与判定）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: -0.016599755249290554
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S0-AP-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的 95% 区间上界（描述，不参与判定；< 0 表示续训 2 个 epoch 的总 AP 更高）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: -0.014648239644936075
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S1-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.003633634251323542
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S1-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (b) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.015007346291174563
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-B-S1-AP-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的点估计（描述，不参与判定）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP.delta
+  value: -0.015806026148169228
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S1-AP-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的 95% 区间上界（描述，不参与判定；< 0 表示续训 2 个 epoch 的总 AP 更高）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: -0.013560301555455656
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S2-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.003863928497365693
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S2-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (b) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.010893883470968618
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-B-S2-AP-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的点估计（描述，不参与判定）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP.delta
+  value: -0.01812027213616313
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S2-AP-CIHI
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减等算力续训 ctrl，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），总 AP 差的 95% 区间上界（描述，不参与判定；< 0 表示续训 2 个 epoch 的总 AP 更高）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: -0.01613848391913885
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S0-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-213333-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.0008051325988935321
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S0-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (c) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-213333-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.003700664315588793
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-C-S1-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-011718-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.001202087694548895
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S1-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (c) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-011718-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.0031928151300331807
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-C-S2-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-050540-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: -0.0019374289300371217
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S2-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减无像素对照 box（图像输入为 0），eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (c) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-050540-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.006351252537230507
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-D-S0-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-105445-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0016114131085030459
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S0-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 0：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (d) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-105445-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.001541463164334459
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-D-S1-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-143906-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0008676735234716682
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S1-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 1：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (d) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-143906-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.010769806544725044
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-TEST-D-S2-VT-DELTA
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的点估计
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-182752-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.00197740895271524
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S2-VT-CILO
+  statement: H12 步骤 5，AI-TOD-v2 test（14018 张，只评一次），Dome-S 短配方检测器种子 2：精修头 head 减冻结骨干特征精修 feat，eval.compare 按图配对 bootstrap 500 次（种子 0；设计第 8 节），AP_verytiny 差的 95% 区间下界；≤ 0 即预登记条件 (d) 在本种子上成立（该条被推翻）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-182752-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.004273254285929695
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H12-DIAG-ORIG-VT-CEN
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的very tiny 档匹配对（IoU≥0.1）的中心误差中位数（像素）（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.3561522737009293
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-ORIG-VT-LOGS
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的very tiny 档匹配对的 |对数尺度误差| 中位数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.1864569582842411
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-ORIG-VT-HIT75
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的very tiny 档 hit@0.75（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.07139991977537104
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-ORIG-MISSED
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的误差分解（分数≥0.3）漏检数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: error_breakdown.missed
+  value: 3787
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-ORIG-DUP
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的误差分解（分数≥0.3）重复检测数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: error_breakdown.duplicate
+  value: 2894
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-ORIG-SMALL
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：检测器原预测（epoch 11 = best_stg2）的AP_small（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2643024244735978
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-VT-CEN
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的very tiny 档匹配对（IoU≥0.1）的中心误差中位数（像素）（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.3387273773614132
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-VT-LOGS
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的very tiny 档匹配对的 |对数尺度误差| 中位数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.16969004786459352
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-VT-HIT75
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的very tiny 档 hit@0.75（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.0762133975130365
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-MISSED
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的误差分解（分数≥0.3）漏检数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: error_breakdown.missed
+  value: 3770
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-DUP
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的误差分解（分数≥0.3）重复检测数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: error_breakdown.duplicate
+  value: 2877
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-HEAD-SMALL
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：选定的精修头 head（c=2、lr=1e-3）的AP_small（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261123-163443-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.26102489762249803
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-VT-CEN
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的very tiny 档匹配对（IoU≥0.1）的中心误差中位数（像素）（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: localization.verytiny.center_err_median_px
+  value: 1.3176639873582774
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-VT-LOGS
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的very tiny 档匹配对的 |对数尺度误差| 中位数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: localization.verytiny.abs_logscale_err_median
+  value: 0.17655513578896526
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-VT-HIT75
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的very tiny 档 hit@0.75（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.08142799839550742
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-MISSED
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的误差分解（分数≥0.3）漏检数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: error_breakdown.missed
+  value: 3438
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-DUP
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的误差分解（分数≥0.3）重复检测数（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: error_breakdown.duplicate
+  value: 2492
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-DIAG-CTRL13-SMALL
+  statement: H12 失败原因诊断（描述，不参与判定；holdout 701 张，Dome-S 短配方种子 0）：ctrl 续训到 epoch 13的AP_small（eval/ np 后端）
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-025151-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3028290245621534
+  tol: 1.0e-09
+  status: neutral
