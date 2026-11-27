@@ -3727,3 +3727,273 @@ claims:
   value: -0.00038180991971916155
   tol: 1.0e-09
   status: refutes
+- id: P2-H14A-OURS-S0-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 0（P0-H0-20261120-205956-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-140338-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.24901951567020408
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 0（P0-H0-20261120-205956-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-140338-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.23795833683290035
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 0（P0-H0-20261120-205956-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-140338-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.15397063654637944
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 0（P0-H0-20261120-205956-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-140338-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2798837974828836
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 0（P0-H0-20261120-205956-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-140338-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.24508274798396446
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 1（P0-H0-20261121-091839-s1 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-151310-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.24781709433342292
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 1（P0-H0-20261121-091839-s1 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-151310-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2364297037566608
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 1（P0-H0-20261121-091839-s1 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-151310-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.160988873000501
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 1（P0-H0-20261121-091839-s1 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-151310-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.28100366013718286
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 1（P0-H0-20261121-091839-s1 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-151310-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.23816798580139703
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 2（P0-H0-20261121-202225-s2 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-155428-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.24497455881771482
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 2（P0-H0-20261121-202225-s2 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-155428-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2322736000705921
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 2（P0-H0-20261121-202225-s2 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-155428-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1622412671978169
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 2（P0-H0-20261121-202225-s2 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-155428-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2769112068717781
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目 Dome-S 短配方种子 2（P0-H0-20261121-202225-s2 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-155428-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.23928626483345827
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（官方协议，P0-H0-20261028-180534-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-163203-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.4218177741074352
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（官方协议，P0-H0-20261028-180534-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-163203-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.42107927252495647
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（官方协议，P0-H0-20261028-180534-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-163203-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.33006468808711875
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（官方协议，P0-H0-20261028-180534-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-163203-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.47033592097908716
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（官方协议，P0-H0-20261028-180534-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-163203-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.40994639039202196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（P0-H0-20261028-172836-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-170827-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.4430846720169722
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（P0-H0-20261028-172836-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-170827-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.44397637264137413
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（P0-H0-20261028-172836-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-170827-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.35357110528659497
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（P0-H0-20261028-172836-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-170827-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.4911136961197579
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（P0-H0-20261028-172836-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-170827-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.4143863433374239
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-ORACLE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（P0-H0-20261028-183611-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-174416-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.45119274426012473
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-ORACLE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（P0-H0-20261028-183611-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-174416-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.4520496187374347
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-ORACLE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（P0-H0-20261028-183611-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-174416-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.36639122734914326
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-ORACLE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（P0-H0-20261028-183611-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-174416-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.5061704846874897
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-ORACLE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（P0-H0-20261028-183611-s0 的 test 预测） 用 experiments/quant/oracle_decode 对 <16 px 预测应用 gt-per-edge floor/ceil/keep（81 候选中选 mean_t 1[IoU≥t] 最大者，连续原值并列保留）后 eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-174416-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.4210456128188612
+  tol: 1.0e-09
+  status: neutral
