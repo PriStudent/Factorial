@@ -3322,3 +3322,264 @@ claims:
   value: 0.3689988773417363
   tol: 1.0e-09
   status: neutral
+- id: P2-H14-ROUND-E11-HOLDOUT-ALL
+  statement: H14 诊断（探索）：H12 原检测器 epoch 11 的 holdout 预测（P1-H2-20261121-223620-s0）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103027-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5444416020010802
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-E11-HOLDOUT-VT
+  statement: H14 诊断（探索）：H12 原检测器 epoch 11 的 holdout 预测（P1-H2-20261121-223620-s0）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103027-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.5346248051658873
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-E11-HOLDOUT-HALF
+  statement: H14 诊断（探索）：H12 原检测器 epoch 11 的 holdout 预测（P1-H2-20261121-223620-s0）中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103027-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.2935209022925095
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-E19-HOLDOUT-ALL
+  statement: H14 诊断（探索）：H13 先导 epoch 19 的 holdout 预测中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103029-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5503680280604788
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-E19-HOLDOUT-VT
+  statement: H14 诊断（探索）：H13 先导 epoch 19 的 holdout 预测中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103029-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.5504550850811238
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-E19-HOLDOUT-HALF
+  statement: H14 诊断（探索）：H13 先导 epoch 19 的 holdout 预测中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103029-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.3106028794241152
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-SHORT-S0-TEST-ALL
+  statement: H14 诊断（探索）：短配方种子 0 的 test 预测（P0-H0-20261120-205956-s0）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103036-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.539581263263779
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-SHORT-S0-TEST-VT
+  statement: H14 诊断（探索）：短配方种子 0 的 test 预测（P0-H0-20261120-205956-s0）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103036-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.5369229979729556
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-SHORT-S0-TEST-HALF
+  statement: H14 诊断（探索）：短配方种子 0 的 test 预测（P0-H0-20261120-205956-s0）中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103036-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.27603434534866206
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-CTRL13-S0-TEST-ALL
+  statement: H14 诊断（探索）：H12 ctrl epoch 13 种子 0 的 test 预测中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103039-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5424222400951985
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-CTRL13-S0-TEST-VT
+  statement: H14 诊断（探索）：H12 ctrl epoch 13 种子 0 的 test 预测中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103039-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.540882184920934
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-CTRL13-S0-TEST-HALF
+  statement: H14 诊断（探索）：H12 ctrl epoch 13 种子 0 的 test 预测中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103039-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.2819284166948976
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-S-TEST-ALL
+  statement: H14 诊断（探索）：公开权重 Dome-S 的 test 预测（官方协议，测试集参与选模）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103134-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5701043951867607
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-S-TEST-VT
+  statement: H14 诊断（探索）：公开权重 Dome-S 的 test 预测（官方协议，测试集参与选模）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103134-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.5870996900826446
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-S-TEST-HALF
+  statement: H14 诊断（探索）：公开权重 Dome-S 的 test 预测（官方协议，测试集参与选模）中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103134-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.33557448725504413
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-M-TEST-ALL
+  statement: H14 诊断（探索）：公开权重 Dome-M 的 test 预测（官方协议）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103137-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5798642542529743
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-M-TEST-VT
+  statement: H14 诊断（探索）：公开权重 Dome-M 的 test 预测（官方协议）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103137-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.5994347157155946
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-M-TEST-HALF
+  statement: H14 诊断（探索）：公开权重 Dome-M 的 test 预测（官方协议）中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103137-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.35110680796521504
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-L-TEST-ALL
+  statement: H14 诊断（探索）：公开权重 Dome-L 的 test 预测（官方协议）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），全部边
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103235-s0/metrics.json
+  json_path: all.rounding_acc
+  value: 0.5836804333927281
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-L-TEST-VT
+  statement: H14 诊断（探索）：公开权重 Dome-L 的 test 预测（官方协议）中匹配的 < 16 px 预测，标注边为 floor(p) 或 ceil(p) 时 round(p) 等于标注的比例（0.5 = 对标注所在整数无信息；容差比较，修正后重跑），gt 边长 < 8 px
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103235-s0/metrics.json
+  json_path: bands.verytiny.rounding_acc
+  value: 0.6063436981828749
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-ROUND-PUBLIC-L-TEST-HALF
+  statement: H14 诊断（探索）：公开权重 Dome-L 的 test 预测（官方协议）中匹配的 < 16 px 预测，|预测边 − 标注边| < 0.5 px 的边的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-103235-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.3561582381729201
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-HEAD-ACC
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；head 臂 = 像素窗口，c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器在 holdout 匹配样本上的分类准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-101243-s0/metrics.json
+  json_path: accuracy.holdout.acc_head
+  value: 0.5482101262719137
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-HEAD-ACC-MAJ
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；head 臂 = 像素窗口，c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器：对照——每条边取训练集多数类的 holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-101243-s0/metrics.json
+  json_path: accuracy.holdout.acc_majority_per_edge
+  value: 0.5353377467206081
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-HEAD-VT
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；head 臂 = 像素窗口，c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器按分类结果改框后的 holdout AP_verytiny（原 0.1030，P2-H12-CTRL-SEL-S0-E11-VT）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-101833-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1059298623564053
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-BOX-ACC
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；box 臂 = 全 0 窗口（无像素对照），c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器在 holdout 匹配样本上的分类准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-102040-s0/metrics.json
+  json_path: accuracy.holdout.acc_head
+  value: 0.5362418781414736
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-BOX-ACC-MAJ
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；box 臂 = 全 0 窗口（无像素对照），c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器：对照——每条边取训练集多数类的 holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-102040-s0/metrics.json
+  json_path: accuracy.holdout.acc_majority_per_edge
+  value: 0.5353377467206081
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-LAT-BOX-VT
+  statement: H14 先导（探索，holdout，检测器种子 0 epoch 11，冻结；box 臂 = 全 0 窗口（无像素对照），c=2 lr=1e-3 8 epoch，train_sub 样本 P2-H12-20261123-162102-s0）：每边 floor/ceil/keep 三分类器按分类结果改框后的 holdout AP_verytiny（原 0.1030，P2-H12-CTRL-SEL-S0-E11-VT）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-102149-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10240182979310067
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-E11-VT
+  statement: H14 **用 gt 的上限诊断**（不是方法结果）：epoch 11 holdout 预测（P1-H2-20261121-223620-s0）每条边在 floor/ceil/原值中按 gt 选最优后的 holdout AP_verytiny（P2-H14-20261127-101242-s0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-101251-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.2106573687171672
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-E11-AP
+  statement: 同 P2-H14-DEC-ORACLE-E11-VT，总 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-101251-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.27675366265496276
+  tol: 1.0e-09
+  status: neutral
