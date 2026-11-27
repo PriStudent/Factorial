@@ -3583,3 +3583,147 @@ claims:
   value: 0.27675366265496276
   tol: 1.0e-09
   status: neutral
+- id: P2-H14-PILOT-LAT-E14-AP
+  statement: H14 方法先导（探索，holdout，种子 0；从 outputs/P2-H12-20261124-011117-s0/ckpt/epoch0013.pth 续训，lattice_weight=1.0，与 plain 续训同配方/LR/数据顺序，epoch 14）：lattice 臂总 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-123400-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2505697205057783
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-LAT-E14-VT
+  statement: 同 P2-H14-PILOT-LAT-E14-AP，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-123400-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12476971810151134
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-LAT-E15-AP
+  statement: 同上，epoch 15 lattice 臂总 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-124016-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2584068108532353
+  tol: 1.0e-07
+  status: neutral
+- id: P2-H14-PILOT-LAT-E15-VT
+  statement: 同上，epoch 15 lattice 臂 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-124016-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12888151865262232
+  tol: 1.0e-07
+  status: neutral
+- id: P2-H14-PILOT-LAT-E15-ACC-CELL
+  statement: 同上，epoch 15 lattice 臂 holdout 匹配样本上的 argmax 单元格命中标签比例（lattice_decode）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-124225-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5363236919427447
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-LAT-E15-ACC-ROUND
+  statement: 同上，round(mean) 命中标签比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-124225-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5502870852090466
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-LAT-E15-MASS
+  statement: 同上，lattice 臂 epoch 15 最大单元格平均概率质量
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-124225-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.30323012623985574
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-PLAIN-E15-ACC-CELL
+  statement: H14 方法先导对照（holdout，种子 0；plain 续训 epoch 15，来自 outputs/P2-H13-20261126-230535-s0/ckpt/epoch0015.pth，lattice_export 导出概率后 lattice_decode）：argmax 单元格命中标签比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125529-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5380499728408473
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-PLAIN-E15-ACC-ROUND
+  statement: 同上，round(mean) 命中标签比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125529-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5492395437262357
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-PLAIN-E15-MASS
+  statement: 同上，plain 臂 epoch 15 最大单元格平均概率质量
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125529-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.31329342635108326
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-CI-E15-VT-DELTA
+  statement: H14 方法先导（holdout，种子 0，n_boot=500）：lattice 臂 − plain 续训 epoch 15 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125915-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.003521444080702707
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-CI-E15-VT-CILO
+  statement: 同上，AP_verytiny 差的 95% CI 下界（< 0 则不支持“方法提升 very tiny AP”）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125915-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.00038555346848399564
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14-PILOT-CI-E15-AP-DELTA
+  statement: 同上，总 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125915-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.0012298576286821628
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-CI-E15-AP-CILO
+  statement: 同上，总 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-125915-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.0055705750595187375
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14-PILOT-CI-E14-VT-DELTA
+  statement: 同上，epoch 14 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-130844-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0024792064122067387
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PILOT-CI-E14-VT-CILO
+  statement: 同上，epoch 14 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-130844-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.00038180991971916155
+  tol: 1.0e-09
+  status: refutes
