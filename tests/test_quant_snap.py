@@ -132,6 +132,22 @@ def test_rounding_acc_summary():
     assert abs(s2["rounding_acc"] - 5 / 7) < 1e-12
 
 
+def test_lattice_decode_cells_and_accuracy():
+    from experiments.quant.lattice_decode import accuracy, cell_decode
+    m = np.array([[10.4, 20.6, 15.45, 26.2]])
+    base = np.floor(m).astype(int) - 1
+    mass = np.zeros((1, 4, 4))
+    mass[0, :, 2] = 0.7   # cell base+2 = floor(m)+1 = ceil(m)
+    mass[0, :, 1] = 0.3
+    q, snap = cell_decode(m, base, mass, 0.0)
+    np.testing.assert_allclose(q, np.ceil(m))
+    q2, snap2 = cell_decode(m, base, mass, 0.8)
+    np.testing.assert_allclose(q2, m) and not snap2.any()
+    g = np.array([[11, 21, 16, 26]], float) - 1e-13            # float noise as in the json
+    r = accuracy(m, base, mass, g)
+    assert r["n_edges_near"] == 4 and abs(r["acc_cell"] - 0.75) < 1e-12 and abs(r["acc_round"] - 0.5) < 1e-12
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
