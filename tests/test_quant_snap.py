@@ -127,6 +127,9 @@ def test_rounding_acc_summary():
     # edges within 1 px: 7 of 8; rounding recovers the label for 0.3, -0.2, 0.4, 0.1, 0.2 -> 5 of 7
     assert s["n_edges_within_one"] == 7
     assert abs(s["rounding_acc"] - 5 / 7) < 1e-12
+    # labels with float noise (as stored in the AI-TOD-v2 json) must give the same answer
+    s2 = summarize(p, g - 1e-13)
+    assert abs(s2["rounding_acc"] - 5 / 7) < 1e-12
 
 
 if __name__ == "__main__":

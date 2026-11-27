@@ -30,13 +30,13 @@ def summarize(p, g):
     """p, g (N, 4) xyxy -> dict"""
     d = np.abs(p - g)
     near = d < 1
-    hit = np.round(p) == g
+    hit = np.abs(np.round(p) - g) < 1e-6  # labels carry float noise (e.g. 65.99999999999999); exact == undercounts (fixed 2026-11-27, runs P2-H14-20261127-1025*/1026*/1027* used ==)
     dist = np.abs(p - np.round(p))  # 0 = on the grid, 0.5 = halfway
     out = dict(n_boxes=int(len(p)), n_edges=int(p.size), frac_edges_within_half=float((d < 0.5).mean()) if p.size else None,
                frac_edges_within_one=float(near.mean()) if p.size else None,
                rounding_acc=float(hit[near].mean()) if near.any() else None, n_edges_within_one=int(near.sum()),
                rounding_acc_per_edge=[float(hit[:, e][near[:, e]].mean()) if near[:, e].any() else None for e in range(4)],
-               ceil_frac_of_labels_per_edge=[float((g[:, e] > p[:, e])[near[:, e]].mean()) if near[:, e].any() else None for e in range(4)])
+               ceil_frac_of_labels_per_edge=[float((g[:, e] > p[:, e] + 1e-6)[near[:, e]].mean()) if near[:, e].any() else None for e in range(4)])
     by = []
     for lo, hi in zip(DIST_BINS[:-1], DIST_BINS[1:]):
         m = near & (dist >= lo) & (dist < hi + (1e-9 if hi == 0.5 else 0))
