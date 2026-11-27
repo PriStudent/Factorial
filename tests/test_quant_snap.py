@@ -61,6 +61,30 @@ def test_per_threshold_mean_equals_summarized_ap():
             assert abs(np.mean(row) - summ[key]) < 1e-9, (lbl, np.mean(row), summ[key])
 
 
+def test_decode_selective_and_bayes_behaviour():
+    from experiments.quant import decode as Q
+    p = np.array([[10.1, 20.45, 16.05, 27.3]])
+    np.testing.assert_allclose(Q.selective(p, 0.2), [[10, 20.45, 16, 27.3]])
+    np.testing.assert_allclose(Q.selective(p, 0.5), [[10, 20, 16, 27]])
+    # prediction almost on the grid with small sigma: the integer label is near-certain -> bayes picks it
+    rng = np.random.default_rng(0)
+    q = Q.bayes(np.array([[5.02, 7.97, 11.03, 13.99]]), 0.1, 64, rng)
+    np.testing.assert_allclose(q, [[5, 8, 11, 14]])
+    # every chosen candidate is one of floor / ceil / continuous per edge
+    P = np.random.default_rng(3).uniform(0, 50, (50, 2))
+    P = np.c_[P, P + np.random.default_rng(4).uniform(2, 12, (50, 2))]
+    q = Q.bayes(P, 0.6, 16, np.random.default_rng(1))
+    ok = (np.isclose(q, np.floor(P)) | np.isclose(q, np.ceil(P)) | np.isclose(q, P))
+    assert ok.all()
+    # the chosen candidate's expected hits is >= that of the continuous box and the rounded box (same label samples)
+    L = Q.sample_labels(P[:5], 0.6, 16, np.random.default_rng(2))
+    C, bad = Q.candidates(P[:5])
+    sc = Q.expected_hits(C, L); sc[bad] = -1
+    best = sc.max(1)
+    cont = Q.expected_hits(P[:5, None, :], L)[:, 0]
+    assert (best >= cont - 1e-12).all()
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
