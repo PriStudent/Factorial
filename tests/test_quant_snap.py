@@ -85,6 +85,18 @@ def test_decode_selective_and_bayes_behaviour():
     assert (best >= cont - 1e-12).all()
 
 
+def test_oracle_choose_never_worse_and_exact_when_possible():
+    from experiments.quant.decode import THRS, iou_xyxy
+    from experiments.quant.oracle_decode import oracle_choose
+    g = np.array([[10, 10, 16, 17], [3, 3, 7, 7]], float)
+    p = g + np.array([[0.4, -0.3, 0.2, 0.45], [0.9, 0.1, -0.6, 0.3]])
+    q = oracle_choose(p, g)
+    np.testing.assert_allclose(q[0], g[0])  # every edge within 0.5 px -> rounding is exact
+    before = (iou_xyxy(p, g)[:, None] >= THRS).mean(-1)
+    after = (iou_xyxy(q, g)[:, None] >= THRS).mean(-1)
+    assert (after >= before - 1e-12).all()
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
