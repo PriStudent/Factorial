@@ -119,6 +119,16 @@ def test_lattice_model_starts_uniform():
     assert out.shape == (3, 12) and torch.all(out == 0)
 
 
+def test_rounding_acc_summary():
+    from experiments.quant.rounding_acc import summarize
+    g = np.array([[10, 10, 16, 16], [3, 3, 7, 8]], float)
+    p = g + np.array([[0.3, -0.2, 0.4, 0.1], [0.7, -0.6, 0.2, 1.5]])
+    s = summarize(p, g)
+    # edges within 1 px: 7 of 8; rounding recovers the label for 0.3, -0.2, 0.4, 0.1, 0.2 -> 5 of 7
+    assert s["n_edges_within_one"] == 7
+    assert abs(s["rounding_acc"] - 5 / 7) < 1e-12
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
