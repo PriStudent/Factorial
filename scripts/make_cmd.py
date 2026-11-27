@@ -85,6 +85,10 @@ def build(a, data_root):
     env_vars = []
     if a.mode == "test":
         env_vars.append(f"GEOPHYS_PRED_OUT={pjoin(rd, f'predictions_{a.eval_split}.json')}")
+    if a.lattice_export:
+        if a.mode != "test":
+            raise SystemExit("--lattice-export 只用于 --mode test")
+        env_vars.append("GEOPHYS_LATTICE_EXPORT=1")              # geophys/adapters/dome_detr/lattice_export.py（H14）
     if a.save_every_epoch:
         env_vars.append("GEOPHYS_SAVE_EVERY_EPOCH=1")            # geophys/adapters/dome_detr/epoch_ckpt.py
     env = ["env"] + env_vars if env_vars else []
@@ -109,6 +113,7 @@ def main(argv=None):
     p.add_argument("--resume", help="--mode train：从该检查点续训（Dome-DETR 的 -r；恢复模型、EMA、优化器、调度器与 last_epoch）。"
                    "续训到的总轮数由 -u epoches=<总数> 给出（H12 ctrl）")
     p.add_argument("--save-every-epoch", action="store_true", help="--mode train：每个训练 epoch 之后另存 ckpt/epoch<编号>.pth（H12 ctrl 选模用）")
+    p.add_argument("--lattice-export", action="store_true", help="--mode test：导出的预测中，边长 < 16 px 的框附带每条边的整数格概率（H14）")
     p.add_argument("--port-offset", type=int, default=0)
     p.add_argument("-u", "--update", nargs="*", help="附加覆盖项（写进 command.txt，正式实验应为空）")
     p.add_argument("--exec", action="store_true")

@@ -67,6 +67,83 @@ repos:
         action: read
         phase: P3
         use: 分布回归积分（物理似然将在其 bin 上重加权）
+      - id: dome.decoder.transformer_decoder
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "class TransformerDecoder(nn.Module):"
+        line: 320
+        action: extend
+        phase: P2
+        use: H14：lattice_export 包装其 forward（只读取返回值）
+      - id: dome.decoder.decoder_forward_args
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "        integral,"
+        line: 386
+        action: read
+        phase: P2
+        use: H14：forward 的第 9–11 个位置参数 integral, up, reg_scale（lattice_export 取 up、reg_scale）
+      - id: dome.decoder.project_noneval
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "project = weighting_function(self.reg_max, up, reg_scale)"
+        line: 403
+        action: read
+        phase: P2
+        use: H14：非部署模式下的 W(n) 由 up、reg_scale 现算
+      - id: dome.decoder.eval_layer_append
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "dec_out_bboxes.append(inter_ref_bbox)"
+        line: 450
+        action: read
+        phase: P2
+        use: H14：eval 层的框 = distance2bbox(ref_points_initial, integral(pred_corners, project))
+      - id: dome.decoder.eval_layer_refs
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "dec_out_refs.append(ref_points_initial)"
+        line: 452
+        action: read
+        phase: P2
+        use: H14：与框对应的参考框
+      - id: dome.decoder.return_tuple
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "        return ("
+        line: 476
+        action: read
+        phase: P2
+        use: H14：返回 (bboxes, logits, pred_corners, refs, pre_bboxes, pre_scores)，按层堆叠
+      - id: dome.decoder.eval_outputs
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "out = {\"pred_logits\": out_logits[-1], \"pred_boxes\": out_bboxes[-1]}"
+        line: 1027
+        action: read
+        phase: P2
+        use: H14：eval 模式只输出 logits 与框，故需在 TransformerDecoder 处取分布
+      - id: dome.post.class
+        file: src/zoo/dome/postprocessor.py
+        anchor: "class DomePostProcessor(nn.Module):"
+        line: 22
+        action: extend
+        phase: P2
+        use: H14：lattice_export 以同名 force 注册子类
+      - id: dome.post.scale
+        file: src/zoo/dome/postprocessor.py
+        anchor: "bbox_pred *= orig_target_sizes.repeat(1, 2).unsqueeze(1)"
+        line: 49
+        action: read
+        phase: P2
+        use: H14：框乘原图 (w, h, w, h) 得像素
+      - id: dome.post.topk
+        file: src/zoo/dome/postprocessor.py
+        anchor: "scores, index = torch.topk(scores.flatten(1), self.num_top_queries, dim=-1)"
+        line: 53
+        action: read
+        phase: P2
+        use: H14：检测 = (查询, 类别) 的 top-k；lattice_export 用同一选择取查询
+      - id: dome.post.query_index
+        file: src/zoo/dome/postprocessor.py
+        anchor: "index = index // self.num_classes"
+        line: 57
+        action: read
+        phase: P2
+        use: H14：查询下标
       - id: dome.criterion.class
         file: src/zoo/dome/dome_criterion.py
         anchor: "class DomeCriterion(nn.Module):"

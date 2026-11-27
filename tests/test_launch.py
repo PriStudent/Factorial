@@ -25,6 +25,7 @@ def build(args):
     ap.add_argument("-u", "--update", nargs="*")
     ap.add_argument("--resume")
     ap.add_argument("--save-every-epoch", action="store_true")
+    ap.add_argument("--lattice-export", action="store_true")
     return make_cmd.build(ap.parse_args(args), "/data")
 
 
@@ -129,6 +130,18 @@ def test_resume_refused_in_test_mode():
         except SystemExit:
             continue
         raise AssertionError(f"{extra} 在 --mode test 下应被拒绝")
+
+
+def test_lattice_export_only_in_test_mode():
+    """H14：--lattice-export 在 test 模式下加 GEOPHYS_LATTICE_EXPORT=1（与 GEOPHYS_PRED_OUT 一起）；train 模式拒绝。"""
+    c = build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "test", "--seed", "0",
+               "--ckpt", "/c.pth", "--eval-split", "holdout", "--run-dir", "/r", "--lattice-export"])
+    assert c[0] == "env" and "GEOPHYS_LATTICE_EXPORT=1" in c[:4] and any(x.startswith("GEOPHYS_PRED_OUT=") for x in c[:4]), c[:4]
+    try:
+        build(["--family", "dome", "--config", CFG, "--dataset", "aitodv2", "--mode", "train", "--seed", "0", "--run-dir", "/r", "--lattice-export"])
+    except SystemExit:
+        return
+    raise AssertionError("--lattice-export 在 --mode train 下应被拒绝")
 
 
 if __name__ == "__main__":

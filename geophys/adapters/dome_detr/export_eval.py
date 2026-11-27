@@ -22,6 +22,7 @@ geophys.adapters.dome_detr 时才生效；直接运行 Dome-DETR 的 train.py �
   2. synchronize_between_processes() 先调用原实现，再 all_gather 全部进程的预测，主进程写文件
   3. 只有设置环境变量 GEOPHYS_PRED_OUT=<路径.json> 时才导出；未设置时行为与原版逐字相同
   4. 导出的是 VisDrone 忽略区域过滤**之前**的预测；过滤由 eval/evaluate.py 按同一规则执行（D-VIS-1）
+  5. （H14，2026-11-27）若后处理结果带 lat_base / lat_mass（lattice_export，GEOPHYS_LATTICE_EXPORT=1），边长 < 16 px 的行多两个字段；其余字段不变
 P0 核对：同一权重下，Dome-DETR 打印的 AP 与 eval/evaluate.py 对导出文件算出的 AP 必须一致（DATA_PROTOCOL 第 6 节）。
 """
 from __future__ import annotations
@@ -46,9 +47,17 @@ class _ExportMixin:
                 continue
             boxes = convert_to_xywh(p["boxes"]).tolist()
             scores, labels = p["scores"].tolist(), p["labels"].tolist()
-            rows.extend({"image_id": int(image_id), "category_id": int(labels[k]),
-                         "bbox": [float(v) for v in b], "score": float(scores[k])}
-                        for k, b in enumerate(boxes))
+            new = [{"image_id": int(image_id), "category_id": int(labels[k]),
+                    "bbox": [float(v) for v in b], "score": float(scores[k])}
+                   for k, b in enumerate(boxes)]
+            if "lat_base" in p:   # H14 lattice_export (GEOPHYS_LATTICE_EXPORT=1): only for boxes with sqrt(w*h) < 16 px
+                base, mass = p["lat_base"].tolist(), p["lat_mass"].tolist()
+                for k, r in enumerate(new):
+                    w, h = r["bbox"][2], r["bbox"][3]
+                    if w > 0 and h > 0 and (w * h) ** 0.5 < 16:
+                        r["lat_base"] = [int(v) for v in base[k]]
+                        r["lat_mass"] = [[round(float(v), 5) for v in row] for row in mass[k]]
+            rows.extend(new)
         return rows
 
     def cleanup(self):
