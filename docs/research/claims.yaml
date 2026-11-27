@@ -2629,3 +2629,291 @@ claims:
   value: 0.1625546234554843
   tol: 1.0e-09
   status: neutral
+- id: P2-H14-PROBE-E11-EDGES-AP
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.215528456937034
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-EDGES-VT
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.09975877862757122
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-EDGES-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.21467309169918786
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-EDGES-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09667067789811472
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-EDGES-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.017248295226634576
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-EDGES-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 预测（P1-H2-20261121-223620-s0）边取整（edges）后的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094720-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.0565889254542853
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-AP
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.28592658132296306
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-VT
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12879804468984332
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.28054250117907514
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.13758523866827116
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.026474127557160047
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-EDGES-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测（P2-H13-20261127-035944-s0）边取整（edges）后的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094711-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.06674774645872085
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-AP
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.27981904445318717
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-VT
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13064434816475234
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.27126612199095956
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.0958684316085038
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.004412354592860008
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-SIZE-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只取整宽高（size）后的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094714-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.024037773644298183
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-AP
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.27875891066246666
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-VT
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12335508352221353
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2693400313249575
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.1139189731247493
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.014039310068190935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-CENTRE-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 预测只把左上角移到整数格（centre）后的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-094717-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.042280726856488766
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-ORIG-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 原预测的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.20585300391617609
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-ORIG-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 原预测的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.07139991977537104
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-ORIG-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 原预测的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.001604492579221821
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E11-ORIG-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 11 原预测的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-024423-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.019602232078981256
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-ORIG-TINY
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 原预测的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2736795003402529
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-ORIG-VT-HIT75
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 原预测的 holdout very tiny hit@0.75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: hit_curve.verytiny.3
+  value: 0.09947853991175291
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-ORIG-VT-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 原预测的 holdout very tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: hit_curve.verytiny.5
+  value: 0.002807862013638187
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-PROBE-E19-ORIG-T-HIT90
+  statement: H14 量化探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0；只改 sqrt(wh) < 16 px 的预测框，不训练）：epoch 19 原预测的 holdout tiny hit@0.9（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H13-20261127-040123-s0/metrics.json
+  json_path: hit_curve.tiny.5
+  value: 0.025182429532121905
+  tol: 1.0e-09
+  status: neutral

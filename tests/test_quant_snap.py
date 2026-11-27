@@ -37,6 +37,30 @@ def test_size_keeps_centre_centre_keeps_size():
     np.testing.assert_allclose(c[0], [1, 3, 5.6, 6.4])
 
 
+def test_per_threshold_mean_equals_summarized_ap():
+    from eval.np_cocoeval import COCOEvalNP, params_aitod
+    from experiments.quant.per_thr import ap_per_threshold
+    rng = np.random.default_rng(1)
+    gt = dict(images=[dict(id=i) for i in range(5)], categories=[dict(id=1), dict(id=2)], annotations=[])
+    dets = []
+    for i in range(5):
+        for k in range(6):
+            w = float(rng.uniform(3, 30))
+            x, y = float(rng.uniform(0, 200)), float(rng.uniform(0, 200))
+            c = int(rng.integers(1, 3))
+            gt["annotations"].append(dict(id=len(gt["annotations"]) + 1, image_id=i, category_id=c, bbox=[x, y, w, w], area=w * w, iscrowd=0))
+            dets.append(dict(image_id=i, category_id=c, bbox=[x + rng.normal(0, 1), y + rng.normal(0, 1), w, w], score=float(rng.uniform())))
+    P = params_aitod()
+    E = COCOEvalNP(gt, dets, P).evaluate()
+    acc = E.accumulate()
+    per = ap_per_threshold(acc, P)
+    summ = E.summarize(acc)
+    for lbl, key in [("all", "AP"), ("verytiny", "AP_verytiny"), ("tiny", "AP_tiny"), ("small", "AP_small")]:
+        row = [v for v in per[lbl] if v == v]
+        if row:
+            assert abs(np.mean(row) - summ[key]) < 1e-9, (lbl, np.mean(row), summ[key])
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
