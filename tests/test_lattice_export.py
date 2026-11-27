@@ -73,6 +73,49 @@ def test_postprocessor_attaches_cells_with_env():
     assert LX.STATS["max_abs_mean_minus_box_px"] < 1e-3
 
 
+def test_lattice_nll_and_gradient():
+    from geophys.adapters.dome_detr.lattice_loss import lattice_nll
+    pos = torch.tensor([[[9.6, 10.1, 10.4, 10.7, 11.2]] * 4])        # cells: 10, 10, 10, 11, 11
+    logits = torch.zeros(1, 4, 5, requires_grad=True)
+    g = torch.tensor([[11.0, 10.0, 10.0, 30.0]])                      # last edge: no bin in its cell
+    tot, n, nob = lattice_nll(torch.softmax(logits, -1), pos, g - 1e-9)
+    assert n == 3 and nob == 1
+    expect = -torch.log(torch.tensor(0.4 + 1e-6)) - 2 * torch.log(torch.tensor(0.6 + 1e-6))   # cell 11: 10.7, 11.2; cell 10: 9.6, 10.1, 10.4
+    assert torch.allclose(tot, expect, atol=1e-5)
+    tot.backward()
+    assert logits.grad[0, 0, 3] < 0 and logits.grad[0, 0, 0] > 0      # pushes mass into the label cell (11)
+
+
+def test_criterion_registered_and_configurable():
+    from src.core import YAMLConfig
+    from geophys.adapters.dome_detr.lattice_loss import LatticeDomeCriterion
+    cfg_path = os.path.join(ROOT, "third_party", "Dome-DETR", "configs", "dome", "Dome-S-AITOD.yml")
+    c0 = YAMLConfig(cfg_path).criterion
+    assert isinstance(c0, LatticeDomeCriterion) and c0.lattice_weight == 0.0
+    c1 = YAMLConfig(cfg_path, DomeCriterion={"lattice_weight": 1.5, "lattice_max_side": 12}).criterion
+    assert c1.lattice_weight == 1.5 and c1.lattice_max_side == 12.0
+    assert c1.weight_dict == c0.weight_dict and c1.losses == c0.losses and c1.reg_max == c0.reg_max
+
+
+def test_loss_lattice_on_matched_small_targets():
+    from geophys.adapters.dome_detr.lattice_loss import LatticeDomeCriterion
+    R = 32
+    crit = LatticeDomeCriterion(matcher=None, weight_dict={}, losses=[], reg_max=R, lattice_weight=1.0)
+    torch.manual_seed(3)
+    Q = 4
+    refs = torch.tensor([[[0.5, 0.5, 8 / 800, 8 / 800]] * Q])          # 8 px reference boxes at the image centre
+    out = dict(pred_corners=torch.randn(1, Q, 4 * (R + 1), requires_grad=True), ref_points=refs,
+               up=torch.tensor([0.5]), reg_scale=torch.tensor([4.0]))
+    tgt = [dict(boxes=torch.tensor([[0.5, 0.5, 7 / 800, 9 / 800], [0.2, 0.2, 40 / 800, 40 / 800]]),
+                orig_size=torch.tensor([800, 800]))]
+    idx = [(torch.tensor([0, 1]), torch.tensor([0, 1]))]
+    l = crit.loss_lattice(out, tgt, idx)                               # only the 7x9 px target counts (40 px > 16)
+    assert l.item() > 0
+    l.backward()
+    g = out["pred_corners"].grad.reshape(1, Q, 4, R + 1)
+    assert g[0, 0].abs().sum() > 0 and g[0, 1].abs().sum() == 0 and g[0, 2:].abs().sum() == 0
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

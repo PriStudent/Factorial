@@ -151,6 +151,61 @@ repos:
         action: extend
         phase: P2
         use: 物理辅助损失通过子类加入
+      - id: dome.criterion.init
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "    def __init__("
+        line: 34
+        action: extend
+        phase: P2
+        use: H14：lattice_loss 子类重复其签名（schema 由签名生成）并加 lattice_weight、lattice_max_side
+      - id: dome.criterion.src_perm
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "def _get_src_permutation_idx(self, indices):"
+        line: 295
+        action: read
+        phase: P2
+        use: H14：匹配查询的下标
+      - id: dome.criterion.forward
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "def forward(self, outputs, targets, **kwargs):"
+        line: 346
+        action: extend
+        phase: P2
+        use: H14：子类先调用原 forward，再加 loss_lattice
+      - id: dome.criterion.matcher_call
+        file: src/zoo/dome/dome_criterion.py
+        anchor: "indices = self.matcher(outputs_without_aux, targets)[\"indices\"]"
+        line: 357
+        action: read
+        phase: P2
+        use: H14：最后一层的匈牙利匹配（子类以同样方式重算）
+      - id: dome.core.extract_schema
+        file: src/core/workspace.py
+        anchor: "def extract_schema(module: type):"
+        line: 57
+        action: read
+        phase: P2
+        use: H14：配置 schema 来自 __init__ 的 getfullargspec，故子类不得用 *args/**kwargs
+      - id: dome.decoder.train_corners
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "\"pred_corners\": out_corners[-1],"
+        line: 1021
+        action: read
+        phase: P2
+        use: H14：训练输出含最后一层 pred_corners（已去掉去噪部分）
+      - id: dome.decoder.train_up
+        file: src/zoo/dome/dome_decoder.py
+        anchor: "\"up\": self.up,"
+        line: 1023
+        action: read
+        phase: P2
+        use: H14：训练输出含 up、reg_scale
+      - id: dome.box.cxcywh_to_xyxy
+        file: src/zoo/dome/box_ops.py
+        anchor: "def box_cxcywh_to_xyxy"
+        action: read
+        phase: P2
+        use: H14：gt 框格式转换
       - id: dome.criterion.loss_boxes
         file: src/zoo/dome/dome_criterion.py
         anchor: "def loss_boxes("
