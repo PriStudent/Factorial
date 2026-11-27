@@ -106,6 +106,8 @@ class LatticePostProcessor(_PostBase):
             box = r["boxes"]  # xyxy pixels
             STATS["max_abs_mean_minus_box_px"] = max(STATS["max_abs_mean_minus_box_px"], float((mean[b, qb] - box).abs().max()))
             STATS["n_images"] += 1
+            if STATS["n_images"] % 100 == 0:
+                print(f"[geophys] lattice_export {STATS}", flush=True)
         _LAST.clear()
         return res
 
