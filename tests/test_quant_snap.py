@@ -97,6 +97,28 @@ def test_oracle_choose_never_worse_and_exact_when_possible():
     assert (after >= before - 1e-12).all()
 
 
+def test_lattice_targets_and_apply():
+    from experiments.quant.lattice import apply_classes, lattice_targets
+    p = np.array([[10.3, 20.6, 5.4, 6.1]])          # xyxy 10.3, 20.6, 15.7, 26.7
+    g = np.array([[10, 21, 6, 5]], float)           # xyxy 10, 21, 16, 26
+    k = lattice_targets(p, g)
+    assert k.tolist() == [[0, 1, 1, 0]]
+    np.testing.assert_allclose(apply_classes(p, k), g)
+    # gt more than one pixel away -> nearest of floor / ceil / keep, here the continuous value (keep = 2) is not nearest
+    g2 = np.array([[7, 20, 9, 7]], float)
+    k2 = lattice_targets(p, g2)
+    assert k2[0, 0] == 0  # floor(10.3)=10 is nearer to 7 than 10.3 is
+    np.testing.assert_allclose(apply_classes(p, np.full((1, 4), 2)), p)
+
+
+def test_lattice_model_starts_uniform():
+    import torch
+    from experiments.quant.lattice import make_model
+    m = make_model("box", 2, 8).eval()
+    out = m(torch.zeros(3, 3, 64, 64), torch.zeros(3, 3), torch.zeros(3, dtype=torch.long))
+    assert out.shape == (3, 12) and torch.all(out == 0)
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
