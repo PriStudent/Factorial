@@ -2917,3 +2917,408 @@ claims:
   value: 0.025182429532121905
   tol: 1.0e-09
   status: neutral
+- id: P2-H14-DEC-SEL0P15-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.15 px 才取整）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100043-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.28246334255197003
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P15-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.15 px 才取整）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100043-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1332229149010989
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P15-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.15 px 才取整）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100043-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24422910327248754
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P15-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.15 px 才取整）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100043-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.27533762572559445
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P15-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.15 px 才取整）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100043-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3409676561792889
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P25-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.25 px 才取整）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100045-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.28320258249561986
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P25-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.25 px 才取整）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100045-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13478455172113027
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P25-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.25 px 才取整）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100045-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24286100501855767
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P25-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.25 px 才取整）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100045-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.27642017956597564
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P25-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.25 px 才取整）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100045-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3423237717383682
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P35-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.35 px 才取整）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100048-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2856401006780276
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P35-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.35 px 才取整）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100048-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1326733049585501
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P35-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.35 px 才取整）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100048-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24609411317822727
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P35-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.35 px 才取整）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100048-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.281057237067289
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-SEL0P35-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：选择性取整（边距整数 ≤ 0.35 px 才取整）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100048-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.342472167396196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P3-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.3 px，32 次蒙特卡洛，全局同一 σ）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100139-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2830733272731499
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P3-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.3 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100139-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12738998630288778
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P3-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.3 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100139-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24121002728775112
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P3-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.3 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100139-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2771246997810889
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P3-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.3 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100139-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.34221836889693796
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P5-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100447-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2846498122829734
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P5-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100447-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13577610454587918
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P5-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100447-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24382217700202052
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P5-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100447-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2788615348617547
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P5-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100447-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3405739335662894
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P75-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.75 px，32 次蒙特卡洛，全局同一 σ）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100450-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2831376159478536
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P75-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.75 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100450-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13577109095696166
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P75-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.75 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100450-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24908064547814332
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P75-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.75 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100450-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2781427620676625
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES0P75-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 0.75 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100450-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3394346121354168
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P0-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.0 px，32 次蒙特卡洛，全局同一 σ）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100453-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.28296788703046727
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P0-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.0 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100453-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.13240253106622532
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P0-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.0 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100453-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.24915653602612983
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P0-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.0 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100453-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.27905027539557914
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P0-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.0 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100453-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3357327389991811
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P5-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100456-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.27871014905003233
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P5-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100456-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1244077883479208
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P5-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100456-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2414795036283424
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P5-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100456-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2728139603928684
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-BAYES1P5-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：期望命中最大化解码（取整高斯标注模型 σ = 1.5 px，32 次蒙特卡洛，全局同一 σ）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100456-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3349487976637644
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-AP
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：**用 gt 的上限诊断**（不是方法结果）：对每个与同类 gt 的 IoU ≥ 0.1 的 < 16 px 预测，每条边在 floor / ceil / 原连续值中按 gt 选最优（每边移动 < 1 px，P2-H14-20261127-100744-s0）后的 holdout 总 AP（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100801-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.36448645379562356
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-VT
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：**用 gt 的上限诊断**（不是方法结果）：对每个与同类 gt 的 IoU ≥ 0.1 的 < 16 px 预测，每条边在 floor / ceil / 原连续值中按 gt 选最优（每边移动 < 1 px，P2-H14-20261127-100744-s0）后的 holdout AP_verytiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100801-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.267152458463673
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-AP75
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：**用 gt 的上限诊断**（不是方法结果）：对每个与同类 gt 的 IoU ≥ 0.1 的 < 16 px 预测，每条边在 floor / ceil / 原连续值中按 gt 选最优（每边移动 < 1 px，P2-H14-20261127-100744-s0）后的 holdout AP75（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100801-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.40096703534439454
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-TINY
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：**用 gt 的上限诊断**（不是方法结果）：对每个与同类 gt 的 IoU ≥ 0.1 的 < 16 px 预测，每条边在 floor / ceil / 原连续值中按 gt 选最优（每边移动 < 1 px，P2-H14-20261127-100744-s0）后的 holdout AP_tiny（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100801-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.40058120169294503
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14-DEC-ORACLE-SMALL
+  statement: H14 解码探针（探索，非预登记；AI-TOD-v2 holdout 701 张；Dome-S 短配方种子 0，H13 先导 epoch 19 的预测 P2-H13-20261127-035944-s0；只改 < 16 px 的框，不训练）：**用 gt 的上限诊断**（不是方法结果）：对每个与同类 gt 的 IoU ≥ 0.1 的 < 16 px 预测，每条边在 floor / ceil / 原连续值中按 gt 选最优（每边移动 < 1 px，P2-H14-20261127-100744-s0）后的 holdout AP_small（eval/ np 后端，单次，无区间）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261127-100801-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3689988773417363
+  tol: 1.0e-09
+  status: neutral
