@@ -3997,3 +3997,2163 @@ claims:
   value: 0.4210456128188612
   tol: 1.0e-09
   status: neutral
+- id: P2-H14A-OURS-S0-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152940-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.18003696460683197
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152940-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.12571634331870518
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152940-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07294754540892907
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152940-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18429331651752046
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152940-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.22036012763587526
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-145708-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.28000788994400727
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-145708-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5291051779339786
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-145708-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.539581263263779
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-145708-s0/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.2416461193096088
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152047-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.27603434534866206
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.06899965914055914
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.0661770280051408
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.07219831104239316
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.11386493572527856
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.10844975018065983
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.12040468613398259
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.08233955689498186
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.07519780843262765
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.0936403093758644
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.09563059070507712
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09253409618806796
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.09957427660536912
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.017461122237337118
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.014584205535910865
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-192416-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.02138812051731309
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 1.7108077187022452e-05
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.000868341503684137
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.0010301265351106638
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.001622942211083389
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.0009453315055051294
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.004090309565608485
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0013164657575314986
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.004691827851574872
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.004819445779081578
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 4.010973971396714e-05
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: -0.0011782096799587422
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.001442838757065515
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.007261498110752079
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.009002396739743698
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S0-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 0（P0-H0-20261119-214639-s0 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-181058-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.005589649342619932
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-160933-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.17972755031366383
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-160933-s1/metrics.json
+  json_path: metrics.AP75
+  value: 0.12619949712877113
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-160933-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07716117616217659
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-160933-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18588286354551486
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-160933-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.21525291173391678
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150152-s1/metrics.json
+  json_path: mean_top_mass
+  value: 0.2808470849217987
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150152-s1/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5303538576410004
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150152-s1/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5399342626875322
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150152-s1/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.2384139911169955
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152219-s1/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.27565809536684516
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.0678576297485482
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.06544452497723684
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.07119649823265067
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.11209769043149159
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.10641942880982488
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.11884532482138964
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0853173410336019
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.0752038662849898
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.10084547472476481
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.09545980080881972
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09246060421702706
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.09988119869808715
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.01616285855269825
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.014029168336327159
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-231014-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.018185974499343904
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP.delta
+  value: -0.0002319142712108868
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.0011467674600336639
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.0006867511978298712
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.0018674838036019104
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.0005185646326712728
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.003875675986080251
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0014896441952775008
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.004937218176567662
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.009443753524625469
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.00033900421715171714
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: -0.0012583666860714882
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.0017003181214015537
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.006752215514782001
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.00896838164339435
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S1-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 1（P0-H0-20261121-000405-s1 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-215817-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.004975886768295513
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-165006-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.17718836756860326
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-165006-s2/metrics.json
+  json_path: metrics.AP75
+  value: 0.1239154831873005
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-165006-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.08183369913750206
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-165006-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18276181191067756
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-165006-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.21734356817828074
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150607-s2/metrics.json
+  json_path: mean_top_mass
+  value: 0.28162071540529715
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150607-s2/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5287830518056733
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150607-s2/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5397553727090066
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-150607-s2/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.23342577525154135
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152345-s2/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.27641953244086653
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.0672193653001597
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.06469311675467077
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.07035654813463195
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.10904073010254872
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.10456441929106472
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.11445855224634179
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.08413766881719213
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.0755868757835647
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.09794694005312063
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.09329470659217237
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09068713485841101
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.09715072473097017
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.01612906938532324
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.014506676411546356
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-030055-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.018219130888436245
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP.delta
+  value: -0.0005668259489518546
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.001481471056065644
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.00043509164660358933
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.000682613219257111
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: -0.0018075575305280596
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.003095152576814738
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.003730100756877297
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.0025825792296403686
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.014244794802249548
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: -0.0008546883689281859
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: -0.002274892445700159
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.0004955733972822838
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.0058136272698542935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.007037295712936133
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-OURS-S2-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：本项目短配方 Dome-S 种子 2（P0-H0-20261121-094401-s2 best_stg2.pth，受控协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-015141-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.0048996535429470175
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-172953-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3231477931324629
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-172953-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2735790414185379
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-172953-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.18060640594329383
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-172953-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.325302085751293
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-172953-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3771397142952176
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151006-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.44494259858965857
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151006-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5648741517727262
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151006-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5701043951867607
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151006-s0/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.14265813262880342
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152512-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.33557448725504413
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.10185264170264086
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.09786019842861372
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.10689179921294191
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.15308314700812092
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.14468302470584993
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.16356524298863126
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.15580551867602294
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.13914148698561188
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.17428463471947805
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.14930312059095424
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.142263861702164
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.15680222286363613
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.02818170955599647
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.024079978104982577
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-064538-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.033500038952711426
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.0031826607276685404
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.0019563264432781143
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.004341260977369961
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.0055829159017023455
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.002759429125689715
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.008753816165867831
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.006347236532198014
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 4.375088302322335e-05
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.013850328765111835
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.004269285363160069
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.0023324110614719173
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.00658984693558807
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.004624966540807907
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.007819573439619473
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMES-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-S 权重（work/ckpt/aitod-s-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-053926-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.00032477489824330727
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-180915-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.34479945724730876
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-180915-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.2986640011266793
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-180915-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.20980954849385988
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-180915-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.3485700349536209
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-180915-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3853590726004982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151400-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.4711884651778262
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151400-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5750836541711876
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151400-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5798642542529743
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151400-s0/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.12855079197679586
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152641-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.35110680796521504
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.10337429882369426
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.09931501950110139
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.10891535066987387
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.15009640079935882
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.1412453414457682
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.1611254663130546
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.16205711788590849
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.14447239136364695
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.1817731363132615
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.14884312007556882
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.14197932311337388
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.1567143860712473
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.024938051856971122
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.02048057012037565
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-103223-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.03201011019170254
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.005089084054030801
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.003669439198526006
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.006317841037857235
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.004784029284663982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.0019893249617979267
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.007672040836098089
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.0182955610931734
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.009767535058264342
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.03100479667348631
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.006299458909431788
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.004309098536505507
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.008502968929597579
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.004089218879954615
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.006796868330557408
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEM-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-M 权重（work/ckpt/aitod-m-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-092824-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.0020332898834730666
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DECODE-AP
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-184736-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.35149629706793734
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DECODE-AP75
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-184736-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.3083887973725165
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DECODE-VT
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-184736-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.2054760872584343
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DECODE-T
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-184736-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.3591905698086577
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DECODE-S
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） --lattice-export 推理后用 experiments/quant/lattice_decode（tau=0，不用 gt）把 <16 px 预测框每边解码为检测器自身最大概率整数单元格，eval.evaluate 的 AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-184736-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3909509856259933
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DIAG-TOPMASS
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） test 预测中 <16 px 框各边最大概率整数单元格的平均质量（lattice_decode mean_top_mass）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151737-s0/metrics.json
+  json_path: mean_top_mass
+  value: 0.4830137296115026
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DIAG-ACC-CELL
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格等于整数标注的比例（lattice_decode accuracy.acc_cell）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151737-s0/metrics.json
+  json_path: accuracy.acc_cell
+  value: 0.5802378061006382
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DIAG-ACC-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） 与 gt 匹配的边中，round(连续均值) 等于整数标注的比例（lattice_decode accuracy.acc_round）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151737-s0/metrics.json
+  json_path: accuracy.acc_round
+  value: 0.5836804333927281
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DIAG-CELL-NE-ROUND
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） 与 gt 匹配的边中，argmax 单元格与 round(均值) 不同的比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-151737-s0/metrics.json
+  json_path: accuracy.frac_cell_differs_from_round
+  value: 0.12032549851891364
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-DIAG-WITHIN-HALF
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） 匹配边中预测边与整数标注距离 ≤ 0.5 px 的比例（experiments/quant/rounding_acc all.frac_edges_within_half）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261128-152812-s0/metrics.json
+  json_path: all.frac_edges_within_half
+  value: 0.3561582381729201
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.10419736622492265
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.10021635038561735
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.10995428828654258
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.14848952784750136
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.14034585852615866
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.15982816270548375
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.16683032166811465
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.14472881180217034
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.1897257014886545
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.15196474211217492
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.14528686647998293
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.15944044339521815
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.027271921798563525
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.02223335218021923
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-ORACLE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）ORACLE-PE（gt per-edge floor/ceil/keep，A1 oracle.json）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261129-142306-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.0333206998098156
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.004500919032735251
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.0034247858774563685
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.005473893329007688
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP75-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.004828706482583156
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP75-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.0017321465099021092
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-AP75-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP75 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.007742694123575118
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-VT-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.005915181577405698
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-VT-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: -0.0019688451631464684
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-VT-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_verytiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.014690353042870426
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-T-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.0049848272333429255
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-T-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.003512642674560418
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-T-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_tiny 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.006596209472544134
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-S-DELTA
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: -0.0028227053943044034
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-S-CILO
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 下界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: -0.005469892252455595
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-DOMEL-CI-DECODE-S-CIHI
+  statement: H14-A（预登记 docs/phases/P2_H14A_quantization_ceiling.md，分析，不是方法）AI-TOD-v2 test：公开 Dome-L 权重（work/ckpt/aitod-l-best.pth，官方协议） eval.compare 按图像配对 bootstrap（n_boot=500，seed 0）DECODE（lattice_decode tau=0 盲解码）− CEIL（原始连续预测） 的 AP_small 差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-134652-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: -0.0007259921290542582
+  tol: 1.0e-09
+  status: neutral
