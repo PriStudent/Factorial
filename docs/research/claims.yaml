@@ -6499,3 +6499,273 @@ claims:
   value: 0.23770594356998784
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-B3-HO-HEAD-S0-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） 种子 0 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205841-s0/metrics.json
+  json_path: acc_a
+  value: 0.5351416908241141
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S0-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 0 准确率（合并计数），与 head（原图像素窗口） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205841-s0/metrics.json
+  json_path: acc_b
+  value: 0.5346684020588062
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S0-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） − box 准确率差，种子 0（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205841-s0/metrics.json
+  json_path: comparison.delta
+  value: -0.0010747682982192417
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S0-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205841-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.004849762499556896
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S0-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205841-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.002670493655698289
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S0-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 种子 0 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205845-s0/metrics.json
+  json_path: acc_a
+  value: 0.5381293261551204
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S0-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 0 准确率（合并计数），与 feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205845-s0/metrics.json
+  json_path: acc_b
+  value: 0.5346684020588062
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S0-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） − box 准确率差，种子 0（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205845-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.009810862424473087
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S0-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205845-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.009489584456668308
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S0-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205845-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.03027392232698888
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S1-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） 种子 1 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205849-s1/metrics.json
+  json_path: acc_a
+  value: 0.5342838549369935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S1-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 1 准确率（合并计数），与 head（原图像素窗口） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205849-s1/metrics.json
+  json_path: acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S1-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） − box 准确率差，种子 1（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205849-s1/metrics.json
+  json_path: comparison.delta
+  value: -0.0019962381917699593
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S1-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205849-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.006448945833838627
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S1-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205849-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.002213420303883606
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S1-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 种子 1 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205852-s1/metrics.json
+  json_path: acc_a
+  value: 0.5358220434242442
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S1-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 1 准确率（合并计数），与 feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205852-s1/metrics.json
+  json_path: acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S1-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） − box 准确率差，种子 1（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205852-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0028929952709936977
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S1-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205852-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.012103904794684628
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S1-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205852-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.021572826065592802
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S2-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） 种子 2 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205856-s2/metrics.json
+  json_path: acc_a
+  value: 0.5349642075371236
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S2-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 2 准确率（合并计数），与 head（原图像素窗口） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205856-s2/metrics.json
+  json_path: acc_b
+  value: 0.5343725965804886
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S2-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。head（原图像素窗口） − box 准确率差，种子 2（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205856-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0020987506547533144
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S2-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205856-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.003436175789029881
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-HEAD-S2-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205856-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.008675748193643357
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S2-ACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 种子 2 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205859-s2/metrics.json
+  json_path: acc_a
+  value: 0.537360231911495
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S2-BOXACC
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。对照 box（无图像）种子 2 准确率（合并计数），与 feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） 同一边集
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205859-s2/metrics.json
+  json_path: acc_b
+  value: 0.5343725965804886
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S2-DELTA
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。feat（冻结 Dome-S 种子 0 骨干 4 层特征窗口，含 stride-4） − box 准确率差，种子 2（按图像差的均值，预登记估计量；与合并计数之差可不同）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205859-s2/metrics.json
+  json_path: comparison.delta
+  value: -0.004715627578763752
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S2-CILO
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）；预登记判据：下界 > 0 才算信号可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205859-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.02379526820042265
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-HO-FEAT-S2-CIHI
+  statement: H14-B 真实数据 B3 holdout（docs/phases/P2_H14B_resolution_signal.md section 3.2，预登记；AI-TOD-v2，训练 train_sub 种子 0 样本 P2-H12-20261123-162102-s0，评估 holdout 样本 P2-H14-20261127-101235-s0，只计 gt sqrt(w*h)<16 px 且 |p-g|<1 的边，共 33806 条；RefineNet 8 epoch，lr 1e-3）。同上差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-205859-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.013511826537378709
+  tol: 1.0e-09
+  status: neutral
