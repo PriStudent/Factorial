@@ -1,0 +1,235 @@
+"""H14-B classifier trainer (docs/phases/P2_H14B_resolution_signal.md section 2).
+
+Trains the per-edge floor/ceil/keep classifier on either synthetic (B1, B2) or real AI-TOD-v2 (B3), with the |p-g|<1 filter on the target (out-of-range edges set to ignore_index=-100 and excluded from loss AND from reported accuracy). Reuses experiments.quant.lattice internals (Refiner, scalars, group_by_image, loader) and only overrides the data source and the target masking. arm=head uses raw pixels, arm=box uses no-image control, arm=feat uses a frozen backbone's stride-4 features (the finest level in experiments.h12.model.BACKBONE_STRIDES).
+
+  python -m experiments.quant.h14b_train --arm head --dataset-kind synthetic \\
+      --img-dir <dir> --ann-json <dir>/annotations.json --samples <dir>/samples.npz \\
+      --val-samples <dir>/samples.npz --val-ann-json <dir>/annotations.json --val-img-dir <dir> \\
+      --epochs 8 --lr 1e-3 --c 2 --seed 0 --out {out}
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from experiments.h12 import data as D  # noqa: E402
+from experiments.h12 import geometry as G  # noqa: E402
+from experiments.h12.model import HIDDEN, Refiner, n_params  # noqa: E402
+from experiments.h12.refine import WEIGHT_DECAY, Prep, _autocast  # noqa: E402
+from experiments.quant.h14b_step0 import lattice_targets_mask  # noqa: E402
+
+
+IGNORE_IDX = -100
+
+
+def sha256(path):
+    if path is None or not os.path.exists(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def masked_targets(samples):
+    """(N, 4) int64 targets in {0, 1, 2}, with out-of-range edges set to IGNORE_IDX."""
+    cls, inr = lattice_targets_mask(samples["pbox"], samples["gbox"])
+    t = cls.astype(np.int64, copy=True)
+    t[~inr] = IGNORE_IDX
+    return t, inr
+
+
+def make_model(arm, c, n_cls):
+    m = Refiner(arm, c, n_cls)
+    m.net.mlp[-1] = nn.Linear(HIDDEN, 12)
+    nn.init.zeros_(m.net.mlp[-1].weight)
+    nn.init.zeros_(m.net.mlp[-1].bias)
+    return m
+
+
+def load_backbone(ckpt_path, device):
+    """Frozen Dome backbone that outputs 4 feature maps; stride-4 is index 0."""
+    from experiments.h12 import dome_backbone as DB
+    return DB.load_backbone(ckpt_path, device)
+
+
+def _batches_over(samples, paths, model, device, batch_images, rng, amp, workers, train, backbone=None):
+    """Mirrors experiments.quant.lattice._batches_over, with optional backbone forward for arm=feat."""
+    ids, offs = D.group_by_image(samples["image_id"])
+    order = D.epoch_batches(len(ids), batch_images, rng) if train else \
+        [list(range(i, min(i + batch_images, len(ids)))) for i in range(0, len(ids), batch_images)]
+    scal = torch.as_tensor(G.scalars(samples["pbox"], samples["score"]))
+    cls = torch.as_tensor(samples["category_id"], dtype=torch.long).clamp(min=0, max=model.n_cls - 1)
+    for idx, imgs in D.loader(paths, order, D.MODE[model.arm], workers):
+        sel = np.concatenate([np.arange(*offs[i]) for i in idx])
+        with _autocast(device, amp):
+            prep = Prep(model, imgs, backbone, device, [0.0])
+            win = torch.cat([prep.windows(b, samples["pbox"][offs[i][0]:offs[i][1]]) for b, i in enumerate(idx)])
+            out = model(win, scal[sel].to(device), cls[sel].to(device))
+        yield sel, out.float().reshape(-1, 4, 3)
+
+
+def train_epochs(model, samples, paths, *, lr, epochs, batch_images, seed, device, workers, amp, backbone, log):
+    tgt_np, _ = masked_targets(samples)
+    tgt = torch.as_tensor(tgt_np)
+    model.to(device).train()
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=WEIGHT_DECAY)
+    n_img = len(D.group_by_image(samples["image_id"])[0])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs * max(1, math.ceil(n_img / batch_images)))
+    scaler = torch.amp.GradScaler("cuda", enabled=amp and device.type == "cuda")
+    rng = np.random.default_rng(seed)
+    hist, t0 = [], time.perf_counter()
+    for ep in range(epochs):
+        tot, n = 0.0, 0
+        for sel, logits in _batches_over(samples, paths, model, device, batch_images, rng, amp, workers, True, backbone=backbone):
+            t = tgt[sel].to(device).reshape(-1)
+            loss = F.cross_entropy(logits.reshape(-1, 3), t, ignore_index=IGNORE_IDX)
+            opt.zero_grad(set_to_none=True)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+            sched.step()
+            tot += float(loss.detach()) * len(sel)
+            n += len(sel)
+        hist.append(tot / max(n, 1))
+        log(f"epoch {ep}: ce {hist[-1]:.5f} ({time.perf_counter() - t0:.0f} s)")
+    return dict(ce_per_epoch=hist, t_train_s=time.perf_counter() - t0)
+
+
+@torch.no_grad()
+def predict(model, samples, paths, *, device, batch_images, amp, workers, backbone):
+    model.to(device).eval()
+    k = np.zeros((len(samples["image_id"]), 4), np.int64)
+    for sel, logits in _batches_over(samples, paths, model, device, batch_images, None, amp, workers, False, backbone=backbone):
+        k[sel] = logits.argmax(-1).cpu().numpy()
+    return k
+
+
+def acc_in_range(k_pred, samples):
+    """Accuracy on in-range edges only. Also per-edge."""
+    t, inr = masked_targets(samples)
+    hit = (k_pred == t) & inr & (t != IGNORE_IDX)
+    per = []
+    for e in range(4):
+        n = int(inr[:, e].sum())
+        c = int(hit[:, e].sum())
+        per.append(dict(n=n, acc=float(c / n) if n else 0.0))
+    nt = int(inr.sum())
+    ct = int(hit.sum())
+    return dict(all=float(ct / nt) if nt else 0.0, per_edge=per, n_total=nt, n_correct=ct)
+
+
+def paired_delta_ci(k_a, k_b, samples, n_boot=500, seed=0):
+    """Paired bootstrap on per-sample accuracies (image-grouped): delta (arm A - arm B) + 95% CI, on in-range edges."""
+    t, inr = masked_targets(samples)
+    hit_a = ((k_a == t) & inr).astype(np.int64)
+    hit_b = ((k_b == t) & inr).astype(np.int64)
+    inr_i = inr.astype(np.int64)
+    img = samples["image_id"]
+    _, offs = D.group_by_image(img)
+    per_img = np.empty(len(offs), np.float64)
+    for i, (a, z) in enumerate(offs):
+        n = inr_i[a:z].sum()
+        if n == 0:
+            per_img[i] = np.nan
+            continue
+        per_img[i] = (hit_a[a:z].sum() - hit_b[a:z].sum()) / n
+    valid = ~np.isnan(per_img)
+    pv = per_img[valid]
+    rng = np.random.default_rng(seed)
+    bo = rng.integers(0, len(pv), size=(n_boot, len(pv)))
+    stats = pv[bo].mean(axis=1)
+    return dict(delta=float(pv.mean()), ci95=[float(np.percentile(stats, 2.5)), float(np.percentile(stats, 97.5))],
+                ci_excludes_0=bool((np.percentile(stats, 2.5) > 0) or (np.percentile(stats, 97.5) < 0)),
+                n_images=int(valid.sum()), n_boot=int(n_boot))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", required=True, choices=("head", "box", "feat"))
+    ap.add_argument("--dataset-kind", required=True, choices=("synthetic", "real"))
+    ap.add_argument("--img-dir", required=True)
+    ap.add_argument("--ann-json", required=True)
+    ap.add_argument("--samples", required=True)
+    ap.add_argument("--val-img-dir", required=True)
+    ap.add_argument("--val-ann-json", required=True)
+    ap.add_argument("--val-samples", required=True)
+    ap.add_argument("--backbone-ckpt", default=None, help="feat arm only (frozen Dome backbone)")
+    ap.add_argument("--n-cls", type=int, default=8, help="number of classes used by the class embedding (real: 8 for AI-TOD-v2, synthetic: 1)")
+    ap.add_argument("--c", type=float, default=2.0)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--epochs", type=int, default=8)
+    ap.add_argument("--batch-images", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--no-amp", action="store_true")
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    device = torch.device(a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu"))
+    out_dir = os.path.dirname(os.path.abspath(a.out))
+    torch.backends.cudnn.benchmark = False
+    torch.manual_seed(a.seed)
+
+    train_s = D.load_samples(a.samples)
+    val_s = D.load_samples(a.val_samples)
+    train_ann = json.load(open(a.ann_json, encoding="utf-8"))
+    val_ann = json.load(open(a.val_ann_json, encoding="utf-8"))
+    train_fn = D.file_names(train_ann)
+    val_fn = D.file_names(val_ann)
+    train_ids, _ = D.group_by_image(train_s["image_id"])
+    val_ids, _ = D.group_by_image(val_s["image_id"])
+    train_paths = [os.path.join(a.img_dir, train_fn[int(i)]) for i in train_ids]
+    val_paths = [os.path.join(a.val_img_dir, val_fn[int(i)]) for i in val_ids]
+
+    model = make_model(a.arm, a.c, a.n_cls)
+    backbone = None
+    if a.arm == "feat":
+        if not a.backbone_ckpt:
+            sys.exit("feat arm needs --backbone-ckpt")
+        backbone = load_backbone(a.backbone_ckpt, device)
+    amp = not a.no_amp
+
+    res = dict(
+        arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
+        n_cls=a.n_cls, n_params_trainable=n_params(model),
+        samples=a.samples, samples_sha256=sha256(a.samples),
+        val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
+        ann_json=a.ann_json, val_ann_json=a.val_ann_json,
+        img_dir=a.img_dir, val_img_dir=a.val_img_dir,
+        n_train=int(len(train_s["image_id"])), n_val=int(len(val_s["image_id"])),
+        n_train_inrange_edges=int(masked_targets(train_s)[1].sum()),
+        n_val_inrange_edges=int(masked_targets(val_s)[1].sum()),
+    )
+    log = lambda m: print(m, flush=True)   # noqa: E731
+    res.update(train_epochs(model, train_s, train_paths, lr=a.lr, epochs=a.epochs, batch_images=a.batch_images,
+                            seed=a.seed, device=device, workers=a.workers, amp=amp, backbone=backbone, log=log))
+
+    k_val = predict(model, val_s, val_paths, device=device, batch_images=a.batch_images, amp=amp, workers=a.workers, backbone=backbone)
+    res["accuracy_val"] = acc_in_range(k_val, val_s)
+    res["pred_classes_val_sha256"] = hashlib.sha256(k_val.tobytes()).hexdigest()
+    np.save(os.path.join(out_dir, "pred_classes_val.npy"), k_val)
+    log("val: " + json.dumps(res["accuracy_val"]))
+
+    wpath = os.path.join(out_dir, "classifier.pt")
+    torch.save(dict(state_dict=model.state_dict(), arm=a.arm, c=a.c, n_cls=a.n_cls), wpath)
+    res["weights_sha256"] = sha256(wpath)
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
