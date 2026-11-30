@@ -6,7 +6,7 @@
 import argparse, hashlib, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from experiments.quant.h14b_train import paired_delta_ci
+from experiments.quant.h14b_train import masked_targets, paired_delta_ci
 from experiments.h12 import data as D
 
 
@@ -27,15 +27,26 @@ def main(argv=None):
     ap.add_argument("--name-b", default="B")
     ap.add_argument("--n-boot", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--max-side", type=float, default=None,
+                    help="keep only samples whose gt sqrt(w*h) < this (prereg: 16 px); None = all")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     k_a = np.load(a.pred_a); k_b = np.load(a.pred_b)
     val = D.load_samples(a.val_samples)
+    n_all = len(val["image_id"])
+    if a.max_side is not None:
+        keep = np.sqrt(val["gbox"][:, 2] * val["gbox"][:, 3]) < a.max_side
+        val = {k: v[keep] for k, v in val.items()}
+        k_a, k_b = k_a[keep], k_b[keep]
     r = paired_delta_ci(k_a, k_b, val, n_boot=a.n_boot, seed=a.seed)
+    t, inr = masked_targets(val)
+    acc = lambda k: float(((k == t) & inr).sum() / max(inr.sum(), 1))
     out = dict(
         pred_a=a.pred_a, pred_b=a.pred_b, pred_a_sha256=sha256(a.pred_a), pred_b_sha256=sha256(a.pred_b),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         name_a=a.name_a, name_b=a.name_b, n_boot=a.n_boot, seed=a.seed,
+        max_side=a.max_side, n_samples_all=int(n_all), n_samples_kept=int(len(val["image_id"])),
+        n_inrange_edges=int(inr.sum()), acc_a=acc(k_a), acc_b=acc(k_b),
         comparison=dict(delta=r["delta"], ci95=r["ci95"], ci_excludes_0=r["ci_excludes_0"],
                         n_images=r["n_images"]),
     )
