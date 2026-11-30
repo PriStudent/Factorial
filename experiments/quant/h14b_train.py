@@ -51,6 +51,17 @@ def masked_targets(samples):
     return t, inr
 
 
+def perturb_center(samples, sigma, seed):
+    """H14-B addendum section 10 (real-image positive control): shift every predicted box by a known random centre offset
+    (dx, dy) ~ N(0, sigma) px, size unchanged, so the no-image arm cannot see the shift. Returns a new samples dict."""
+    if sigma <= 0:
+        return samples
+    rng = np.random.default_rng(seed)
+    p = samples["pbox"].copy()
+    p[:, :2] += rng.normal(0.0, sigma, (len(p), 2))
+    return dict(samples, pbox=p)
+
+
 def make_model(arm, c, n_cls):
     m = Refiner(arm, c, n_cls)
     m.net.mlp[-1] = nn.Linear(HIDDEN, 12)
@@ -175,6 +186,9 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--no-amp", action="store_true")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--perturb-center", type=float, default=0.0,
+                    help="addendum section 10: N(0, sigma) px centre shift of every predicted box (train and val); 0 = off")
+    ap.add_argument("--perturb-seed", type=int, default=100, help="train uses this seed, val uses this seed + 1")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -183,8 +197,8 @@ def main(argv=None):
     torch.backends.cudnn.benchmark = False
     torch.manual_seed(a.seed)
 
-    train_s = D.load_samples(a.samples)
-    val_s = D.load_samples(a.val_samples)
+    train_s = perturb_center(D.load_samples(a.samples), a.perturb_center, a.perturb_seed)
+    val_s = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed + 1)
     train_ann = json.load(open(a.ann_json, encoding="utf-8"))
     val_ann = json.load(open(a.val_ann_json, encoding="utf-8"))
     train_fn = D.file_names(train_ann)
@@ -205,6 +219,7 @@ def main(argv=None):
     res = dict(
         arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
         n_cls=a.n_cls, n_params_trainable=n_params(model),
+        perturb_center=a.perturb_center, perturb_seed=a.perturb_seed,
         samples=a.samples, samples_sha256=sha256(a.samples),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         ann_json=a.ann_json, val_ann_json=a.val_ann_json,

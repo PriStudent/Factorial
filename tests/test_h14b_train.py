@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from experiments.quant.h14b_train import IGNORE_IDX, acc_in_range, masked_targets, paired_delta_ci
+from experiments.quant.h14b_train import IGNORE_IDX, acc_in_range, masked_targets, paired_delta_ci, perturb_center
 
 
 def _samples(pbox_xywh, gbox_xywh, image_id):
@@ -63,6 +63,17 @@ def test_paired_bootstrap_ci_detects_consistent_improvement():
     r = paired_delta_ci(k_a, k_b, s, n_boot=200, seed=0)
     assert r["delta"] > 0.5
     assert r["ci_excludes_0"] and r["ci95"][0] > 0
+
+
+def test_perturb_center_keeps_size_and_is_deterministic():
+    pbox = np.tile([[10.2, 20.7, 3.4, 5.1]], (50, 1))
+    s = _samples(pbox, pbox.copy(), np.arange(50) // 5)
+    a = perturb_center(s, 0.5, 100)
+    b = perturb_center(s, 0.5, 100)
+    np.testing.assert_array_equal(a["pbox"], b["pbox"])                     # same seed -> same shift
+    np.testing.assert_array_equal(a["pbox"][:, 2:], s["pbox"][:, 2:])       # width, height unchanged
+    assert np.abs(a["pbox"][:, :2] - s["pbox"][:, :2]).std() > 0.2          # centres actually moved
+    assert perturb_center(s, 0.0, 100) is s                                 # off by default
 
 
 if __name__ == "__main__":
