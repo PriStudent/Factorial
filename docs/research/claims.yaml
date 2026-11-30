@@ -7714,3 +7714,183 @@ claims:
   value: 0.019400982724055063
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-SS-2P0-S0-HEADACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=2.0 px，种子 0：head 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222931-s0/metrics.json
+  json_path: acc_a
+  value: 0.8101948051948052
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-2P0-S0-BOXACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=2.0 px，种子 0：box 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222931-s0/metrics.json
+  json_path: acc_b
+  value: 0.49672077922077923
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-2P0-S0-DELTA
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=2.0 px，种子 0：head − box 差（按图像均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222931-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.3545196607662784
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-2P0-S0-CILO
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=2.0 px，种子 0：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222931-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.33277891493357054
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-2P0-S0-CIHI
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=2.0 px，种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222931-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.3778021967683302
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S0-HEADACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 0：head 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222935-s0/metrics.json
+  json_path: acc_a
+  value: 0.6998051948051948
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S0-BOXACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 0：box 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222935-s0/metrics.json
+  json_path: acc_b
+  value: 0.49672077922077923
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S0-DELTA
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 0：head − box 差（按图像均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222935-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.21013697368700482
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S0-CILO
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 0：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222935-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.18764429373747052
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S0-CIHI
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222935-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.23519387097418856
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S1-HEADACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 1：head 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222938-s1/metrics.json
+  json_path: acc_a
+  value: 0.6988311688311688
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S1-BOXACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 1：box 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222938-s1/metrics.json
+  json_path: acc_b
+  value: 0.4968181818181818
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S1-DELTA
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 1：head − box 差（按图像均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222938-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.2251690438411876
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S1-CILO
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 1：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222938-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.20102053877589654
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S1-CIHI
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222938-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.25038765511495187
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S2-HEADACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 2：head 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222941-s2/metrics.json
+  json_path: acc_a
+  value: 0.6968506493506493
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S2-BOXACC
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 2：box 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222941-s2/metrics.json
+  json_path: acc_b
+  value: 0.4980519480519481
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S2-DELTA
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 2：head − box 差（按图像均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222941-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.2217705884605898
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S2-CILO
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 2：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222941-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.19864222344049468
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-SS-0P5-S2-CIHI
+  statement: H14-B 增补 §11（流程健全性检查，运行前写入判定；AI-TOD-v2 holdout，只计 gt<16 px 的框，全部四条边）：目标与标注无关——预测框中心加已知 N(0,σ) px 位移（宽高不变，val perturb seed 101），分类器预测位移方向（x 边 dx>0，y 边 dy>0）；输入与 §10 相同，只换目标。σ=0.5 px，种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-222941-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.2465698776240201
+  tol: 1.0e-09
+  status: neutral
