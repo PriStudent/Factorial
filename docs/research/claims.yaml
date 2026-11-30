@@ -6364,3 +6364,138 @@ claims:
   value: 0.32814816976246103
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-B2-HEAD-S0-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 head（像素） 种子 0 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191050-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.726350710900474
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-BOX-S0-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 box（无图像对照） 种子 0 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191201-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.4980094786729858
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S0-DELTA
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差（head − box）。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191242-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.2285561201516894
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S0-CILO
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 下界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191242-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.21387701745558493
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S0-CIHI
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 上界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191242-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.24715165318878757
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEAD-S1-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 head（像素） 种子 1 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191116-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.7351658767772512
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-BOX-S1-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 box（无图像对照） 种子 1 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191207-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5101421800947867
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S1-DELTA
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差（head − box）。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191245-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.22529175442967236
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S1-CILO
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 下界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191245-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.21292172874651016
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S1-CIHI
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 上界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191245-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.23758607711800162
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEAD-S2-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 head（像素） 种子 2 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191138-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.7324170616113744
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-BOX-S2-ACC
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 box（无图像对照） 种子 2 验证集准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191213-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5079620853080569
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S2-DELTA
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差（head − box）。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191249-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.22484639384433144
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S2-CILO
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 下界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191249-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.2135255975896265
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B2-HEADVBOX-S2-CIHI
+  statement: H14-B 噪声匹配合成 B2（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器加 sigma=40 高斯噪声，SNR 中位数 3.19 — 匹配 AI-TOD-v2 <8 px 2.98（P2-H14B-STEP0-SNR-VT-MED），训练/评估同 B1，|p-g|<1 边。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 差的 95% CI 上界。CI 下界 > 0 → 噪声匹配水平下信号仍在图像中
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-191249-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.23770594356998784
+  tol: 1.0e-09
+  status: neutral
