@@ -6229,3 +6229,138 @@ claims:
   value: 1.0940132469375444e-05
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-B1-HEAD-S0-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 head（像素窗口，窗口 2× 框，64×64） 种子 0 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190712-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.8330514844043593
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-BOX-S0-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 box（无图像对照，仅标量 + 类别嵌入） 种子 0 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190803-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5099586621570839
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S0-DELTA
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差（head − box）；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190909-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.3230059980080299
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S0-CILO
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 下界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190909-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.31090752296657975
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S0-CIHI
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 上界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190909-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.3352706843930525
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEAD-S1-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 head（像素窗口，窗口 2× 框，64×64） 种子 1 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190731-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.8313603908305148
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-BOX-S1-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 box（无图像对照，仅标量 + 类别嵌入） 种子 1 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190809-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.49793310785419015
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S1-DELTA
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差（head − box）；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190913-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.3333904848736074
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S1-CILO
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 下界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190913-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.32372313076077364
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S1-CIHI
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 上界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190913-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.3438917472863857
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEAD-S2-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 head（像素窗口，窗口 2× 框，64×64） 种子 2 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190747-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.8316422397594889
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-BOX-S2-ACC
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 box（无图像对照，仅标量 + 类别嵌入） 种子 2 在清洁合成验证集上 |p-g|<1 边的准确率
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190815-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5151258925216085
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S2-DELTA
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差（head − box）；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190916-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.3163098602617631
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S2-CILO
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 下界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190916-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.30443188445247543
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B1-HEADVBOX-S2-CIHI
+  statement: H14-B 清洁合成正控 B1（docs/phases/P2_H14B_resolution_signal.md section 2.1/3.2，预登记）：H14-B 合成生成器（experiments/quant/h14b_synth，PSF σ=1.0，连续真值 3-8 px，整数标注，无噪声；SNR 中位数 ~8.7 — 远高于 AI-TOD 2.98）；RefineNet 分类器 (c=2, lr=1e-3, 8 epoch, batch 16 张)，|p-g|<1 边作为训练与评估目标，out-of-range 以 ignore_index=-100 排除。 按图像配对 bootstrap（n_boot=500，seed 0）head − box 准确率差的 95% CI 上界；B1 go/no-go 判据：CI 下界 > 0（分类器能学到 |p-g|<1 决定）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-190916-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.32814816976246103
+  tol: 1.0e-09
+  status: neutral
