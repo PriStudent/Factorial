@@ -6157,3 +6157,75 @@ claims:
   value: -0.0007259921290542582
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-STEP0-SNR-VT-MED
+  statement: H14-B step 0 事前测量（docs/phases/P2_H14B_resolution_signal.md section 3.1）：AI-TOD-v2 train_sub 从 300 张随机图（种子 0）取 2425 个 <8 px gt crops；SNR = (框内像素 p95 − 框周 2 px 环中位数) / (环的 MAD × 1.4826)；中位数。B2 噪声匹配合成的目标 SNR 取自此数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: snr.snr_median
+  value: 2.980814218521118
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-STEP0-SIGMA-VT-MED
+  statement: 同上，背景噪声 σ 的中位数（MAD×1.4826，灰度 0-255）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: snr.sigma_median
+  value: 19.273799896240234
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-STEP0-SIGNAL-VT-MED
+  statement: 同上，信号强度（p95 inside - 背景中位数）的中位数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: snr.signal_median
+  value: 67.69999694824219
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-STEP0-N-EDGES-TRAIN
+  statement: H14-B step 0：train_sub 种子 0 样本（P2-H12-20261123-162102-s0）中 <16 px 框的四条边里，|p−g|<1 px 的边数（H14-B 分类器的训练样本池）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: counts.n_edges_small_train_inrange
+  value: 639846
+  tol: 0
+  status: neutral
+- id: P2-H14B-STEP0-N-EDGES-HOLDOUT
+  statement: 同上，holdout（P2-H14-20261127-101235-s0）中 <16 px 框 |p−g|<1 边数（H14-B 分类器的 holdout 评估样本池）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: counts.n_edges_small_holdout_inrange
+  value: 33806
+  tol: 0
+  status: neutral
+- id: P2-H14B-STEP0-FRAC-INRANGE-TRAIN
+  statement: 同上，train_sub <16 px 框 |p−g|<1 边占总边数比例
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: counts.frac_inrange_small_train
+  value: 0.5530005773332735
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-STEP0-MAJ-ACC-HOLDOUT
+  statement: H14-B step 0：按 train_sub <16 px 框每边多数类（P2-H14B-STEP0-MAJ-PER-EDGE-SMALL=[1,1,0,0]）在 holdout <16 px |p−g|<1 边上的准确率。H14-B 的 box 臂（无图像对照）训练后应与此接近；分类器正控的最低门槛
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: majority_acc_holdout.all
+  value: 0.5333668579542094
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-STEP0-TARGET-FREQ-KEEP
+  statement: H14-B step 0：train_sub <16 px 框 |p−g|<1 边里 "keep"（p 本身最接近 g）目标占比。观察到接近 0（p 为浮点，g 为整数，floor/ceil 之一总最优），因此 H14-B 分类器虽输出 3 类，实际是二分类 floor/ceil
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-190033-s0/metrics.json
+  json_path: target_freq_train_small.2
+  value: 1.0940132469375444e-05
+  tol: 1.0e-09
+  status: neutral
