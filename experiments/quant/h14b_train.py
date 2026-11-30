@@ -44,22 +44,32 @@ def sha256(path):
 
 
 def masked_targets(samples):
-    """(N, 4) int64 targets in {0, 1, 2}, with out-of-range edges set to IGNORE_IDX."""
+    """(N, 4) int64 targets in {0, 1, 2}, with out-of-range edges set to IGNORE_IDX.
+    If samples carries "shift_sign" (addendum section 11, label-free sanity check), the target is instead the direction of
+    the known injected centre shift: x edges -> dx > 0, y edges -> dy > 0; every edge counts."""
+    if samples.get("shift_sign") is not None:
+        d = samples["shift_sign"]
+        t = np.stack([d[:, 0] > 0, d[:, 1] > 0, d[:, 0] > 0, d[:, 1] > 0], 1).astype(np.int64)
+        return t, np.ones_like(t, dtype=bool)
     cls, inr = lattice_targets_mask(samples["pbox"], samples["gbox"])
     t = cls.astype(np.int64, copy=True)
     t[~inr] = IGNORE_IDX
     return t, inr
 
 
-def perturb_center(samples, sigma, seed):
+def perturb_center(samples, sigma, seed, shift_sign=False):
     """H14-B addendum section 10 (real-image positive control): shift every predicted box by a known random centre offset
     (dx, dy) ~ N(0, sigma) px, size unchanged, so the no-image arm cannot see the shift. Returns a new samples dict."""
     if sigma <= 0:
         return samples
     rng = np.random.default_rng(seed)
     p = samples["pbox"].copy()
-    p[:, :2] += rng.normal(0.0, sigma, (len(p), 2))
-    return dict(samples, pbox=p)
+    d = rng.normal(0.0, sigma, (len(p), 2))
+    p[:, :2] += d
+    out = dict(samples, pbox=p)
+    if shift_sign:
+        out["shift_sign"] = d
+    return out
 
 
 def make_model(arm, c, n_cls):
@@ -189,6 +199,8 @@ def main(argv=None):
     ap.add_argument("--perturb-center", type=float, default=0.0,
                     help="addendum section 10: N(0, sigma) px centre shift of every predicted box (train and val); 0 = off")
     ap.add_argument("--perturb-seed", type=int, default=100, help="train uses this seed, val uses this seed + 1")
+    ap.add_argument("--target", default="lattice", choices=("lattice", "shift-sign"),
+                    help="shift-sign (addendum section 11): predict the direction of the injected centre shift; needs --perturb-center > 0")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -197,8 +209,11 @@ def main(argv=None):
     torch.backends.cudnn.benchmark = False
     torch.manual_seed(a.seed)
 
-    train_s = perturb_center(D.load_samples(a.samples), a.perturb_center, a.perturb_seed)
-    val_s = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed + 1)
+    ss = a.target == "shift-sign"
+    if ss and a.perturb_center <= 0:
+        sys.exit("--target shift-sign needs --perturb-center > 0")
+    train_s = perturb_center(D.load_samples(a.samples), a.perturb_center, a.perturb_seed, ss)
+    val_s = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed + 1, ss)
     train_ann = json.load(open(a.ann_json, encoding="utf-8"))
     val_ann = json.load(open(a.val_ann_json, encoding="utf-8"))
     train_fn = D.file_names(train_ann)
@@ -219,7 +234,7 @@ def main(argv=None):
     res = dict(
         arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
         n_cls=a.n_cls, n_params_trainable=n_params(model),
-        perturb_center=a.perturb_center, perturb_seed=a.perturb_seed,
+        perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target,
         samples=a.samples, samples_sha256=sha256(a.samples),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         ann_json=a.ann_json, val_ann_json=a.val_ann_json,

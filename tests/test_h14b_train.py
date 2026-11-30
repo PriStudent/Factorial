@@ -76,6 +76,18 @@ def test_perturb_center_keeps_size_and_is_deterministic():
     assert perturb_center(s, 0.0, 100) is s                                 # off by default
 
 
+def test_shift_sign_target_follows_injected_shift():
+    pbox = np.tile([[10.2, 20.7, 3.4, 5.1]], (40, 1))
+    s = _samples(pbox, pbox.copy(), np.arange(40) // 4)
+    a = perturb_center(s, 2.0, 7, shift_sign=True)
+    t, inr = masked_targets(a)
+    d = a["shift_sign"]
+    assert inr.all()
+    np.testing.assert_array_equal(t[:, 0], (d[:, 0] > 0).astype(int))
+    np.testing.assert_array_equal(t[:, 3], (d[:, 1] > 0).astype(int))
+    assert "shift_sign" not in perturb_center(s, 2.0, 7)                    # lattice mode unchanged
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

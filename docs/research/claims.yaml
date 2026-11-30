@@ -7309,3 +7309,408 @@ claims:
   value: 0.1402116779927916
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-PC-HEAD-S0-ACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 0：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215056-s0/metrics.json
+  json_path: acc_a
+  value: 0.525017351252445
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S0-BOXACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 0：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215056-s0/metrics.json
+  json_path: acc_b
+  value: 0.5251435421793174
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S0-DELTA
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 0：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215056-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.0023264244993732607
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S0-CILO
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 0：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215056-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0037404064009430053
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S0-CIHI
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215056-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.008945788308008188
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S1-ACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 1：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215107-s1/metrics.json
+  json_path: acc_a
+  value: 0.5300965360590574
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S1-BOXACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 1：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215107-s1/metrics.json
+  json_path: acc_b
+  value: 0.5250488989841631
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S1-DELTA
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 1：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215107-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.003958965677278717
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S1-CILO
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 1：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215107-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.008464397112299167
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S1-CIHI
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215107-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.014752281715237715
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S2-ACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 2：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215117-s2/metrics.json
+  json_path: acc_a
+  value: 0.5252381853744715
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S2-BOXACC
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 2：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215117-s2/metrics.json
+  json_path: acc_b
+  value: 0.5250804467158812
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S2-DELTA
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 2：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215117-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.005122202349499979
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S2-CILO
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 2：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215117-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.001323978250381088
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-PC-HEAD-S2-CIHI
+  statement: H14-B 增补 §10（探索，运行前写入判定）真实图像正控：AI-TOD-v2 holdout，预测框中心加已知 N(0,0.5) px 位移（宽高不变，val perturb seed 101），只计 gt<16 px 且 |p'-g|<1 的边（31698 条）；判定：3 个种子 head−box CI 下界都 > 0 才算真实图像可读出亚像素位置。种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215117-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.012581054469839164
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S0-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215059-s0/metrics.json
+  json_path: acc_a
+  value: 0.53516877209179
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S0-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215059-s0/metrics.json
+  json_path: acc_b
+  value: 0.5350952991705547
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S0-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215059-s0/metrics.json
+  json_path: comparison.delta
+  value: -0.0010320354232388547
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S0-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215059-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0018684259948245356
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S0-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215059-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: -0.00020621370822490847
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S0-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：feat（冻结骨干特征） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215103-s0/metrics.json
+  json_path: acc_a
+  value: 0.5410066748551705
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S0-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215103-s0/metrics.json
+  json_path: acc_b
+  value: 0.5350952991705547
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S0-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：feat（冻结骨干特征） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215103-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.017800735969744397
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S0-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215103-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.012972080489027198
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S0-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215103-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.022326509662458298
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S1-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215110-s1/metrics.json
+  json_path: acc_a
+  value: 0.5353428709703697
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S1-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215110-s1/metrics.json
+  json_path: acc_b
+  value: 0.5347439069385591
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S1-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215110-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0005865732152712889
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S1-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215110-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0004981831195742858
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S1-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215110-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.0017279547542752396
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S1-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：feat（冻结骨干特征） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215113-s1/metrics.json
+  json_path: acc_a
+  value: 0.5387449866710537
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S1-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215113-s1/metrics.json
+  json_path: acc_b
+  value: 0.5347439069385591
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S1-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：feat（冻结骨干特征） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215113-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.014517309538688261
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S1-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215113-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.010424991059114496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S1-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215113-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.01826620201976479
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S2-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：head（原图像素） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215120-s2/metrics.json
+  json_path: acc_a
+  value: 0.5353796074309873
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S2-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215120-s2/metrics.json
+  json_path: acc_b
+  value: 0.534772657212086
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S2-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：head（原图像素） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215120-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0005106600995479307
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S2-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215120-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0004396795991298417
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-HEAD-S2-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215120-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.0014863218312330913
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S2-ACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：feat（冻结骨干特征） 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215124-s2/metrics.json
+  json_path: acc_a
+  value: 0.5382354679346603
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S2-BOXACC
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：box 对照准确率（同一边集）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215124-s2/metrics.json
+  json_path: acc_b
+  value: 0.534772657212086
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S2-DELTA
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：feat（冻结骨干特征） − box 差（按图像均值，预登记估计量）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215124-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.014829607071105142
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S2-CILO
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215124-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.01091756298234937
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-TEST-FEAT-S2-CIHI
+  statement: H14-B B3 test 一次性评测（预登记 step 4；B3 holdout 训练出的分类器不再调整，直接用 h14b_predict 作用于 AI-TOD-v2 test 样本 P2-H14-20261130-205943-s0：本项目 Dome-S 种子 0 的 test 预测，只计 gt<16 px 且 |p-g|<1 的边，626081 条，13524 张图）。种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261130-215124-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.019400982724055063
+  tol: 1.0e-09
+  status: neutral

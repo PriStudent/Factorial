@@ -31,10 +31,11 @@ def main(argv=None):
                     help="keep only samples whose gt sqrt(w*h) < this (prereg: 16 px); None = all")
     ap.add_argument("--perturb-center", type=float, default=0.0, help="must match the classifiers' val shift (h14b_train)")
     ap.add_argument("--perturb-seed", type=int, default=101, help="val shift seed = h14b_train --perturb-seed + 1")
+    ap.add_argument("--target", default="lattice", choices=("lattice", "shift-sign"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     k_a = np.load(a.pred_a); k_b = np.load(a.pred_b)
-    val = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed)
+    val = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed, a.target == "shift-sign")
     n_all = len(val["image_id"])
     if a.max_side is not None:
         keep = np.sqrt(val["gbox"][:, 2] * val["gbox"][:, 3]) < a.max_side
@@ -47,7 +48,7 @@ def main(argv=None):
         pred_a=a.pred_a, pred_b=a.pred_b, pred_a_sha256=sha256(a.pred_a), pred_b_sha256=sha256(a.pred_b),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         name_a=a.name_a, name_b=a.name_b, n_boot=a.n_boot, seed=a.seed,
-        max_side=a.max_side, perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, n_samples_all=int(n_all), n_samples_kept=int(len(val["image_id"])),
+        max_side=a.max_side, perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, n_samples_all=int(n_all), n_samples_kept=int(len(val["image_id"])),
         n_inrange_edges=int(inr.sum()), acc_a=acc(k_a), acc_b=acc(k_b),
         comparison=dict(delta=r["delta"], ci95=r["ci95"], ci_excludes_0=r["ci_excludes_0"],
                         n_images=r["n_images"]),
