@@ -6769,3 +6769,543 @@ claims:
   value: 0.013511826537378709
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-JIT-0P25-S0-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 0，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210759-s0/metrics.json
+  json_path: acc_a
+  value: 0.733652312599681
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S0-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 0，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210759-s0/metrics.json
+  json_path: acc_b
+  value: 0.5166525940519748
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S0-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 0，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210759-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.21752423927590087
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S0-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 0，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210759-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.20265837155480576
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S0-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 0，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210759-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.2333441018562519
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S1-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 1，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210803-s1/metrics.json
+  json_path: acc_a
+  value: 0.7421896988460456
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S1-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 1，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210803-s1/metrics.json
+  json_path: acc_b
+  value: 0.5147762454264002
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S1-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 1，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210803-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.2278287924061502
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S1-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 1，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210803-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.2136505866522749
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S1-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 1，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210803-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.24181945882797998
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S2-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 2，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210806-s2/metrics.json
+  json_path: acc_a
+  value: 0.7349657566375832
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S2-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 2，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210806-s2/metrics.json
+  json_path: acc_b
+  value: 0.5168402289145323
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S2-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 2，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210806-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.21870401243301302
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S2-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 2，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210806-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.2043913449153393
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P25-S2-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.25 px，种子 2，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210806-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.23433206303047152
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S0-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 0，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210810-s0/metrics.json
+  json_path: acc_a
+  value: 0.7020358382587485
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S0-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 0，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210810-s0/metrics.json
+  json_path: acc_b
+  value: 0.5158082371704663
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S0-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 0，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210810-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.18643439504857223
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S0-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 0，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210810-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.1730290292151253
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S0-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 0，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210810-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.20257914242217995
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S1-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 1，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210814-s1/metrics.json
+  json_path: acc_a
+  value: 0.7063514400975701
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S1-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 1，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210814-s1/metrics.json
+  json_path: acc_b
+  value: 0.5167464114832536
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S1-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 1，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210814-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.1898085044707224
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S1-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 1，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210814-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.17560650494289015
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S1-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 1，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210814-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.20461378874074784
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S2-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 2，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210817-s2/metrics.json
+  json_path: acc_a
+  value: 0.7044750914719955
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S2-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 2，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210817-s2/metrics.json
+  json_path: acc_b
+  value: 0.5177784032273196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S2-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 2，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210817-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.18688891526337276
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S2-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 2，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210817-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.17268359712536135
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P5-S2-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.5 px，种子 2，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210817-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.2015941157066056
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S0-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 0，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210821-s0/metrics.json
+  json_path: acc_a
+  value: 0.6553094832481544
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S0-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 0，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210821-s0/metrics.json
+  json_path: acc_b
+  value: 0.5143857656634488
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S0-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 0，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210821-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.14134771523497414
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S0-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 0，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210821-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.1266704583079826
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S0-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 0，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210821-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.15479198813936465
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S1-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 1，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210824-s1/metrics.json
+  json_path: acc_a
+  value: 0.6718720424001514
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S1-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 1，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210824-s1/metrics.json
+  json_path: acc_b
+  value: 0.5089911035396555
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S1-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 1，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210824-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.16295864786928704
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S1-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 1，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210824-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.14656396412817949
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S1-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 1，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210824-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.17644516239080218
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S2-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 2，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210828-s2/metrics.json
+  json_path: acc_a
+  value: 0.661461290933182
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S2-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 2，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210828-s2/metrics.json
+  json_path: acc_b
+  value: 0.5149536248343745
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S2-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 2，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210828-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.1468232608239572
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S2-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 2，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210828-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.13338779446329782
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-0P75-S2-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=0.75 px，种子 2，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210828-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.16105899487332317
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S0-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 0，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210831-s0/metrics.json
+  json_path: acc_a
+  value: 0.6245733788395904
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S0-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 0，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210831-s0/metrics.json
+  json_path: acc_b
+  value: 0.5117557830868411
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S0-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 0，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210831-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.11260816786901928
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S0-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 0，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210831-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.09678328180248608
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S0-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 0，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210831-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.13004659516702713
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S1-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 1，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210835-s1/metrics.json
+  json_path: acc_a
+  value: 0.6277019340159272
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S1-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 1，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210835-s1/metrics.json
+  json_path: acc_b
+  value: 0.5029389457717103
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S1-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 1，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210835-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.12507239883026963
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S1-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 1，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210835-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.11031317592940057
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S1-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 1，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210835-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.1423935871902549
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S2-HEADACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 2，head 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210838-s2/metrics.json
+  json_path: acc_a
+  value: 0.6299772468714449
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S2-BOXACC
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 2，box 准确率（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210838-s2/metrics.json
+  json_path: acc_b
+  value: 0.5043610163064088
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S2-DELTA
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 2，head − box 差（按图像均值）（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210838-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.12556049917966744
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S2-CILO
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 2，差的 95% CI 下界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210838-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.11103988286910302
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-JIT-1P0-S2-CIHI
+  statement: H14-B 增补（探索，非预登记，docs/phases/P2_H14B_resolution_signal.md section 9；在看到 B3 head 结果后写入）：在合成数据上，B2 噪声匹配图像（sigma=40）加每边 N(0, σ_l) 标注误差后取整；预测框 = 标注 + 与图像无关的扰动（**设计缺陷**：真实检测器的残差已用过图像，合成预测没有，因此本扫描无法把 B3 的 0 差复现出来，也不能区分标注噪声与图像侧原因）。σ_l=1.0 px，种子 2，差的 95% CI 上界（n_boot=500，seed 0）
+  hypothesis: H14
+  scope: synthetic
+  evidence: outputs/P2-H14-20261130-210838-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.1402116779927916
+  tol: 1.0e-09
+  status: neutral
