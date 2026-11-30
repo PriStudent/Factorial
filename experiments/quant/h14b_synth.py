@@ -81,9 +81,14 @@ def one_image(rng, n_sources, noise_sigma):
     return im_u, gboxes_cont
 
 
-def rounded_box(xyxy_cont):
+def rounded_box(xyxy_cont, rng=None, label_jitter=0.0):
+    """Integer gt label. label_jitter > 0 (H14-B addendum, exploratory): each edge is rounded after adding
+    N(0, label_jitter) px annotator error, so the label is no longer round(true edge). With label_jitter == 0 no
+    random numbers are drawn, so B1/B2 data are reproduced bit for bit."""
     x1, y1, x2, y2 = xyxy_cont
-    # integer-rounded gt label
+    if label_jitter > 0:
+        e = rng.normal(0.0, label_jitter, 4)
+        x1, y1, x2, y2 = x1 + e[0], y1 + e[1], x2 + e[2], y2 + e[3]
     return (round(x1), round(y1), round(x2), round(y2))
 
 
@@ -131,6 +136,8 @@ def main(argv=None):
     ap.add_argument("--n-images", type=int, default=400)
     ap.add_argument("--sources-per-image", type=int, default=30)
     ap.add_argument("--noise-sigma", type=float, default=0.0, help="additive Gaussian noise (grayscale units). 0 = clean (B1)")
+    ap.add_argument("--label-jitter", type=float, default=0.0,
+                    help="H14-B addendum (exploratory): per-edge Gaussian annotator error (px) added before rounding; 0 = B1/B2")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True, help="metrics.json for run.py registry")
     a = ap.parse_args(argv)
@@ -148,7 +155,7 @@ def main(argv=None):
         fname = f"synth_{iid:06d}.png"
         Image.fromarray(im, mode="L").save(os.path.join(img_dir, fname))
         images.append(dict(id=iid, file_name=fname, width=IMG_SIZE, height=IMG_SIZE))
-        rounded = [rounded_box(b) for b in gboxes_cont]
+        rounded = [rounded_box(b, rng, a.label_jitter) for b in gboxes_cont]
         snrs.extend(estimate_snr(im, rounded))
         for g in rounded:
             if g[2] <= g[0] or g[3] <= g[1]:
@@ -184,6 +191,7 @@ def main(argv=None):
         sources_per_image=a.sources_per_image,
         n_samples=int(len(samples_rows)),
         noise_sigma=a.noise_sigma,
+        label_jitter=a.label_jitter,
         psf_sigma=PSF_SIGMA,
         sigma_center=SIGMA_CENTER,
         sigma_edge=SIGMA_EDGE,
