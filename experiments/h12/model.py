@@ -21,7 +21,7 @@ from torch.nn import functional as F
 
 from experiments.h12 import geometry as G
 
-ARMS = ("head", "box", "feat")
+ARMS = ("head", "box", "feat", "comb")   # comb: head+feat concat (H14-B section 13.1)
 BACKBONE_CHANNELS = (64, 256, 512, 1024)    # manifest dome.cfg.s_aitod_backbone_channels
 BACKBONE_STRIDES = (4, 8, 16, 32)           # manifest dome.cfg.s_aitod_feat_strides
 FEAT_REDUCED = 64
@@ -79,6 +79,9 @@ class Refiner(nn.Module):
         if arm == "feat":
             self.reduce = nn.ModuleList(nn.Conv2d(ch, FEAT_REDUCED, 1) for ch in BACKBONE_CHANNELS)
             in_ch = FEAT_REDUCED * len(BACKBONE_CHANNELS)
+        elif arm == "comb":                                   # section 13.1: head pixels (3) + reduced feat (64 x 4)
+            self.reduce = nn.ModuleList(nn.Conv2d(ch, FEAT_REDUCED, 1) for ch in BACKBONE_CHANNELS)
+            in_ch = 3 + FEAT_REDUCED * len(BACKBONE_CHANNELS)
         else:
             in_ch = 3
         self.net = RefineNet(in_ch, n_cls)
@@ -88,11 +91,21 @@ class Refiner(nn.Module):
         return [r(f) for r, f in zip(self.reduce, feats)]
 
     def windows(self, xywh, image=None, reduced=None, device=None, scale=(1.0, 1.0)):
-        """一张图：image 原图 (3, H, W) float [0,1]（head）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat），
-        它们来自 Dome 预处理后的 800×800 输入，scale = (800/W, 800/H) 把原图坐标换到该输入；box 臂不用图像。"""
+        """一张图：image 原图 (3, H, W) float [0,1]（head、comb）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat、comb），
+        它们来自 Dome 预处理后的 800×800 输入，scale = (800/W, 800/H) 把原图坐标换到该输入；box 臂不用图像。
+        comb（section 13.1）：head 窗口（3 ch）与 feat 窗口（256 ch）沿通道维拼接；要求原图 = Dome 预处理分辨率（800×800）。"""
         n = len(xywh)
         if self.arm == "box":
             return torch.zeros((n, 3, G.OUT, G.OUT), device=device)
+        if self.arm == "comb":
+            if image is None or reduced is None:
+                raise ValueError("comb needs both image and reduced")
+            if scale != (1.0, 1.0):
+                raise ValueError(f"comb requires original image = Dome input ({scale=})")
+            xs, ys = grid_tensors(xywh, self.c, image.device)
+            w_head = sample_windows(image, xs, ys, 1)
+            w_feat = torch.cat([sample_windows(f, xs, ys, s) for f, s in zip(reduced, BACKBONE_STRIDES)], dim=1)
+            return torch.cat([w_head, w_feat], dim=1)
         ref = image if self.arm == "head" else reduced[0]
         xs, ys = grid_tensors(xywh, self.c, ref.device)
         if self.arm == "head":

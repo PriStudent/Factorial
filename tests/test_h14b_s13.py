@@ -1,0 +1,80 @@
+"""H14-B section 13: comb arm (head + feat concat) + early stopping (_should_stop, val_loss, best-epoch weights)."""
+import os
+import sys
+
+import numpy as np
+import torch
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from experiments.h12.data import MODE
+from experiments.h12.model import ARMS, BACKBONE_CHANNELS, BACKBONE_STRIDES, FEAT_REDUCED, Refiner, n_params
+from experiments.quant.h14b_train import _should_stop
+
+
+def test_arms_contains_comb_and_mode_is_dome():
+    assert "comb" in ARMS and MODE["comb"] == "dome"
+
+
+def test_comb_params_equals_head_plus_feat_reduce_layers():
+    head = Refiner("head", 2.0, 8)
+    feat = Refiner("feat", 2.0, 8)
+    comb = Refiner("comb", 2.0, 8)
+    reduce_params = sum(p.numel() for r in feat.reduce for p in r.parameters() if p.requires_grad)
+    extra_first_conv = (3 + FEAT_REDUCED * len(BACKBONE_CHANNELS) - 3) * 32 * 3 * 3  # first 3x3 conv 32 out, bias=False
+    assert n_params(comb) == n_params(head) + reduce_params + extra_first_conv
+
+
+def test_comb_windows_match_head_and_feat_concat_on_800x800():
+    torch.manual_seed(0)
+    comb = Refiner("comb", 2.0, 8)
+    head = Refiner("head", 2.0, 8)
+    feat = Refiner("feat", 2.0, 8)
+    # share reduce weights so comb's feat part matches feat's
+    for cr, fr in zip(comb.reduce, feat.reduce):
+        cr.load_state_dict(fr.state_dict())
+    image = torch.rand(3, 800, 800)                       # [0, 1] floats, like Prep after to_float
+    feats = [torch.rand(C, 800 // s, 800 // s) for C, s in zip(BACKBONE_CHANNELS, BACKBONE_STRIDES)]
+    reduced = feat.reduce_feats(feats)
+    xywh = np.array([[100.3, 200.1, 7.0, 6.0], [50.0, 50.0, 10.0, 10.0]], np.float64)
+    w_comb = comb.windows(xywh, image=image, reduced=reduced, scale=(1.0, 1.0))
+    w_head = head.windows(xywh, image=image)
+    w_feat = feat.windows(xywh, reduced=reduced, scale=(1.0, 1.0))
+    assert w_comb.shape == (2, 3 + FEAT_REDUCED * len(BACKBONE_CHANNELS), 64, 64)
+    torch.testing.assert_close(w_comb[:, :3], w_head)
+    torch.testing.assert_close(w_comb[:, 3:], w_feat)
+
+
+def test_comb_windows_reject_non_identity_scale():
+    comb = Refiner("comb", 2.0, 8)
+    image = torch.rand(3, 400, 400)
+    reduced = [torch.rand(FEAT_REDUCED, 400 // s, 400 // s) for s in BACKBONE_STRIDES]
+    xywh = np.array([[10.0, 10.0, 5.0, 5.0]], np.float64)
+    try:
+        comb.windows(xywh, image=image, reduced=reduced, scale=(2.0, 2.0))
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+
+
+def test_should_stop_patience_2_basic_cases():
+    assert _should_stop([0.5], 2) is False                            # not enough history
+    assert _should_stop([0.5, 0.4], 2) is False                       # exactly 2 epochs
+    assert _should_stop([0.5, 0.4, 0.3], 2) is False                  # monotone down
+    # prereg example: val_ce=[0.5,0.4,0.3,0.35,0.4] -> at epoch 4 (idx 4): running_min(before last 2)=min([0.5,0.4,0.3])=0.3;
+    # epoch 3=0.35>0.3, epoch 4=0.4>0.3 -> stop
+    assert _should_stop([0.5, 0.4, 0.3, 0.35, 0.4], 2) is True
+    assert _should_stop([0.5, 0.4, 0.3, 0.35], 2) is False            # only one epoch worse
+    assert _should_stop([0.5, 0.4, 0.3, 0.35, 0.4, 0.28], 2) is False  # saw a new min: not stopped yet
+
+
+def test_should_stop_ties_do_not_trigger():
+    # a non-strict regression (equal to running min) should not count as "worse"
+    assert _should_stop([0.5, 0.3, 0.3, 0.3], 2) is False
+
+
+if __name__ == "__main__":
+    for k, f in list(globals().items()):
+        if k.startswith("test_"):
+            f()
+            print("PASS", k)

@@ -54,7 +54,7 @@ def epoch_batches(n_images, batch_images, rng):
     return [perm[i:i + batch_images].tolist() for i in range(0, n_images, batch_images)]
 
 
-MODE = {"head": "orig", "feat": "dome", "box": "none"}
+MODE = {"head": "orig", "feat": "dome", "box": "none", "comb": "dome"}   # comb: section 13.1 reuses Dome-preprocessed image (identity resize for 800x800)
 
 
 class ImageSet(torch.utils.data.Dataset):

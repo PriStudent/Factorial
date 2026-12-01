@@ -105,7 +105,36 @@ def _batches_over(samples, paths, model, device, batch_images, rng, amp, workers
         yield sel, out.float().reshape(-1, 4, 3)
 
 
-def train_epochs(model, samples, paths, *, lr, epochs, batch_images, seed, device, workers, amp, backbone, log):
+@torch.no_grad()
+def val_loss(model, samples, paths, *, device, batch_images, amp, workers, backbone):
+    """Section 13.2: CE on in-range edges, same ignore_index as training; no bootstrapping, mean over edges."""
+    model.to(device).eval()
+    tgt_np, _ = masked_targets(samples)
+    tgt = torch.as_tensor(tgt_np)
+    tot, n = 0.0, 0
+    for sel, logits in _batches_over(samples, paths, model, device, batch_images, None, amp, workers, False, backbone=backbone):
+        t = tgt[sel].to(device).reshape(-1)
+        loss = F.cross_entropy(logits.reshape(-1, 3), t, ignore_index=IGNORE_IDX, reduction="sum")
+        in_range = (t != IGNORE_IDX).sum().item()
+        tot += float(loss.detach())
+        n += int(in_range)
+    model.train()
+    return tot / max(n, 1)
+
+
+def _should_stop(val_hist, patience):
+    """Section 13.2: stop when the last `patience` epochs are all worse than the running min (not counting them).
+    With patience=2 and val_hist=[0.5,0.4,0.3,0.35,0.4]: min(before ep 3)=0.3, ep 3=0.35>0.3 and ep 4=0.4>0.3 -> True."""
+    if len(val_hist) < patience + 1:
+        return False
+    cut = len(val_hist) - patience
+    best_before = min(val_hist[:cut])
+    return all(val_hist[cut + k] > best_before for k in range(patience))
+
+
+def train_epochs(model, samples, paths, *, lr, epochs, batch_images, seed, device, workers, amp, backbone, log,
+                 val_samples=None, val_paths=None, early_stop=False, patience=2):
+    """H14-B trainer. Section 13.2: with early_stop=True, run val after each epoch; if val CE did not drop for `patience` epochs, stop; keep best-epoch weights."""
     tgt_np, _ = masked_targets(samples)
     tgt = torch.as_tensor(tgt_np)
     model.to(device).train()
@@ -114,7 +143,9 @@ def train_epochs(model, samples, paths, *, lr, epochs, batch_images, seed, devic
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs * max(1, math.ceil(n_img / batch_images)))
     scaler = torch.amp.GradScaler("cuda", enabled=amp and device.type == "cuda")
     rng = np.random.default_rng(seed)
-    hist, t0 = [], time.perf_counter()
+    hist, val_hist, t0 = [], [], time.perf_counter()
+    best_ce, best_ep, best_state = float("inf"), -1, None
+    stopped_at = None
     for ep in range(epochs):
         tot, n = 0.0, 0
         for sel, logits in _batches_over(samples, paths, model, device, batch_images, rng, amp, workers, True, backbone=backbone):
@@ -128,8 +159,25 @@ def train_epochs(model, samples, paths, *, lr, epochs, batch_images, seed, devic
             tot += float(loss.detach()) * len(sel)
             n += len(sel)
         hist.append(tot / max(n, 1))
-        log(f"epoch {ep}: ce {hist[-1]:.5f} ({time.perf_counter() - t0:.0f} s)")
-    return dict(ce_per_epoch=hist, t_train_s=time.perf_counter() - t0)
+        if early_stop:
+            vce = val_loss(model, val_samples, val_paths, device=device, batch_images=batch_images, amp=amp,
+                           workers=workers, backbone=backbone)
+            val_hist.append(vce)
+            if vce < best_ce - 1e-12:                        # strict improvement; ties keep earlier epoch
+                best_ce, best_ep = vce, ep
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            log(f"epoch {ep}: ce {hist[-1]:.5f} val_ce {vce:.5f} (best ep {best_ep} val_ce {best_ce:.5f}, {time.perf_counter() - t0:.0f} s)")
+            if _should_stop(val_hist, patience):
+                stopped_at = ep
+                log(f"early-stop at epoch {ep} (patience {patience}); restoring best epoch {best_ep} weights")
+                break
+        else:
+            log(f"epoch {ep}: ce {hist[-1]:.5f} ({time.perf_counter() - t0:.0f} s)")
+    if early_stop and best_state is not None:
+        model.load_state_dict(best_state)
+    return dict(ce_per_epoch=hist, val_ce_per_epoch=val_hist, best_epoch=int(best_ep) if best_ep >= 0 else None,
+                stopped_at_epoch=stopped_at, early_stop=bool(early_stop), patience=int(patience),
+                t_train_s=time.perf_counter() - t0)
 
 
 @torch.no_grad()
@@ -182,7 +230,7 @@ def paired_delta_ci(k_a, k_b, samples, n_boot=500, seed=0):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=("head", "box", "feat"))
+    ap.add_argument("--arm", required=True, choices=("head", "box", "feat", "comb"))
     ap.add_argument("--dataset-kind", required=True, choices=("synthetic", "real"))
     ap.add_argument("--img-dir", required=True)
     ap.add_argument("--ann-json", required=True)
@@ -190,7 +238,7 @@ def main(argv=None):
     ap.add_argument("--val-img-dir", required=True)
     ap.add_argument("--val-ann-json", required=True)
     ap.add_argument("--val-samples", required=True)
-    ap.add_argument("--backbone-ckpt", default=None, help="feat arm only (frozen Dome backbone)")
+    ap.add_argument("--backbone-ckpt", default=None, help="feat and comb arms (frozen Dome backbone; H14-B section 13.1)")
     ap.add_argument("--n-cls", type=int, default=8, help="number of classes used by the class embedding (real: 8 for AI-TOD-v2, synthetic: 1)")
     ap.add_argument("--c", type=float, default=2.0)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -206,6 +254,10 @@ def main(argv=None):
                     help="shift-sign (addendum section 11): predict the direction of the injected centre shift; needs --perturb-center > 0")
     ap.add_argument("--edge-subset", default="all", choices=("all", "clean", "touched", "nonlattice", "lattice"),
                     help="addendum section 12: lattice target only on this edge subset, train and val (h14c_provenance)")
+    ap.add_argument("--early-stop", action="store_true",
+                    help="section 13.2: validate per epoch (CE on val), stop if val CE has not decreased for 2 consecutive epochs, predict with best-epoch weights")
+    ap.add_argument("--early-stop-patience", type=int, default=2,
+                    help="section 13.2 fixed rule: stop when current and previous epoch both > running min (default 2)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -235,9 +287,9 @@ def main(argv=None):
 
     model = make_model(a.arm, a.c, a.n_cls)
     backbone = None
-    if a.arm == "feat":
+    if a.arm in ("feat", "comb"):
         if not a.backbone_ckpt:
-            sys.exit("feat arm needs --backbone-ckpt")
+            sys.exit(f"{a.arm} arm needs --backbone-ckpt")
         backbone = load_backbone(a.backbone_ckpt, device)
     amp = not a.no_amp
 
@@ -245,6 +297,7 @@ def main(argv=None):
         arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
         n_cls=a.n_cls, n_params_trainable=n_params(model),
         perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, edge_subset=a.edge_subset,
+        early_stop=bool(a.early_stop), early_stop_patience=int(a.early_stop_patience),
         samples=a.samples, samples_sha256=sha256(a.samples),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         ann_json=a.ann_json, val_ann_json=a.val_ann_json,
@@ -255,7 +308,8 @@ def main(argv=None):
     )
     log = lambda m: print(m, flush=True)   # noqa: E731
     res.update(train_epochs(model, train_s, train_paths, lr=a.lr, epochs=a.epochs, batch_images=a.batch_images,
-                            seed=a.seed, device=device, workers=a.workers, amp=amp, backbone=backbone, log=log))
+                            seed=a.seed, device=device, workers=a.workers, amp=amp, backbone=backbone, log=log,
+                            val_samples=val_s, val_paths=val_paths, early_stop=a.early_stop, patience=a.early_stop_patience))
 
     k_val = predict(model, val_s, val_paths, device=device, batch_images=a.batch_images, amp=amp, workers=a.workers, backbone=backbone)
     res["accuracy_val"] = acc_in_range(k_val, val_s)

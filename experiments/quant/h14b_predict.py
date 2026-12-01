@@ -41,9 +41,9 @@ def main(argv=None):
     model = make_model(ck["arm"], ck["c"], ck["n_cls"])
     model.load_state_dict(ck["state_dict"])
     backbone = None
-    if ck["arm"] == "feat":
+    if ck["arm"] in ("feat", "comb"):
         if not a.backbone_ckpt:
-            sys.exit("feat classifier needs --backbone-ckpt")
+            sys.exit(f"{ck['arm']} classifier needs --backbone-ckpt")
         backbone = load_backbone(a.backbone_ckpt, device)
     s = D.load_samples(a.samples)
     fn = D.file_names(json.load(open(a.ann_json, encoding="utf-8")))

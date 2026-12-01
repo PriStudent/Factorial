@@ -157,3 +157,46 @@ H14-B 最终报告须给出以下陈述之一（按实际结果），每个都�
 次要（描述）：C3 分类器在 `nonlattice` 子集上的 head−box。
 
 **限制**：holdout、单一检测器（Dome-S 种子 0 的预测）；不用于 test。
+
+## 13 增补（2026-12-01，**预登记，在本节任何运行前写入**）——补做 P2 关口的三项缺口
+
+**背景（如实记录）**：P2 第二次关口（docs/gates/P2.md 第二次报告）判定未通过，缺口三项：(1) comb 臂（head+feat 拼接）未实现、未运行；(2) `h14b_train` 没有早停，9 个 B3 holdout 固定跑 8 epoch（偏离 §6 step 3）；(3) §4 鲁棒性侧写未运行，子集定义未写死。本节把三项的实现与判定规则在运行前全部写死。
+
+### 13.1 comb 臂（head+feat 拼接）
+
+**实现**：`Refiner(arm="comb", c, n_cls)` 的窗口同时含 head（原图 3 通道 64×64）与 feat（骨干 4 层各经 1×1 降维到 64 通道的 64×64），沿通道维拼接 (3 + 256 = 259 ch)。网络其余部分（卷积块 32/64/96/128、GAP、MLP）与 head/feat 共用（`experiments.h12.model.RefineNet`，只把 `in_ch` 改为 259）。前向需要骨干，和 feat 臂一样接 `--backbone-ckpt`。
+
+**数据流**：AI-TOD 全部 800×800，`load_image_dome` 的 resize 为恒等；comb 用 `MODE="dome"` 的张量既作 head 窗口源（to_float 后直接采样），也作骨干输入。非 800×800 输入直接报错（AI-TOD 以外不用 comb）。
+
+**单元测试**：(a) 可训练参数量 = head 参数量 + feat 降维 4 层参数量；(b) 固定种子 2 次训练逐位相同（CPU）；(c) 800×800 输入下，comb 窗口前 3 通道 = head 窗口，后 256 通道 = feat 窗口（比较）；(d) 非 800×800 输入报错。
+
+**运行**：AI-TOD-v2 train_sub 种子 0 样本训练、holdout 评估，`--epochs 8`、`lr 1e-3`、`c 2`、3 个种子（0/1/2），同 B3 其它臂。运行前写死的判定规则：comb − box 差的按图像配对 bootstrap 95% CI（n_boot=500，seed=0；只计 gt<16 px、|p−g|<1 的边）：
+- 3 个种子下界都 > 0 且相对 box 差 ≥ 0.005 → "信号在 head+feat 的联合特征中可取出"（新增 §3.3 第 5 行）。若此行成立，B4 以同一规则判定；
+- 任一种子 CI 含 0 → comb 不比 box 可靠更好，与 head、feat 的 holdout 结果一致。
+
+### 13.2 早停（val loss 2 epoch 不降则停）
+
+**实现**：`h14b_train` 每个 epoch 结束后在 val_samples 上一次 forward，计算 cross-entropy（与训练同样的 ignore_index=-100、同样的 in-range 掩码），记入 `val_ce_per_epoch`。规则：从 epoch 2 起，若 `val_ce[ep] > min(val_ce[:ep])` 且 `val_ce[ep-1] > min(val_ce[:ep-1])` → 停止；保存**最小 val_ce** 的权重用于预测（tiebreak：取更早的 epoch）。`--epochs` 仍为上限。`stopped_at_epoch` 与 `best_epoch` 写入 metrics.json。固定预算 8 epoch；comb 与原 3 臂同。
+
+**单元测试**：(a) 全程 val_ce 单调下降 → 不触发早停，跑满 epochs；(b) 故意构造一个人为 val_ce 序列 [0.5, 0.4, 0.3, 0.35, 0.4, 0.28, ...] 使早停规则第 5 个 epoch 触发（epoch 3、4 都比 min=0.3 高），函数返回 best_epoch=2；(c) 加载 best weights 的 predict 与保存时 argmax 的 predict 等价。
+
+**运行**：**重新运行**全部 B3 holdout（box、head、feat 各 3 种子，共 9 个），加 comb 3 种子，共 12 个 run；注册为 `P2-H14B-B3-ES-*` 系列（ES = early-stop），与既有 `P2-H14B-B3-HO-*`（固定 8 epoch）**并存**，不覆盖。原 `B3-HO-*` 作为"偏离预登记"的历史记录保留。P2 第三次关口使用 `B3-ES-*`。
+
+**判定规则（运行前写死，对 B3-ES-* 使用）**：与原 §3.2 同——head−box、feat−box、comb−box 的 3 种子 CI 下界都 > 0 且差 ≥ 0.005 → 该臂"信号在像素/特征/联合中可取出"；任一 CI 含 0 → 零结果。
+
+### 13.3 §4 鲁棒性侧写（H14-A 在双种子一致子集上复测）
+
+**动机**：按 §4 与 TOLF（34.2% 噪声）提示，检验 H14-A 的 oracle 地板是否在"两个独立训练种子都认为非背景"的框子集上仍成立。
+
+**子集定义（运行前写死）**：对 AI-TOD-v2 test 的每个 GT 框 g，保留 g 当且仅当 OURS-S0（P2-H14A-OURS-S0）与 OURS-S1（P2-H14A-OURS-S1）的 CEIL 预测里**都**存在 ≥1 个预测 p 满足 **IoU(p, g) ≥ 0.5 且 p.score ≥ 0.3**。这两个阈值与 `eval.evaluate` 默认报告的 AP50 门槛与 Dome-DETR 官方后处理的分数门槛同数量级，运行前写死，不许改。filter 脚本：`experiments/quant/consensus_subset.py`（新增），输入两个预测 json、GT json，输出过滤后的 GT json 与被保留/被丢弃框数的摘要。单元测试：(a) 完全重叠时所有框保留；(b) 两组预测无重叠时全部丢弃；(c) 单边重叠也丢弃；(d) 过滤后 json 的 image_id、category_id 一一对应原输入。
+
+**运行**：
+- 6 个臂（OURS-S0/S1/S2、DOMES、DOMEM、DOMEL）× 2 个解码（CEIL、ORACLE-PE）× 过滤后 GT = 12 次 `eval.evaluate`。为节省时间，仅重评留下的 image_id 子集（过滤后 GT 为空的 image 整个移除）；每次 run.py 产出一个新 run_dir。
+- 6 次 `eval.compare` paired bootstrap（ORACLE-PE − CEIL，n_boot=500，seed=0），同原 §2。
+
+**运行前写死的判定规则**：对 AP_vt（very tiny）：
+- 6 个臂的 CI 下界都 > 0 → H14-A 鲁棒（§4 原条件）。
+- 6 个臂中 ≥ 1 个 CI 含 0 → "部分撤回"，在 PROTOCOL 中标注哪个臂上标注噪声压缩了 oracle 地板；原 H14-A 数字不删除。
+- 全部 CI 含 0 → 完全撤回 H14-A 的 AP_vt 地板主张；保留 AP、AP75 的地板是否成立再按同规则审视。
+
+**限制**：子集定义依赖我们的 Dome-S 短配方检测器（12 epoch），这本身就是"弱检测器"；若其漏检高尺寸档的真实框，可能过度收缩子集。但：原 H14-A 的地板是**AP_vt 的差**，其对分母（GT 数）不敏感，因此过度收缩不会人工创造地板。
