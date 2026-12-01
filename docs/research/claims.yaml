@@ -7894,3 +7894,1497 @@ claims:
   value: 0.2465698776240201
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-ALL-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，全部尺寸：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.all.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TRAINVAL-ALL-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，全部尺寸：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.all.exact_identity
+  value: 0.24682452188084167
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-ALL-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，全部尺寸：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.all.n
+  value: 41726.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-VERYTINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，very tiny（<8 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.verytiny.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TRAINVAL-VERYTINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，very tiny（<8 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.verytiny.exact_identity
+  value: 0.2082444918265814
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-VERYTINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，very tiny（<8 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.verytiny.n
+  value: 9849.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-TINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，tiny（8–16 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.tiny.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TRAINVAL-TINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，tiny（8–16 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.tiny.exact_identity
+  value: 0.25526775619282555
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-TINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 trainval，tiny（8–16 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.visdrone.by_band.tiny.n
+  value: 19458.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-XVIEW-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.xview.all.even_w
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-XVIEW-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.xview.all.even_h
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-VISDRONE-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.visdrone.all.even_w
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-VISDRONE-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.visdrone.all.even_h
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-DOTA-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.dota.all.even_w
+  value: 0.4995343324019981
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-DOTA-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.dota.all.even_h
+  value: 0.49948353230039794
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-DIOR-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.dior.all.even_w
+  value: 0.5023997924503827
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-DIOR-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.dior.all.even_h
+  value: 0.5055130367103385
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-AIRBUS-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.airbus.all.even_w
+  value: 0.5090924051674484
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TRAINVAL-PAR-AIRBUS-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 trainval 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_trainval.parity.airbus.all.even_h
+  value: 0.4904961737842508
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-ALL-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，全部尺寸：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.all.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TEST-ALL-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，全部尺寸：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.all.exact_identity
+  value: 0.24556923234077327
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-ALL-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，全部尺寸：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.all.n
+  value: 39158.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-VERYTINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，very tiny（<8 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.verytiny.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TEST-VERYTINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，very tiny（<8 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.verytiny.exact_identity
+  value: 0.2072072072072072
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-VERYTINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，very tiny（<8 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.verytiny.n
+  value: 9546.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-TINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，tiny（8–16 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.tiny.exact_roundtrip
+  value: 1.0
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V1-TEST-TINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，tiny（8–16 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.tiny.exact_identity
+  value: 0.25330750069194574
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-TINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v1 test，tiny（8–16 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.visdrone.by_band.tiny.n
+  value: 18065.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-XVIEW-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.xview.all.even_w
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-XVIEW-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.xview.all.even_h
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-VISDRONE-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.visdrone.all.even_w
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-VISDRONE-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.visdrone.all.even_h
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-DOTA-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.dota.all.even_w
+  value: 0.5012170284635636
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-DOTA-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.dota.all.even_h
+  value: 0.5062838408424818
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-DIOR-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.dior.all.even_w
+  value: 0.4923165302312222
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-DIOR-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.dior.all.even_h
+  value: 0.4962659773086313
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-AIRBUS-EVENW
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.airbus.all.even_w
+  value: 0.49689541166034995
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V1-TEST-PAR-AIRBUS-EVENH
+  statement: H14-B §12 C1：AI-TOD v1 test 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v1_test.parity.airbus.all.even_h
+  value: 0.49560519312958634
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-ALL-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，全部尺寸：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.all.exact_roundtrip
+  value: 0.93488448767162
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TRAINVAL-ALL-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，全部尺寸：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.all.exact_identity
+  value: 0.23363869721875516
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-ALL-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，全部尺寸：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.all.n
+  value: 42463.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-VERYTINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，very tiny（<8 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.verytiny.exact_roundtrip
+  value: 0.9383942766295708
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TRAINVAL-VERYTINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，very tiny（<8 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.verytiny.exact_identity
+  value: 0.20180842607313196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-VERYTINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，very tiny（<8 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.verytiny.n
+  value: 10064.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-TINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，tiny（8–16 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.tiny.exact_roundtrip
+  value: 0.9349258234850389
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TRAINVAL-TINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，tiny（8–16 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.tiny.exact_identity
+  value: 0.24123711340206186
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-TINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 trainval，tiny（8–16 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.visdrone.by_band.tiny.n
+  value: 19885.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-XVIEW-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.xview.all.even_w
+  value: 0.9284471683410206
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-XVIEW-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.xview.all.even_h
+  value: 0.9298835323603125
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-VISDRONE-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.visdrone.all.even_w
+  value: 0.9699974095094553
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-VISDRONE-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.visdrone.all.even_h
+  value: 0.9725879000541648
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-DOTA-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.dota.all.even_w
+  value: 0.49922376076149855
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-DOTA-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.dota.all.even_h
+  value: 0.49952171117627686
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-DIOR-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.dior.all.even_w
+  value: 0.49879939969984993
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-DIOR-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.dior.all.even_h
+  value: 0.49939969984992494
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-AIRBUS-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.airbus.all.even_w
+  value: 0.5074626865671642
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TRAINVAL-PAR-AIRBUS-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 trainval 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_trainval.parity.airbus.all.even_h
+  value: 0.49353746730266196
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-ALL-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，全部尺寸：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.all.exact_roundtrip
+  value: 0.947004436953127
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TEST-ALL-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，全部尺寸：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.all.exact_identity
+  value: 0.23312594502144116
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-ALL-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，全部尺寸：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.all.n
+  value: 40343.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-VERYTINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，very tiny（<8 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.verytiny.exact_roundtrip
+  value: 0.9471694358770272
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TEST-VERYTINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，very tiny（<8 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.verytiny.exact_identity
+  value: 0.1960003979703512
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-VERYTINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，very tiny（<8 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.verytiny.n
+  value: 10051.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-TINY-RT
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，tiny（8–16 px）：往返变换后精确一致率（判定：v1 两个划分 ≥0.95 → 机制成立）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.tiny.exact_roundtrip
+  value: 0.9453862660944206
+  tol: 1.0e-09
+  status: supports
+- id: P2-H14B-C1-V2-TEST-TINY-ID
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，tiny（8–16 px）：只减裁剪偏移（不做往返）的精确一致率（对照）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.tiny.exact_identity
+  value: 0.24104077253218884
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-TINY-N
+  statement: H14-B §12 C1（docs/phases/P2_H14B_resolution_signal.md §12，确定性）：用 wwtool@efa3526 wwtool/transforms/bbox.py 的 xyxy2cxcywh+cxcywh2xyxy 往返（cx=(xmin+xmax)//2，xmin=cx-w//2，xmax=cx+w//2）处理 VisDrone 原始标注（raw/visdrone，去类别 0、11）并减去裁剪偏移，与 AI-TOD 的 VisDrone 框逐框精确比对。AI-TOD v2 test，tiny（8–16 px）：参与比对的 AI-TOD VisDrone 框数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.visdrone.by_band.tiny.n
+  value: 18640.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-XVIEW-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.xview.all.even_w
+  value: 0.9322175176972618
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-XVIEW-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 xview（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.xview.all.even_h
+  value: 0.9332293822235308
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-VISDRONE-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.visdrone.all.even_w
+  value: 0.9747415908583893
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-VISDRONE-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 visdrone（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.visdrone.all.even_h
+  value: 0.9762536251642169
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-DOTA-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.dota.all.even_w
+  value: 0.500730675952988
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-DOTA-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 dota（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.dota.all.even_h
+  value: 0.5065605372800199
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-DIOR-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.dior.all.even_w
+  value: 0.4945482866043614
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-DIOR-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 dior（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.dior.all.even_h
+  value: 0.49832254972441886
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-AIRBUS-EVENW
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，宽为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.airbus.all.even_w
+  value: 0.4992292446597666
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C1-V2-TEST-PAR-AIRBUS-EVENH
+  statement: H14-B §12 C1：AI-TOD v2 test 中来源为 airbus（按文件名判定，h14c_provenance.source_of）的全部框，高为偶数的比例（四舍五入到整数后）。
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124858-s0/metrics.json
+  json_path: v2_test.parity.airbus.all.even_h
+  value: 0.49577919694634076
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: acc_a
+  value: 0.530589492265527
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: acc_b
+  value: 0.5307288521391741
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: comparison.delta
+  value: -0.0018622067766884555
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.006186782327577607
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S0-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124923-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.002204679361068272
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: acc_a
+  value: 0.5296139731499977
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: acc_b
+  value: 0.5303572258094486
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: comparison.delta
+  value: -0.0026841985102674833
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.007664823183598701
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S1-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124927-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.0024864817325033588
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: acc_a
+  value: 0.5303107725182329
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: acc_b
+  value: 0.5302643192270172
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0014605562225842525
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0038737880206240506
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-CLEAN-S2-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124931-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.00822451746613815
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: acc_a
+  value: 0.5431224041045688
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: acc_b
+  value: 0.5415750468279176
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 12279.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.0028240709740299324
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.00108387601722819
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S0-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124935-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.005067310497703476
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: acc_a
+  value: 0.542470885251242
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: acc_b
+  value: 0.5415750468279176
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 12279.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0011359111693346388
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0037138795921977056
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S1-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124938-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.005091852850988518
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: acc_a
+  value: 0.5431224041045688
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: acc_b
+  value: 0.5415750468279176
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 12279.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.003948210988175107
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.001868228631085264
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-TOUCHED-S2-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 touched：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124942-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.006588549810174731
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: acc_a
+  value: 0.5203588681849551
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: acc_b
+  value: 0.5205889118932597
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: comparison.delta
+  value: -0.000366576792660384
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.005448296359141947
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S0-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 0：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124946-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.003850016149809748
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: acc_a
+  value: 0.5201288244766505
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: acc_b
+  value: 0.5202438463308029
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: comparison.delta
+  value: -0.0009351271912546421
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.008393260051041913
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S1-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 1：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124949-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.00578584709589611
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-HEADACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: acc_a
+  value: 0.5200138026224983
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-BOXACC
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: acc_b
+  value: 0.5200138026224983
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-N
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-DELTA
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0021082804364538107
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-CILO
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.008160956077042248
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C2-NONLATTICE-S2-CIHI
+  statement: H14-B §12 C2（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。B3 已有 head、box 分类器（在全部边上训练）重评，不重训；只作描述，种子 2：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-124953-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.013179255482983552
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S0-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: acc_a
+  value: 0.5442467598829377
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S0-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: acc_b
+  value: 0.5402982301296047
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S0-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S0-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box（按图像差的均值）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.00918559869125347
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S0-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0021543396712439132
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S0-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131940-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.021291136661675217
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S1-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: acc_a
+  value: 0.5408556696241928
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S1-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: acc_b
+  value: 0.5396014307613695
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S1-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S1-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box（按图像差的均值）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0012968226043840049
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S1-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.010246876717243223
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S1-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131944-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.01196764860633258
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S2-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: acc_a
+  value: 0.5405304965856831
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S2-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: acc_b
+  value: 0.5421099084870163
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S2-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 21527.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-CLEAN-S2-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box（按图像差的均值）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0022512160727569033
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S2-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）（判定：3 个种子 CI 下界都 > 0 才算 clean 边的标注随图像变化；否则工具链移位不足以解释 B3）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0028357459824443474
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-CLEAN-S2-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 clean：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131948-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.007558828279485099
+  tol: 1.0e-09
+  status: refutes
+- id: P2-H14B-C3-NONLATTICE-S0-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: acc_a
+  value: 0.5539452495974235
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S0-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: acc_b
+  value: 0.5452035886818496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S0-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S0-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.01715542317629165
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S0-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.004066282609964813
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S0-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 0：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131952-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.03636608335813451
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: acc_a
+  value: 0.5458937198067633
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: acc_b
+  value: 0.5432482171612606
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0012146422830256582
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.020413083791894753
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S1-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 1：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131955-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.02064730251610251
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-HEADACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: acc_a
+  value: 0.5453186105360018
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-BOXACC
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：box（无图像对照）准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: acc_b
+  value: 0.5489993098688751
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-N
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：参与计分的边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 8694.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-DELTA
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box（按图像差的均值）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.005587088611198818
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-CILO
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0031835442639169837
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-C3-NONLATTICE-S2-CIHI
+  statement: H14-B §12 C3（holdout P2-H14-20261127-101235-s0，gt sqrt(w*h)<16 px，|p-g|<1；边子集 nonlattice：clean = DOTA/DIOR/Airbus 全部边 + xView/VisDrone 左、上边；touched = xView/VisDrone 右、下边；nonlattice = DOTA/DIOR/Airbus 全部边）。head、box 只在 clean 边上重训（--edge-subset clean，其余同 B3），种子 2：head − box 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-131959-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.015230648006183192
+  tol: 1.0e-09
+  status: neutral
