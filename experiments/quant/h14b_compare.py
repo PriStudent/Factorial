@@ -8,6 +8,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from experiments.quant.h14b_train import masked_targets, paired_delta_ci, perturb_center
 from experiments.h12 import data as D
+from experiments.quant.h14c_provenance import edge_keep_mask
 
 
 def sha256(p):
@@ -32,11 +33,19 @@ def main(argv=None):
     ap.add_argument("--perturb-center", type=float, default=0.0, help="must match the classifiers' val shift (h14b_train)")
     ap.add_argument("--perturb-seed", type=int, default=101, help="val shift seed = h14b_train --perturb-seed + 1")
     ap.add_argument("--target", default="lattice", choices=("lattice", "shift-sign"))
+    ap.add_argument("--edge-subset", default="all", choices=("all", "clean", "touched", "nonlattice", "lattice"),
+                    help="addendum section 12: score only this edge subset (needs --val-ann-json)")
+    ap.add_argument("--val-ann-json", default=None)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     k_a = np.load(a.pred_a); k_b = np.load(a.pred_b)
     val = perturb_center(D.load_samples(a.val_samples), a.perturb_center, a.perturb_seed, a.target == "shift-sign")
     n_all = len(val["image_id"])
+    if a.edge_subset != "all":
+        if not a.val_ann_json:
+            sys.exit("--edge-subset needs --val-ann-json")
+        fn = D.file_names(json.load(open(a.val_ann_json, encoding="utf-8")))
+        val = dict(val, edge_keep=edge_keep_mask(val["image_id"], fn, a.edge_subset))
     if a.max_side is not None:
         keep = np.sqrt(val["gbox"][:, 2] * val["gbox"][:, 3]) < a.max_side
         val = {k: v[keep] for k, v in val.items()}
@@ -48,7 +57,7 @@ def main(argv=None):
         pred_a=a.pred_a, pred_b=a.pred_b, pred_a_sha256=sha256(a.pred_a), pred_b_sha256=sha256(a.pred_b),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         name_a=a.name_a, name_b=a.name_b, n_boot=a.n_boot, seed=a.seed,
-        max_side=a.max_side, perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, n_samples_all=int(n_all), n_samples_kept=int(len(val["image_id"])),
+        max_side=a.max_side, perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, edge_subset=a.edge_subset, n_samples_all=int(n_all), n_samples_kept=int(len(val["image_id"])),
         n_inrange_edges=int(inr.sum()), acc_a=acc(k_a), acc_b=acc(k_b),
         comparison=dict(delta=r["delta"], ci95=r["ci95"], ci_excludes_0=r["ci_excludes_0"],
                         n_images=r["n_images"]),

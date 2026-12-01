@@ -137,3 +137,23 @@ H14-B 最终报告须给出以下陈述之一（按实际结果），每个都�
 - σ = 0.5 px，head 与 box 各 3 个种子：**不依赖标注的亚像素可见性**。判定：3 个种子 head−box CI 下界都 > 0 → 真实图像能显示已知 0.5 px 位移；§10 的失败则归因于目标里的标注（g 与真实位置的偏差），不是图像。任一种子 CI 含 0 → 真实图像读不出 0.5 px 位移（图像侧），§10 结论成立。
 
 **限制**：可观测量是 (p+d) − c，其中检测器自身误差 p − c 未知且混在里面；因此 σ=0.5 的结果是"在本检测器预测附近"的可见性，不是绝对的图像分辨率。holdout，探索，不用于 test。
+
+## 12 增补（2026-12-01，**探索，非预登记**；在 §11 之后、在本节任何登记运行之前写入）——Q-V2-4 成因
+
+**探索发现（草稿脚本，未登记，只用于提出本节的检验）**：
+- AI-TOD-v2 中来自 xView、VisDrone 的框宽、高约 93–97% 为偶数；DOTA、DIOR、Airbus-Ship 约 50%。AI-TOD v1（`aitod_trainval_v1_1.0.json`）中 xView、VisDrone 为 100% 偶数。
+- VisDrone 原始标注（`raw/visdrone`）与 AI-TOD-v2 对照：左/上边不变，源宽（高）为奇数时宽（高）恰好少 1。
+- 代码来源（只读克隆，未运行）：AI-TOD@7f56cb6 `aitodtoolkit/generate_aitod_imgs.py:210,243` 对 xView 框做 `wwtool.xyxy2cxcywh` → 平移 → `wwtool.cxcywh2xyxy`；wwtool@efa3526（2019-12-23）`wwtool/transforms/bbox.py` 中为 `cx=(xmin+xmax)//2`、`xmin=cx-w//2`、`xmax=cx+w//2`。整数输入下 xmin 不变、w 为奇数时 xmax 少 1。wwtool 后续版本（≥08d055d）改为 `int(cx±w/2.0)`，不产生此现象。AI-TOD 构建时使用的 wwtool 版本未写明（**未确认**）。
+
+**机制假设**：xView、VisDrone 的右/下边在源尺寸为奇数时被确定性地内移 1 px，这一移位取决于源标注宽高的奇偶，与图像中的亚像素位置无关；它会使这些边的 floor/ceil 目标对图像不可预测。左/上边，以及 DOTA/DIOR/Airbus 的全部边不受影响（"clean" 边；`experiments/quant/h14c_provenance.py: edge_keep_mask`）。
+
+**C1 机制复现（确定性）**：`python -m experiments.quant.h14c_provenance`，用 efa3526 往返变换处理 VisDrone 原始框（去掉类别 0、11，与 wwtool `visdrone_parse` 相同），统计与 AI-TOD v1、v2 VisDrone 框的精确一致率（按尺寸档），并给出各来源宽高奇偶表。判定：v1 trainval 与 test 的往返一致率都 ≥ 0.95 且高于"只平移"一致率 → VisDrone 部分的机制成立。xView 原始标注不在本机，只能写"与奇偶数据一致"。
+
+**C2 分层重评（不重训）**：用 B3 holdout 已有的 head、box 预测（种子 0–2），`h14b_compare --max-side 16 --edge-subset {clean, touched, nonlattice}`。只作描述，不作判定（分类器在含被移位边的目标上训练）。
+
+**C3 决定性检验**：head 与 box 用 `--edge-subset clean` 在 train_sub 上重训（其余参数与 B3 相同），种子 0–2，在 holdout clean 边（gt < 16 px）上配对 bootstrap。判定：
+- 3 个种子 head−box CI 下界都 > 0 → 被移位的边掩盖了可读信号：工具链移位是 B3 零结果的成因之一，clean 边的标注随图像变化。
+- 任一种子 CI 含 0 → clean 边的标注同样不随图像的亚像素位置变化；工具链移位真实存在但**不足以**解释 B3，剩余成因（标注者整数精度等）本数据无法再分离。
+次要（描述）：C3 分类器在 `nonlattice` 子集上的 head−box。
+
+**限制**：holdout、单一检测器（Dome-S 种子 0 的预测）；不用于 test。

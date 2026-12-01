@@ -28,6 +28,7 @@ from experiments.h12 import geometry as G  # noqa: E402
 from experiments.h12.model import HIDDEN, Refiner, n_params  # noqa: E402
 from experiments.h12.refine import WEIGHT_DECAY, Prep, _autocast  # noqa: E402
 from experiments.quant.h14b_step0 import lattice_targets_mask  # noqa: E402
+from experiments.quant.h14c_provenance import edge_keep_mask  # noqa: E402
 
 
 IGNORE_IDX = -100
@@ -52,6 +53,8 @@ def masked_targets(samples):
         t = np.stack([d[:, 0] > 0, d[:, 1] > 0, d[:, 0] > 0, d[:, 1] > 0], 1).astype(np.int64)
         return t, np.ones_like(t, dtype=bool)
     cls, inr = lattice_targets_mask(samples["pbox"], samples["gbox"])
+    if samples.get("edge_keep") is not None:      # addendum section 12: restrict to an edge subset (h14c_provenance)
+        inr = inr & samples["edge_keep"]
     t = cls.astype(np.int64, copy=True)
     t[~inr] = IGNORE_IDX
     return t, inr
@@ -201,6 +204,8 @@ def main(argv=None):
     ap.add_argument("--perturb-seed", type=int, default=100, help="train uses this seed, val uses this seed + 1")
     ap.add_argument("--target", default="lattice", choices=("lattice", "shift-sign"),
                     help="shift-sign (addendum section 11): predict the direction of the injected centre shift; needs --perturb-center > 0")
+    ap.add_argument("--edge-subset", default="all", choices=("all", "clean", "touched", "nonlattice", "lattice"),
+                    help="addendum section 12: lattice target only on this edge subset, train and val (h14c_provenance)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -218,6 +223,11 @@ def main(argv=None):
     val_ann = json.load(open(a.val_ann_json, encoding="utf-8"))
     train_fn = D.file_names(train_ann)
     val_fn = D.file_names(val_ann)
+    if a.edge_subset != "all":
+        if ss:
+            sys.exit("--edge-subset applies to the lattice target only")
+        train_s = dict(train_s, edge_keep=edge_keep_mask(train_s["image_id"], train_fn, a.edge_subset))
+        val_s = dict(val_s, edge_keep=edge_keep_mask(val_s["image_id"], val_fn, a.edge_subset))
     train_ids, _ = D.group_by_image(train_s["image_id"])
     val_ids, _ = D.group_by_image(val_s["image_id"])
     train_paths = [os.path.join(a.img_dir, train_fn[int(i)]) for i in train_ids]
@@ -234,7 +244,7 @@ def main(argv=None):
     res = dict(
         arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
         n_cls=a.n_cls, n_params_trainable=n_params(model),
-        perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target,
+        perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, edge_subset=a.edge_subset,
         samples=a.samples, samples_sha256=sha256(a.samples),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         ann_json=a.ann_json, val_ann_json=a.val_ann_json,
