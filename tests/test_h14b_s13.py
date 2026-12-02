@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from experiments.h12.data import MODE
 from experiments.h12.model import ARMS, BACKBONE_CHANNELS, BACKBONE_STRIDES, FEAT_REDUCED, Refiner, n_params
-from experiments.quant.h14b_train import _should_stop
+from experiments.quant.h14b_train import _should_stop, apply_gpu_mem_fraction
 
 
 def test_arms_contains_comb_and_mode_is_dome():
@@ -71,6 +71,17 @@ def test_should_stop_patience_2_basic_cases():
 def test_should_stop_ties_do_not_trigger():
     # a non-strict regression (equal to running min) should not count as "worse"
     assert _should_stop([0.5, 0.3, 0.3, 0.3], 2) is False
+
+
+def test_gpu_mem_fraction_cpu_noop_and_bounds():
+    assert apply_gpu_mem_fraction(None, torch.device("cuda")) is False
+    assert apply_gpu_mem_fraction(0.5, torch.device("cpu")) is False          # no CUDA call on CPU
+    for bad in (0.0, -0.1, 1.5):
+        try:
+            apply_gpu_mem_fraction(bad, torch.device("cuda"))
+            raise AssertionError("expected ValueError")
+        except ValueError:
+            pass
 
 
 if __name__ == "__main__":

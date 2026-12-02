@@ -44,6 +44,17 @@ def sha256(path):
     return h.hexdigest()
 
 
+def apply_gpu_mem_fraction(fraction, device):
+    """Section 13.4: limit this process's CUDA caching allocator. No-op for None or non-CUDA devices; rejects values outside (0, 1]."""
+    if fraction is None or device.type != "cuda":
+        return False
+    if not (0.0 < fraction <= 1.0):
+        raise ValueError(f"--gpu-mem-fraction must be in (0, 1], got {fraction}")
+    idx = device.index if device.index is not None else torch.cuda.current_device()   # torch.device('cuda') has no index
+    torch.cuda.set_per_process_memory_fraction(float(fraction), idx)
+    return True
+
+
 def masked_targets(samples):
     """(N, 4) int64 targets in {0, 1, 2}, with out-of-range edges set to IGNORE_IDX.
     If samples carries "shift_sign" (addendum section 11, label-free sanity check), the target is instead the direction of
@@ -254,6 +265,9 @@ def main(argv=None):
                     help="shift-sign (addendum section 11): predict the direction of the injected centre shift; needs --perturb-center > 0")
     ap.add_argument("--edge-subset", default="all", choices=("all", "clean", "touched", "nonlattice", "lattice"),
                     help="addendum section 12: lattice target only on this edge subset, train and val (h14c_provenance)")
+    ap.add_argument("--gpu-mem-fraction", type=float, default=None,
+                    help="section 13.4: cap this process's CUDA allocator at this fraction of GPU memory (frees cache instead of growing; OOM instead of "
+                         "starving the Windows desktop). Does not change the maths. None = no cap")
     ap.add_argument("--early-stop", action="store_true",
                     help="section 13.2: validate per epoch (CE on val), stop if val CE has not decreased for 2 consecutive epochs, predict with best-epoch weights")
     ap.add_argument("--early-stop-patience", type=int, default=2,
@@ -265,6 +279,7 @@ def main(argv=None):
     out_dir = os.path.dirname(os.path.abspath(a.out))
     torch.backends.cudnn.benchmark = False
     torch.manual_seed(a.seed)
+    apply_gpu_mem_fraction(a.gpu_mem_fraction, device)
 
     ss = a.target == "shift-sign"
     if ss and a.perturb_center <= 0:
@@ -297,7 +312,7 @@ def main(argv=None):
         arm=a.arm, dataset_kind=a.dataset_kind, c=a.c, lr=a.lr, epochs=a.epochs, seed=a.seed,
         n_cls=a.n_cls, n_params_trainable=n_params(model),
         perturb_center=a.perturb_center, perturb_seed=a.perturb_seed, target=a.target, edge_subset=a.edge_subset,
-        early_stop=bool(a.early_stop), early_stop_patience=int(a.early_stop_patience),
+        early_stop=bool(a.early_stop), early_stop_patience=int(a.early_stop_patience), gpu_mem_fraction=a.gpu_mem_fraction,
         samples=a.samples, samples_sha256=sha256(a.samples),
         val_samples=a.val_samples, val_samples_sha256=sha256(a.val_samples),
         ann_json=a.ann_json, val_ann_json=a.val_ann_json,
