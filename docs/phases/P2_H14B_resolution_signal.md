@@ -210,3 +210,5 @@ H14-B 最终报告须给出以下陈述之一（按实际结果），每个都�
 **今后的执行规则**：任何后台链启动后，先核对进程列表中只有一个对应 python 进程，再继续；不再在命令末尾使用 `&`。feat、comb 臂逐个运行（一次只跑一个），每个结束后检查 metrics.json 再启动下一个。
 
 **GPU 显存（2026-12-02，同日追加）**：单个 feat 运行（无任何重复）就占满 24 GB 显卡中的约 23.4 GB（`nvidia-smi`，停止该进程后回落到 0.76 GB），Windows 桌面与训练争用同一张卡，存在使系统停顿的风险；该运行在第一个 epoch 之前被我手动停止（`P2-H14-20261202-132357-s0`，无 metrics，保留，不登记）。处理：`h14b_train` 增加 `--gpu-mem-fraction`（`torch.cuda.set_per_process_memory_fraction`），feat、comb 运行一律 `--gpu-mem-fraction 0.6`（约 14.4 GB，留约 10 GB 给桌面）。它只限制分配器缓存、不改计算；若真实需求超出则 OOM 报错而不是拖垮系统。核对：真实 GPU 上 3 GB 分配成功、20 GB 请求抛 `OutOfMemoryError`。首次写的版本对不带索引的 `torch.device("cuda")` 会崩溃，已在真机核对时发现并修复（`device.index` 为空时取 `torch.cuda.current_device()`）。
+
+**comb 的显存上限（2026-12-02，同日追加）**：feat 三个种子在 `--gpu-mem-fraction 0.6` 下正常完成。comb 种子 0（`P2-H14-20261202-140447-s0`）在上限内 OOM（20 秒，第一个 epoch 内；日志：需分配 3.89 GiB，已分配 6.14 GiB，另有 5.23 GiB 已保留但碎片化，上限 14.40 GiB）。原因：comb 的窗口输入由 head 窗口与 256 通道 feat 窗口 `torch.cat` 得到，比 feat 多一份完整窗口张量副本，框数很多的图像上峰值更高。该失败目录保留，不登记为结果。处理：comb 的三个种子改用 `--gpu-mem-fraction 0.75`（约 18 GB，桌面仍有约 6 GB）；不改计算、不改批大小、不改任何超参，所以与其它三个臂可比。
