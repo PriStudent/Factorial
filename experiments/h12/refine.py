@@ -63,11 +63,8 @@ class Prep:
             return
         x = DB.to_float(torch.stack([t for t, _ in imgs]).to(device, non_blocking=True))
         self.scale = [(DB.INPUT_SIZE[0] / w, DB.INPUT_SIZE[1] / h) for _, (w, h) in imgs]
-        if model.arm == "comb":                                   # section 13.1: require 800x800
-            for _, (w, h) in imgs:
-                if (w, h) != DB.INPUT_SIZE:
-                    raise ValueError(f"comb requires 800x800 inputs; got {(w, h)}")
-            self.img = [x[i] for i in range(x.shape[0])]          # same tensor is the head window source (identity resize)
+        if model.arm == "comb":                                   # section 13.5: head part from the Dome-resized tensor, at scaled coords
+            self.img = [x[i] for i in range(x.shape[0])]
         _sync(device)
         t0 = time.perf_counter()
         with torch.no_grad(), torch.autocast(device.type, enabled=False):
@@ -82,7 +79,7 @@ class Prep:
         if self.model.arm == "feat":
             return self.model.windows(xywh, reduced=[r[b] for r in self.red], scale=self.scale[b])
         if self.model.arm == "comb":
-            return self.model.windows(xywh, image=self.img[b], reduced=[r[b] for r in self.red])
+            return self.model.windows(xywh, image=self.img[b], reduced=[r[b] for r in self.red], scale=self.scale[b])
         return self.model.windows(xywh, device=self.device)
 
 

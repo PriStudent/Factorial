@@ -45,16 +45,20 @@ def test_comb_windows_match_head_and_feat_concat_on_800x800():
     torch.testing.assert_close(w_comb[:, 3:], w_feat)
 
 
-def test_comb_windows_reject_non_identity_scale():
+def test_comb_windows_use_scaled_coords_for_both_parts():
+    # section 13.5: non-800 originals -> Dome-resized tensor, both window parts sampled at coordinates * scale
+    from experiments.h12.model import grid_tensors, sample_windows
+    torch.manual_seed(1)
     comb = Refiner("comb", 2.0, 8)
-    image = torch.rand(3, 400, 400)
-    reduced = [torch.rand(FEAT_REDUCED, 400 // s, 400 // s) for s in BACKBONE_STRIDES]
-    xywh = np.array([[10.0, 10.0, 5.0, 5.0]], np.float64)
-    try:
-        comb.windows(xywh, image=image, reduced=reduced, scale=(2.0, 2.0))
-        raise AssertionError("expected ValueError")
-    except ValueError:
-        pass
+    image = torch.rand(3, 800, 800)
+    reduced = [torch.rand(FEAT_REDUCED, 800 // s, 800 // s) for s in BACKBONE_STRIDES]
+    xywh = np.array([[100.0, 200.0, 7.0, 6.0]], np.float64)
+    sc = (800 / 799.0, 800 / 801.0)
+    w = comb.windows(xywh, image=image, reduced=reduced, scale=sc)
+    xs, ys = grid_tensors(xywh, 2.0, image.device)
+    torch.testing.assert_close(w[:, :3], sample_windows(image, xs * sc[0], ys * sc[1], 1))
+    w1 = comb.windows(xywh, image=image, reduced=reduced, scale=(1.0, 1.0))
+    assert not torch.allclose(w, w1)                       # scale really changes the sampled region
 
 
 def test_should_stop_patience_2_basic_cases():

@@ -93,16 +93,16 @@ class Refiner(nn.Module):
     def windows(self, xywh, image=None, reduced=None, device=None, scale=(1.0, 1.0)):
         """一张图：image 原图 (3, H, W) float [0,1]（head、comb）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat、comb），
         它们来自 Dome 预处理后的 800×800 输入，scale = (800/W, 800/H) 把原图坐标换到该输入；box 臂不用图像。
-        comb（section 13.1）：head 窗口（3 ch）与 feat 窗口（256 ch）沿通道维拼接；要求原图 = Dome 预处理分辨率（800×800）。"""
+        comb（section 13.1、13.5）：head 窗口（3 ch）与 feat 窗口（256 ch）沿通道维拼接；image 是 Dome 预处理后的 800×800 张量，两部分都在缩放后的坐标上采样
+        （原图为 800×800 时 scale = 1，与 head 臂逐位相同）。"""
         n = len(xywh)
         if self.arm == "box":
             return torch.zeros((n, 3, G.OUT, G.OUT), device=device)
         if self.arm == "comb":
             if image is None or reduced is None:
                 raise ValueError("comb needs both image and reduced")
-            if scale != (1.0, 1.0):
-                raise ValueError(f"comb requires original image = Dome input ({scale=})")
             xs, ys = grid_tensors(xywh, self.c, image.device)
+            xs, ys = xs * scale[0], ys * scale[1]     # section 13.5: image is the Dome-resized 800x800 tensor; identity for 800x800 originals
             w_head = sample_windows(image, xs, ys, 1)
             w_feat = torch.cat([sample_windows(f, xs, ys, s) for f, s in zip(reduced, BACKBONE_STRIDES)], dim=1)
             return torch.cat([w_head, w_feat], dim=1)
