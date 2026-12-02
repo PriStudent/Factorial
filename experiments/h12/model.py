@@ -64,7 +64,16 @@ class RefineNet(nn.Module):
         nn.init.zeros_(self.mlp[-1].bias)
 
     def forward(self, win, scal, cls):
-        f = self.conv(win).mean(dim=(2, 3))
+        if isinstance(win, tuple):
+            # section 13.6: win = (a, b) are the channel groups of one concatenated window. conv(cat[a, b]) = conv_a(a) + conv_b(b) with the
+            # same weight split along input channels, so the large concatenated tensor is never materialised (same parameters, same function).
+            first = self.conv[0]
+            a_ch = win[0].shape[1]
+            w = first.weight
+            x = F.conv2d(win[0], w[:, :a_ch], None, first.stride, first.padding) +                 F.conv2d(win[1], w[:, a_ch:], None, first.stride, first.padding)
+            f = self.conv[1:](x).mean(dim=(2, 3))
+        else:
+            f = self.conv(win).mean(dim=(2, 3))
         return self.mlp(torch.cat([f, scal, self.emb(cls)], dim=1))
 
 
@@ -90,7 +99,7 @@ class Refiner(nn.Module):
         """feats: 骨干 4 层输出（B, C_l, H_l, W_l）→ 降维后的 4 层（B, 64, H_l, W_l）。"""
         return [r(f) for r, f in zip(self.reduce, feats)]
 
-    def windows(self, xywh, image=None, reduced=None, device=None, scale=(1.0, 1.0)):
+    def windows(self, xywh, image=None, reduced=None, device=None, scale=(1.0, 1.0), parts=False):
         """一张图：image 原图 (3, H, W) float [0,1]（head、comb）；reduced：该图 4 层降维特征 [(64, H_l, W_l)]（feat、comb），
         它们来自 Dome 预处理后的 800×800 输入，scale = (800/W, 800/H) 把原图坐标换到该输入；box 臂不用图像。
         comb（section 13.1、13.5）：head 窗口（3 ch）与 feat 窗口（256 ch）沿通道维拼接；image 是 Dome 预处理后的 800×800 张量，两部分都在缩放后的坐标上采样
@@ -105,6 +114,8 @@ class Refiner(nn.Module):
             xs, ys = xs * scale[0], ys * scale[1]     # section 13.5: image is the Dome-resized 800x800 tensor; identity for 800x800 originals
             w_head = sample_windows(image, xs, ys, 1)
             w_feat = torch.cat([sample_windows(f, xs, ys, s) for f, s in zip(reduced, BACKBONE_STRIDES)], dim=1)
+            if parts:                                  # section 13.6: keep the two channel groups separate (no concatenated copy)
+                return w_head, w_feat
             return torch.cat([w_head, w_feat], dim=1)
         ref = image if self.arm == "head" else reduced[0]
         xs, ys = grid_tensors(xywh, self.c, ref.device)

@@ -111,7 +111,11 @@ def _batches_over(samples, paths, model, device, batch_images, rng, amp, workers
         sel = np.concatenate([np.arange(*offs[i]) for i in idx])
         with _autocast(device, amp):
             prep = Prep(model, imgs, backbone, device, [0.0])
-            win = torch.cat([prep.windows(b, samples["pbox"][offs[i][0]:offs[i][1]]) for b, i in enumerate(idx)])
+            wl = [prep.windows(b, samples["pbox"][offs[i][0]:offs[i][1]]) for b, i in enumerate(idx)]
+            if wl and isinstance(wl[0], tuple):       # comb (section 13.6): concatenate each channel group over the batch separately
+                win = tuple(torch.cat([w[k] for w in wl]) for k in range(len(wl[0])))
+            else:
+                win = torch.cat(wl)
             out = model(win, scal[sel].to(device), cls[sel].to(device))
         yield sel, out.float().reshape(-1, 4, 3)
 

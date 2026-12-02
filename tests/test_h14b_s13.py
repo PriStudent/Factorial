@@ -61,6 +61,37 @@ def test_comb_windows_use_scaled_coords_for_both_parts():
     assert not torch.allclose(w, w1)                       # scale really changes the sampled region
 
 
+def test_comb_split_conv_equals_concatenated_conv():
+    # section 13.6: forward on (w_head, w_feat) must equal forward on cat([w_head, w_feat]) (same parameters)
+    torch.manual_seed(2)
+    comb = Refiner("comb", 2.0, 8).eval()
+    for p in comb.net.mlp[-1].parameters():                  # zero-init head would hide differences: randomise it
+        torch.nn.init.normal_(p, std=0.5)
+    image = torch.rand(3, 800, 800)
+    reduced = [torch.rand(FEAT_REDUCED, 800 // s, 800 // s) for s in BACKBONE_STRIDES]
+    xywh = np.array([[100.3, 200.1, 7.0, 6.0], [50.0, 60.0, 10.0, 9.0], [300.0, 310.0, 5.0, 5.0]], np.float64)
+    cat = comb.windows(xywh, image=image, reduced=reduced, scale=(1.0, 1.0))
+    parts = comb.windows(xywh, image=image, reduced=reduced, scale=(1.0, 1.0), parts=True)
+    assert isinstance(parts, tuple) and parts[0].shape[1] == 3 and parts[1].shape[1] == 256
+    scal = torch.rand(3, 3)
+    cls = torch.tensor([0, 3, 7])
+    with torch.no_grad():
+        a = comb(cat, scal, cls)
+        b = comb(parts, scal, cls)
+    assert a.abs().max() > 1e-3
+    torch.testing.assert_close(a, b, rtol=1e-4, atol=1e-4)
+    # gradients agree too
+    comb.train()
+    for p in comb.parameters():
+        p.grad = None
+    comb(cat, scal, cls).sum().backward()
+    g_cat = comb.net.conv[0].weight.grad.clone()
+    for p in comb.parameters():
+        p.grad = None
+    comb(parts, scal, cls).sum().backward()
+    torch.testing.assert_close(comb.net.conv[0].weight.grad, g_cat, rtol=1e-3, atol=1e-4)
+
+
 def test_should_stop_patience_2_basic_cases():
     assert _should_stop([0.5], 2) is False                            # not enough history
     assert _should_stop([0.5, 0.4], 2) is False                       # exactly 2 epochs

@@ -79,7 +79,7 @@ class Prep:
         if self.model.arm == "feat":
             return self.model.windows(xywh, reduced=[r[b] for r in self.red], scale=self.scale[b])
         if self.model.arm == "comb":
-            return self.model.windows(xywh, image=self.img[b], reduced=[r[b] for r in self.red], scale=self.scale[b])
+            return self.model.windows(xywh, image=self.img[b], reduced=[r[b] for r in self.red], scale=self.scale[b], parts=True)
         return self.model.windows(xywh, device=self.device)
 
 
