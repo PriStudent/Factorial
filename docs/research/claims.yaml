@@ -9388,3 +9388,759 @@ claims:
   value: 0.015230648006183192
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: acc_a
+  value: 0.5351416908241141
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: acc_b
+  value: 0.5341951132934982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: comparison.delta
+  value: -0.00010603821061901003
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0046819295394169855
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145225-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.0033748924716662495
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: acc_a
+  value: 0.5348163047979648
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: acc_b
+  value: 0.5342838549369935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.0035220277650390426
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0016834626780570373
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145229-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.009489776752464736
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: acc_a
+  value: 0.5349642075371236
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.0011454379145022983
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0047249230767979515
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；head 臂 vs box 无图像对照，种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145232-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.007858318090010252
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: acc_a
+  value: 0.5412648642252854
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: acc_b
+  value: 0.5341951132934982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.007881700599572139
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.0012265152681554309
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145235-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.014920221886588524
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: acc_a
+  value: 0.5398745784771934
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: acc_b
+  value: 0.5342838549369935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.003003467275838583
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.015292729514647063
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145238-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.022268431537356716
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: acc_a
+  value: 0.5407324143643141
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.011450780668157114
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.0007263294972907244
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；feat 臂 vs box 无图像对照，种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145241-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.023616048023526025
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: acc_a
+  value: 0.5395491924510442
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: acc_b
+  value: 0.5341951132934982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: comparison.delta
+  value: 0.007195228340299085
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.008045296480633703
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 0：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145245-s0/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.02334931297245802
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: acc_a
+  value: 0.5387800982074188
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: acc_b
+  value: 0.5342838549369935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: comparison.delta
+  value: 0.004480220172133087
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: comparison.ci95.0
+  value: -0.005650176619929771
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 1：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145248-s1/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.014112647445595221
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-ACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：该臂准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: acc_a
+  value: 0.5415015086079394
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-BOXACC
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：box 准确率（合并计数）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-N
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：计分边数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: n_inrange_edges
+  value: 33806.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-DELTA
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：准确率差（按图像差的均值）；判定：3 个种子 CI 下界 > 0 且差 ≥ 0.005 才算可取出
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: comparison.delta
+  value: 0.013399996255230393
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-CILO
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：差的 95% CI 下界（按图像配对 bootstrap n_boot=500 seed 0）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: comparison.ci95.0
+  value: 0.0035384724727924415
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-CIHI
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。holdout gt<16 px、|p-g|<1 的边；comb 臂 vs box 无图像对照，种子 2：差的 95% CI 上界
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-145251-s2/metrics.json
+  json_path: comparison.ci95.1
+  value: 0.024542826789605572
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 0（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161637-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5280975526562633
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S0-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 0（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161637-s0/metrics.json
+  json_path: best_epoch
+  value: 3.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-BOX-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 0 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161724-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5280975526562633
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 1（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161752-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5281544015235496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S1-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 1（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161752-s1/metrics.json
+  json_path: best_epoch
+  value: 6.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-BOX-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 1 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161900-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5281544015235496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 2（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161957-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5281544015235496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-BOX-S2-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 2（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-161957-s2/metrics.json
+  json_path: best_epoch
+  value: 4.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-BOX-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。box 臂种子 2 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-162107-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5281544015235496
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 0（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-162150-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5289502856655581
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S0-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 0（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-162150-s0/metrics.json
+  json_path: best_epoch
+  value: 7.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-HEAD-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 0 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-162246-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5289502856655581
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 1（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-163410-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5286944657627697
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S1-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 1（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-163410-s1/metrics.json
+  json_path: best_epoch
+  value: 4.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-HEAD-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 1 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-163411-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5286944657627697
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 2（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-164326-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5288365879309854
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-HEAD-S2-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 2（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-164326-s2/metrics.json
+  json_path: best_epoch
+  value: 7.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-REP-HEAD-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。head 臂种子 2 的重复运行（§13.4 事故产生，同命令同种子；仅用于可复现性，不参与判定）：holdout 准确率
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261201-164327-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5288365879309854
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 0（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-132820-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.535516329837128
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S0-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 0（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-132820-s0/metrics.json
+  json_path: best_epoch
+  value: 3.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 1（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-134302-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5342372303231858
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S1-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 1（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-134302-s1/metrics.json
+  json_path: best_epoch
+  value: 4.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 2（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-135811-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.53463517239419
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-FEAT-S2-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。feat 臂种子 2（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-135811-s2/metrics.json
+  json_path: best_epoch
+  value: 0.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 0（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-141238-s0/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5341803814558995
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S0-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 0（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-141238-s0/metrics.json
+  json_path: best_epoch
+  value: 3.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 1（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-142813-s1/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5325886131718826
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S1-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 1（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-142813-s1/metrics.json
+  json_path: best_epoch
+  value: 1.0
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-VALACC-ALL
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 2（按 §13.4 规则登记最先开始的运行）：holdout 全部尺寸 in-range 边准确率（训练脚本报告，不同于上面 <16 px 的比较口径）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-143853-s2/metrics.json
+  json_path: accuracy_val.all
+  value: 0.5352605099343396
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-B3-ES-COMB-S2-BESTEPOCH
+  statement: H14-B §13 B3-ES（docs/phases/P2_H14B_resolution_signal.md §13.1–13.6，运行前写死；AI-TOD-v2，train_sub 种子 0 样本训练，holdout 评估，早停 val CE patience 2 且取最优 epoch 权重——早停与评估同用 holdout，对像素/特征臂偏乐观）。comb 臂种子 2（按 §13.4 规则登记最先开始的运行）：早停选中的最优 epoch（从 0 起；上限 8）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-143853-s2/metrics.json
+  json_path: best_epoch
+  value: 2.0
+  tol: 1.0e-09
+  status: neutral
