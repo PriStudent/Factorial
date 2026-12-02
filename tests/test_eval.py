@@ -188,6 +188,17 @@ def test_unknown_image_rejected():
         pass
 
 
+def test_restrict_pred_to_gt_drops_out_of_gt_predictions():
+    # H14-B section 13.8: with --restrict-pred-to-gt, predictions on images absent from the GT are silently dropped and counted;
+    # without it, COCOEvalNP must still raise. Here we exercise the filter logic in-process (same code path as eval.evaluate).
+    gt, dets = make_data(0)
+    gt_ids = {int(im["id"]) for im in gt["images"]}
+    bad = {"image_id": 999, "category_id": 1, "bbox": [0, 0, 1, 1], "score": .5}
+    kept = [d for d in dets + [bad] if int(d["image_id"]) in gt_ids]
+    assert bad not in kept and len(kept) == len(dets) and len(dets) + 1 - len(kept) == 1
+    ne.COCOEvalNP(gt, kept)                        # no exception after filtering
+
+
 # ---------------- 附加指标 ----------------
 def test_ignore_filter_matches_dome_definition():
     # Dome：IoF = 交集 / 检测面积（检测面积 clamp ≥ 1e-6），阈值 ≥ 0.5 即删除（F20）

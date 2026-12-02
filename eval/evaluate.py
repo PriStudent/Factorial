@@ -98,6 +98,9 @@ def main(argv=None):
     p.add_argument("--gt", help="默认取 DATASETS 中的规范路径")
     p.add_argument("--backend", choices=["np", "faster", "both"], default="np")
     p.add_argument("--score-thr", type=float, default=0.3, help="误差分解与 Pd 的分数阈值（须在留出集上选定后固定）")
+    p.add_argument("--restrict-pred-to-gt", action="store_true",
+                   help="H14-B section 13.8: drop predictions whose image_id is not in the GT before evaluation; needed when --gt is a subset. "
+                        "Default off keeps the strict COCOEvalNP check on image_id typos.")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
 
@@ -107,12 +110,20 @@ def main(argv=None):
     gt = json.load(open(gt_path, encoding="utf-8"))
     dets = json.load(open(a.pred, encoding="utf-8"))
     n_raw = len(dets)
+    n_pred_dropped_oog = 0
+    if a.restrict_pred_to_gt:
+        gt_ids = {int(im["id"]) for im in gt["images"]}
+        kept = [d for d in dets if int(d["image_id"]) in gt_ids]
+        n_pred_dropped_oog = len(dets) - len(kept)
+        dets = kept
     if ignore:
         dets = extras.filter_ignore_regions(gt, dets, 0.5)
     params = pfn()
     res = dict(dataset=a.dataset, gt=rel(gt_path), gt_sha256=sha256(gt_path),
                pred=rel(a.pred), pred_sha256=sha256(a.pred),
-               n_images=len(gt["images"]), n_pred_raw=n_raw, n_pred_after_ignore_filter=len(dets),
+               n_images=len(gt["images"]), n_pred_raw=n_raw,
+               restrict_pred_to_gt=bool(a.restrict_pred_to_gt), n_pred_dropped_oog=int(n_pred_dropped_oog),
+               n_pred_after_ignore_filter=len(dets),
                params=dict(maxDets=params.maxDets, areaRng=params.areaRng, areaRngLbl=params.areaRngLbl),
                score_thr=a.score_thr, backend=a.backend)
     fail = []
