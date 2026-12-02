@@ -10144,3 +10144,795 @@ claims:
   value: 2.0
   tol: 1.0e-09
   status: neutral
+- id: P2-H14A-ROBUST-SUBSET-NIMG
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。子集图像数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-152221-s0/metrics.json
+  json_path: n_images_kept
+  value: 8037
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-SUBSET-NANN
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。子集标注数（全部尺寸）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-152221-s0/metrics.json
+  json_path: n_annotations_kept
+  value: 94639
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CEIL-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，CEIL 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-153204-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.18913037253083687
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CEIL-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，CEIL 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-153204-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.13766155084176654
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CEIL-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，CEIL 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-153204-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.0823793750508417
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CEIL-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，CEIL 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-153204-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.19173939170965867
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CEIL-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，CEIL 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-153204-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.25403040266017335
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-ORACLE-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-154403-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.26249037489713667
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-ORACLE-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-154403-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.26047831989384806
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-ORACLE-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-154403-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.17028287766779646
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-ORACLE-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-154403-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.28926126947763814
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-ORACLE-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-154403-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.27315791384968746
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.0733600023662998
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.07044790661352422
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.0769274698861522
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP75-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP75 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.12281676905208153
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP75-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP75 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.11656845309315185
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP75-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP75 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.13120102848827442
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-VT-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_verytiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.08790350261695476
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-VT-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.07947510841032622
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-VT-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.0995757401322632
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-T-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_tiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.09752187776797946
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-T-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09402142022712902
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-T-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.10204897271378555
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-S-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_small 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.019127511189514113
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-S-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.01603310358606811
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-S-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.0243374166677878
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP50-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP50 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP50.delta
+  value: 0.030803973617322344
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP50-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP50 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP50.ci95.0
+  value: 0.027497849267251923
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S0-CI-AP50-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 0，ORACLE-PE − CEIL 的 AP50 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-164819-s0/metrics.json
+  json_path: comparisons.AP50.ci95.1
+  value: 0.03543996743544531
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CEIL-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，CEIL 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-160039-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.1904168947332568
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CEIL-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，CEIL 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-160039-s1/metrics.json
+  json_path: metrics.AP75
+  value: 0.1388974873428302
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CEIL-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，CEIL 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-160039-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.08725144321721158
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CEIL-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，CEIL 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-160039-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.1936532514944273
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CEIL-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，CEIL 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-160039-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.25110261054746924
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-ORACLE-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-161338-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.2626692012049214
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-ORACLE-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-161338-s1/metrics.json
+  json_path: metrics.AP75
+  value: 0.26039380191146294
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-ORACLE-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-161338-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1794809021906896
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-ORACLE-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-161338-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2905973499885508
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-ORACLE-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-161338-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.26842587625979375
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.07225230647166458
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.0694484376285093
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.07556498431206482
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP75-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP75 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.12149631456863275
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP75-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP75 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.1155093793753959
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP75-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP75 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.1294356339460856
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-VT-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_verytiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.09222945897347802
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-VT-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.08015371493092181
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-VT-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.10902561976202028
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-T-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_tiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.0969440984941235
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-T-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09353735379079613
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-T-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.10193412995698158
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-S-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_small 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.01732326571232451
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-S-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.014695639269679131
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-S-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.02032181784148246
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP50-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP50 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP50.delta
+  value: 0.031302921182495225
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP50-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP50 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP50.ci95.0
+  value: 0.027587502903081124
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S1-CI-AP50-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 1，ORACLE-PE − CEIL 的 AP50 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-182640-s1/metrics.json
+  json_path: comparisons.AP50.ci95.1
+  value: 0.03531213238443659
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CEIL-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，CEIL 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-162423-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.18697633884528292
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CEIL-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，CEIL 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-162423-s2/metrics.json
+  json_path: metrics.AP75
+  value: 0.13691423436962213
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CEIL-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，CEIL 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-162423-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.08990105208064557
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CEIL-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，CEIL 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-162423-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.19088677082529484
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CEIL-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，CEIL 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-162423-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.24975581351442927
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-ORACLE-AP
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE 解码，AP
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-163650-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.2582574988466085
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-ORACLE-AP75
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE 解码，AP75
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-163650-s2/metrics.json
+  json_path: metrics.AP75
+  value: 0.2545688857813994
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-ORACLE-VT
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE 解码，AP_verytiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-163650-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.18032957414042675
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-ORACLE-T
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE 解码，AP_tiny
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-163650-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.28552748904373065
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-ORACLE-S
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE 解码，AP_small
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-163650-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.267143205883134
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.07128116000132556
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.06854620775028011
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.07462680305552057
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP75-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP75 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP75.delta
+  value: 0.11765465141177728
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP75-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP75 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP75.ci95.0
+  value: 0.11097491180637947
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP75-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP75 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP75.ci95.1
+  value: 0.12490321177237126
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-VT-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_verytiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.09042852205978118
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-VT-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.0803952013101795
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-VT-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_verytiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.10596819929589033
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-T-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_tiny 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.09464071821843581
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-T-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.09154454512708808
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-T-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_tiny 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.09939121690192435
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-S-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_small 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.017387392368704735
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-S-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.015422173549951748
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-S-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP_small 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.019942680456131297
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP50-DELTA
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP50 差（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP50.delta
+  value: 0.030454652664293425
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP50-CILO
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP50 差的 95% 区间下界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP50.ci95.0
+  value: 0.027277802389193383
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-S2-CI-AP50-CIHI
+  statement: H14-B §13.8 鲁棒性复测（docs/phases/P2_H14B_resolution_signal.md §13.8，规则运行前写死；AI-TOD-v2 test 中来源为 DOTA/DIOR/Airbus 的图像子集，保留其全部标注）。本项目 Dome-S 种子 2，ORACLE-PE − CEIL 的 AP50 差的 95% 区间上界（按图像配对 bootstrap n=500）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-200858-s2/metrics.json
+  json_path: comparisons.AP50.ci95.1
+  value: 0.03469158320983437
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-FULL-NIMG
+  statement: H14-B §13.8 鲁棒性复测：AI-TOD-v2 test 全集图像数
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-152221-s0/metrics.json
+  json_path: n_images_total
+  value: 14018
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14A-ROBUST-FULL-NANN
+  statement: H14-B §13.8 鲁棒性复测：AI-TOD-v2 test 全集标注数（全部尺寸）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261202-152221-s0/metrics.json
+  json_path: n_annotations_total
+  value: 376121
+  tol: 1.0e-09
+  status: neutral
