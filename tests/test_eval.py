@@ -317,6 +317,16 @@ def test_last_maxdet_accumulator_identical():
     assert np.array_equal(a["precision"][..., -1], b["precision"][..., -1]) and np.array_equal(a["recall"][..., -1], b["recall"][..., -1])
 
 
+def test_visdrone_sizebands_dataset():
+    from eval.evaluate import DATASETS
+    from eval.np_cocoeval import params_aitod, params_visdrone, params_visdrone_sizebands
+    p = params_visdrone_sizebands()
+    assert p.maxDets == params_visdrone().maxDets
+    assert p.areaRng == params_aitod().areaRng and p.areaRngLbl == params_aitod().areaRngLbl
+    assert DATASETS["visdrone_sizebands"][0] == DATASETS["visdrone"][0]
+    assert DATASETS["visdrone_sizebands"][2:] == DATASETS["visdrone"][2:]
+
+
 def test_ir_pd_rule():
     gt = {"images": [{"id": 1}], "categories": [{"id": 1, "name": "t"}],
           "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 3, 3], "area": 9, "iscrowd": 0,

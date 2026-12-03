@@ -22,13 +22,15 @@ import tempfile
 import numpy as np
 
 from . import extras
-from .np_cocoeval import COCOEvalNP, params_aitod, params_visdrone
+from .np_cocoeval import COCOEvalNP, params_aitod, params_visdrone, params_visdrone_sizebands
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASETS = {
     # 名称: (默认 gt 路径（相对数据根）, 参数, 是否过滤忽略区域, 是否红外)
     "aitodv2": ("coco/aitodv2/annotations/test.json", params_aitod, False, False),
     "visdrone": ("coco/visdrone/annotations/test.json", params_visdrone, True, False),
+    # P3-1 (docs/phases/P3_inference_loop_ir.md): same gt and ignore filter as "visdrone", AI-TOD size bands
+    "visdrone_sizebands": ("coco/visdrone/annotations/test.json", params_visdrone_sizebands, True, False),
     "sirst": ("coco/sirst/annotations/test.json", params_aitod, False, True),
     "nudt_sirst": ("coco/nudt_sirst/annotations/test.json", params_aitod, False, True),
     "irstd1k": ("coco/irstd1k/annotations/test.json", params_aitod, False, True),

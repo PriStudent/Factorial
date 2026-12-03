@@ -44,6 +44,11 @@ def params_visdrone():
     return Params(maxDets=[1, 10, 100, 500])
 
 
+def params_visdrone_sizebands():
+    """P3-1: VisDrone maxDets with the AI-TOD size bands, so the H9 rule on AP_verytiny can be applied unchanged."""
+    return Params(maxDets=params_visdrone().maxDets, areaRng=params_aitod().areaRng, areaRngLbl=params_aitod().areaRngLbl)
+
+
 def box_iou(d, g, iscrowd):
     """d: (D,4) xywh, g: (G,4) xywh, iscrowd: (G,) → (D,G)。与 pycocotools maskUtils.iou 对框的定义相同。"""
     d = np.asarray(d, float).reshape(-1, 4)
