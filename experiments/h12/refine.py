@@ -193,6 +193,7 @@ def main(argv=None):
         q.add_argument("--workers", type=int, default=4)
         q.add_argument("--no-amp", action="store_true")
         q.add_argument("--device", default="auto")
+        q.add_argument("--gpu-mem-fraction", type=float, default=0.6, help="本机显卡同时驱动桌面，限制显存占用")
         q.add_argument("--seed", type=int, default=0)
         q.add_argument("--out", required=True)
     t = sub.choices["train"]
@@ -202,6 +203,7 @@ def main(argv=None):
     t.add_argument("--c", type=float, required=True)
     t.add_argument("--lr", type=float, required=True)
     t.add_argument("--epochs", type=int, default=8)
+    t.add_argument("--pos", action="store_true", help="P3-3：加中心热图分支")
     t.add_argument("--infer", nargs=3, action="append", default=[], metavar=("PRED", "SPLIT", "NAME"),
                    help="训练后立即对该预测文件推理（可重复）")
     i = sub.choices["infer"]
@@ -212,21 +214,23 @@ def main(argv=None):
     a = p.parse_args(argv)
     device = _device(a.device)
     out_dir = os.path.dirname(os.path.abspath(a.out))
+    if device.type == "cuda":
+        torch.cuda.set_per_process_memory_fraction(a.gpu_mem_fraction, device)
     torch.backends.cudnn.benchmark = False
     if a.cmd == "train":
         torch.manual_seed(a.seed)
         img_dir, ann, fn, n_cls = _gt_info(a.dataset, a.split)
-        model = Refiner(a.arm, a.c, n_cls)
+        model = Refiner(a.arm, a.c, n_cls, a.pos)
     else:
         w = torch.load(a.weights, map_location="cpu", weights_only=False)
-        model = Refiner(w["arm"], w["c"], w["n_cls"])
+        model = Refiner(w["arm"], w["c"], w["n_cls"], w.get("pos", False))
         model.load_state_dict(w["state_dict"])
     backbone = None
     if model.arm == "feat":
         if not a.ckpt:
             raise SystemExit("feat 臂需要 --ckpt（检测器 best_stg2.pth）")
         backbone = DB.load_backbone(a.ckpt, device, a.config)
-    res = dict(cmd=a.cmd, arm=model.arm, c=model.c, n_cls=model.n_cls, seed=a.seed, device=str(device),
+    res = dict(cmd=a.cmd, arm=model.arm, pos=model.pos, c=model.c, n_cls=model.n_cls, seed=a.seed, device=str(device),
                gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None, amp=not a.no_amp,
                batch_images=a.batch_images, ckpt=a.ckpt, ckpt_sha256=sha256(a.ckpt) if a.ckpt else None,
                n_params_trainable=n_params(model))
@@ -237,7 +241,7 @@ def main(argv=None):
         h = train(model, s, paths, lr=a.lr, epochs=a.epochs, batch_images=a.batch_images, seed=a.seed, device=device,
                   backbone=backbone, workers=a.workers, amp=not a.no_amp, log=lambda m: print(m, flush=True))
         wpath = os.path.join(out_dir, "head.pt")
-        torch.save(dict(state_dict=model.state_dict(), arm=model.arm, c=model.c, n_cls=model.n_cls, lr=a.lr, seed=a.seed,
+        torch.save(dict(state_dict=model.state_dict(), arm=model.arm, pos=model.pos, c=model.c, n_cls=model.n_cls, lr=a.lr, seed=a.seed,
                         epochs=a.epochs, samples_sha256=sha256(a.samples), ckpt=a.ckpt), wpath)
         res.update(h, lr=a.lr, epochs=a.epochs, samples=a.samples, samples_sha256=sha256(a.samples), n_samples=int(len(s["image_id"])),
                    n_images=int(len(ids)), weights="head.pt", weights_sha256=sha256(wpath), infer={})

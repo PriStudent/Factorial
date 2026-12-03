@@ -50,8 +50,17 @@ def grid_tensors(xywh, c, device):
             torch.as_tensor(ys, dtype=torch.float32, device=device))
 
 
+def soft_argmax_2d(heat):
+    """heat (N, H, W) logits → (N, 2) 位置期望 (x, y)，以窗口边长为单位、原点在窗口中心；全相等时为 0。"""
+    n, h, w = heat.shape
+    p = torch.softmax(heat.reshape(n, -1).float(), dim=1).reshape(n, h, w)
+    x = (torch.arange(w, device=heat.device, dtype=p.dtype) + 0.5) / w - 0.5
+    y = (torch.arange(h, device=heat.device, dtype=p.dtype) + 0.5) / h - 0.5
+    return torch.stack([(p.sum(dim=1) * x).sum(dim=1), (p.sum(dim=2) * y).sum(dim=1)], dim=1)
+
+
 class RefineNet(nn.Module):
-    def __init__(self, in_ch, n_cls):
+    def __init__(self, in_ch, n_cls, pos=False):
         super().__init__()
         layers, ci = [], in_ch
         for co in BLOCKS:
@@ -62,6 +71,15 @@ class RefineNet(nn.Module):
         self.mlp = nn.Sequential(nn.Linear(BLOCKS[-1] + 3 + EMB, HIDDEN), nn.ReLU(inplace=True), nn.Linear(HIDDEN, 4))
         nn.init.zeros_(self.mlp[-1].weight)
         nn.init.zeros_(self.mlp[-1].bias)
+        self.heat = None
+        if pos:   # P3-3：中心热图分支，接在第 1 个卷积块（32×32）上
+            hl, ci = [], BLOCKS[0]
+            for d in (1, 2, 4):
+                hl += [nn.Conv2d(ci, BLOCKS[0], 3, padding=d, dilation=d, bias=False), nn.BatchNorm2d(BLOCKS[0]), nn.ReLU(inplace=True)]
+            hl.append(nn.Conv2d(BLOCKS[0], 1, 1))
+            nn.init.zeros_(hl[-1].weight)
+            nn.init.zeros_(hl[-1].bias)
+            self.heat = nn.Sequential(*hl)
 
     def forward(self, win, scal, cls):
         if isinstance(win, tuple):
@@ -72,6 +90,12 @@ class RefineNet(nn.Module):
             w = first.weight
             x = F.conv2d(win[0], w[:, :a_ch], None, first.stride, first.padding) +                 F.conv2d(win[1], w[:, a_ch:], None, first.stride, first.padding)
             f = self.conv[1:](x).mean(dim=(2, 3))
+        elif self.heat is not None:
+            low = self.conv[:3](win)
+            f = self.conv[3:](low).mean(dim=(2, 3))
+            out = self.mlp(torch.cat([f, scal, self.emb(cls)], dim=1))
+            xy = soft_argmax_2d(self.heat(low)[:, 0])
+            return torch.cat([out[:, :2].float() + xy, out[:, 2:].float()], dim=1)
         else:
             f = self.conv(win).mean(dim=(2, 3))
         return self.mlp(torch.cat([f, scal, self.emb(cls)], dim=1))
@@ -80,11 +104,13 @@ class RefineNet(nn.Module):
 class Refiner(nn.Module):
     """arm ∈ ARMS。windows() 生成一张图上若干框的输入窗口；forward() 输出残差 (dx/S, dy/S, dlog w, dlog h)（未裁剪）。"""
 
-    def __init__(self, arm, c, n_cls):
+    def __init__(self, arm, c, n_cls, pos=False):
         super().__init__()
         if arm not in ARMS:
             raise ValueError(arm)
-        self.arm, self.c, self.n_cls = arm, float(c), int(n_cls)
+        if pos and arm not in ("head", "box"):
+            raise ValueError("pos 只支持 head、box")
+        self.arm, self.c, self.n_cls, self.pos = arm, float(c), int(n_cls), bool(pos)
         if arm == "feat":
             self.reduce = nn.ModuleList(nn.Conv2d(ch, FEAT_REDUCED, 1) for ch in BACKBONE_CHANNELS)
             in_ch = FEAT_REDUCED * len(BACKBONE_CHANNELS)
@@ -93,7 +119,7 @@ class Refiner(nn.Module):
             in_ch = 3 + FEAT_REDUCED * len(BACKBONE_CHANNELS)
         else:
             in_ch = 3
-        self.net = RefineNet(in_ch, n_cls)
+        self.net = RefineNet(in_ch, n_cls, pos)
 
     def reduce_feats(self, feats):
         """feats: 骨干 4 层输出（B, C_l, H_l, W_l）→ 降维后的 4 层（B, 64, H_l, W_l）。"""
