@@ -2,6 +2,7 @@
 
 **v2 重构（2026-11-22，见 PROTOCOL 第 0 节）**：研究问题改为“极小目标的 AP 损失在哪里、多少可挽回、多少受标注限制、可挽回部分能否在小算力下学到”。
 原因（均已登记）：PSF 物理模型描述不了真实标注框（P1-ORACLE-*；P1-REFINE-HOLDOUT-1..4），P1 退路“物理辅助损失”用的是同一模型，**不做**（是取舍，不是检验结果）。
+- **P3-1（2026-12-03）**：公开 Dome-S/M/L-VisDrone 权重（test-dev，官方协议，单模型点估计，无区间）上 H9 判定成立：oracle_both 的 AP_vt 为原值的 6.0 / 5.6 / 5.5 倍，单项修正最大增益占 0.14 / 0.17 / 0.16 < 1/3（P3-H7-VIS-*-VT）→ H7 的 H9 部分**支持**（描述性；oracle 使用 gt）。P3-3 门未运行，待用户决定
 - H8（预登记）**被推翻**，依据现在是条件 (c)：holdout 上 class_prior 使 AP_vt 下降，配对 bootstrap 区间上界 < 0（P1-H8-CLSPRIOR-VT-DELTA、P1-H8-CLSPRIOR-VT-CIHI）。条件 (a)（修中心增益 ≥ 修尺寸）在 holdout 上成立（P1-H8-ORCENTER-VT vs P1-H8-ORSIZE-VT），但在 **test 种子 0（同一检查点）上不成立**：中心增益 0.032 < 尺寸增益 0.050（P1-H8-TEST-S0-ORCENTER-VT、P1-H9-TEST-S0-ORSIZE-VT）。holdout 只有 701 张，(a) 的 holdout 结果不应再被当作结论；“中心比尺寸重要”**撤回**。test 上 ratio_w/ratio_h 为 0.61/0.57（P1-H8-TEST-S0-SIZEINFO-W/H），(b) 仍不成立
 - 探索（非预登记）：匹配预测换成 gt 框后 holdout AP_vt 0.103 → 0.558（P1-H9-HOLDOUT-ORBOTH-VT）。据此预登记 H9–H12。
 - **H9 在 test 上 Dome-S 三个种子全部“支持”**（预登记标准）：oracle_both AP_vt / 原 AP_vt = 5.95、5.86、5.60 倍（P1-H9-TEST-S0/S1/S2-ORBOTH-VT）；单项修正最大增益（三个种子都是尺寸）占 oracle_both 增益 0.14、0.15、0.11 < 1/3（P1-H9-TEST-S*-ORSIZE-VT）。公开权重（官方协议）Dome-S 3.57 倍、Dome-M 3.19 倍（P1-H9-REL-DOMES/DOMEM-ORBOTH-VT）；Dome-L 3.16、BUTR-S 3.75、BUTR-L 2.98 倍（P1-H9-REL-DOMEL/BUTRS/BUTRL-ORBOTH-VT）——8 个预测集全部 ≥ 2 倍，**H9 按预登记标准被支持**。holdout 上 oracle_size 与 oracle_center 的区间重叠（P1-H8-ORSIZE-VT-CILO/CIHI、P1-H8-ORCENTER-VT-CILO/CIHI）
