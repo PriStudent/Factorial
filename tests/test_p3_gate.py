@@ -88,6 +88,24 @@ def test_gate_rejects_misaligned_predictions():
     raise AssertionError("misaligned predictions accepted")
 
 
+
+
+def test_shift_control_jitter_and_score():
+    from experiments.h12 import shift_control as S
+    gt = dict(images=[{"id": 0}, {"id": 1}], annotations=[
+        {"id": i, "image_id": i % 2, "category_id": 0, "bbox": [50.0 + 20 * i, 60.0, 8.0, 6.0]} for i in range(400)]
+        + [{"id": 999, "image_id": 0, "category_id": 0, "bbox": [0.0, 0.0, 40.0, 40.0]}])
+    anns, boxes = S.jitter(gt, 0)
+    assert len(anns) == 400
+    g = np.array([a["bbox"] for a in anns])
+    off = boxes[:, :2] + boxes[:, 2:] / 2 - g[:, :2] - g[:, 2:] / 2
+    assert abs(off.std() - 1.5) < 0.15 and abs(np.log(boxes[:, 2:] / g[:, 2:]).std() - 0.15) < 0.015
+    orig = S.as_dets(anns, boxes)
+    perfect = S.as_dets(anns, g)
+    assert S.score(gt, orig, perfect, orig, n_boot=50)["can_learn"]
+    assert not S.score(gt, orig, orig, orig, n_boot=50)["can_learn"]
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
