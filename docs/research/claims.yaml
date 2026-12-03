@@ -10936,3 +10936,813 @@ claims:
   value: 376121
   tol: 1.0e-09
   status: neutral
+- id: P2-H14B-AUD-S0-ALL-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_a
+  value: 0.5192569366384665
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_b
+  value: 0.5341951132934982
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_box.delta
+  value: -0.014938176655031651
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.0
+  value: -0.026934638287920254
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.1
+  value: -0.0035399830908580373
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_a
+  value: 0.5192569366384665
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_b
+  value: 0.5333668579542094
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_majority.delta
+  value: -0.014109921315742768
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.0
+  value: -0.025910606168650954
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-ALL-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.1
+  value: -0.0024991339839963854
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_box.acc_a
+  value: 0.5230460921843687
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_box.acc_b
+  value: 0.5693609441104431
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_box.delta
+  value: -0.046314851926074374
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.0
+  value: -0.09447083166466426
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.1
+  value: -0.014135615265804043
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_a
+  value: 0.5230460921843687
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_b
+  value: 0.5702516143397907
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_majority.delta
+  value: -0.04720552215542195
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.0
+  value: -0.09711531284725158
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-VT-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，<8 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.1
+  value: -0.014960873638384274
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_box.acc_a
+  value: 0.5186764455057138
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_box.acc_b
+  value: 0.5288077775882654
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_box.delta
+  value: -0.010131332082551596
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_box.ci95.0
+  value: -0.022227889513954553
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_box.ci95.1
+  value: 0.002139376922992963
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_majority.acc_a
+  value: 0.5186764455057138
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_majority.acc_b
+  value: 0.5277161862527716
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_majority.delta
+  value: -0.009039740747057821
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.0
+  value: -0.021239593001047417
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S0-T-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 0，8–16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141828-s0/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.1
+  value: 0.003358482011905033
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_a
+  value: 0.5227178607347808
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_b
+  value: 0.5342838549369935
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_box.delta
+  value: -0.011565994202212625
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.0
+  value: -0.02436331221874512
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.1
+  value: 0.0005779401991220856
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_a
+  value: 0.5227178607347808
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_b
+  value: 0.5333668579542094
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_majority.delta
+  value: -0.010648997219428503
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.0
+  value: -0.023744994274882445
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-ALL-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.1
+  value: 0.0014251642522059233
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_box.acc_a
+  value: 0.5248274326430639
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_box.acc_b
+  value: 0.56958361166778
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_box.delta
+  value: -0.0447561790247161
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.0
+  value: -0.09682743810320502
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.1
+  value: -0.007548562295729023
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_a
+  value: 0.5248274326430639
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_b
+  value: 0.5702516143397907
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_majority.delta
+  value: -0.04542418169672679
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.0
+  value: -0.09894040048421537
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-VT-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，<8 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.1
+  value: -0.00781722588875791
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_box.acc_a
+  value: 0.5223946784922394
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_box.acc_b
+  value: 0.5288760020467338
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_box.delta
+  value: -0.006481323554494286
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_box.ci95.0
+  value: -0.01914576411890839
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_box.ci95.1
+  value: 0.006697905184925263
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_majority.acc_a
+  value: 0.5223946784922394
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_majority.acc_b
+  value: 0.5277161862527716
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_majority.delta
+  value: -0.005321507760532151
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.0
+  value: -0.017928199669438684
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S1-T-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 1，8–16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141841-s1/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.1
+  value: 0.007854460228515122
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_a
+  value: 0.521297994438857
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_box.acc_b
+  value: 0.5344317576761521
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_box.delta
+  value: -0.013133763237295155
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.0
+  value: -0.02558964256991751
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_box.ci95.1
+  value: -0.0007313124992133249
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_a
+  value: 0.521297994438857
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_majority.acc_b
+  value: 0.5333668579542094
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_majority.delta
+  value: -0.012068863515352305
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.0
+  value: -0.024448574814627144
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-ALL-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.all_lt16.vs_majority.ci95.1
+  value: 0.0002802841818753508
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_box.acc_a
+  value: 0.5295034513471387
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_box.acc_b
+  value: 0.5700289467824537
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_box.delta
+  value: -0.04052549543531508
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.0
+  value: -0.09786917655868653
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_box.ci95.1
+  value: -0.004371747520740337
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_a
+  value: 0.5295034513471387
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_majority.acc_b
+  value: 0.5702516143397907
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_majority.delta
+  value: -0.04074816299265197
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.0
+  value: -0.0973042057480473
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-VT-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，<8 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.verytiny.vs_majority.ci95.1
+  value: -0.004096162491175178
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-BOX-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 无图像 box 臂：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_box.acc_a
+  value: 0.5200409346750811
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-BOX-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 无图像 box 臂：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_box.acc_b
+  value: 0.5289783387344363
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-BOX-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 无图像 box 臂：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_box.delta
+  value: -0.008937404059355279
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-BOX-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 无图像 box 臂：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_box.ci95.0
+  value: -0.021898288728571164
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-BOX-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 无图像 box 臂：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_box.ci95.1
+  value: 0.004332139144718799
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-MAJ-RULEACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 每边多数类：规则边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_majority.acc_a
+  value: 0.5200409346750811
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-MAJ-CTRLACC
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 每边多数类：对照边准确率（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_majority.acc_b
+  value: 0.5277161862527716
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-MAJ-DELTA
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 每边多数类：准确率之差（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_majority.delta
+  value: -0.007675251577690602
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-MAJ-CILO
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 每边多数类：差的 95% 区间下界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.0
+  value: -0.020527762152684034
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H14B-AUD-S2-T-MAJ-CIHI
+  statement: H14-B §14 位移模型迁移检验（docs/phases/P2_H14B_resolution_signal.md §14，规则运行前写死；AI-TOD-v2 holdout，本项目 Dome-S 种子 0 预测的未扰动框，|p−g|<1 的边）。种子 2，8–16 px，规则 对 每边多数类：差的 95% 区间上界（按图像整群 bootstrap n=2000）
+  hypothesis: H14
+  scope: aitodv2
+  evidence: outputs/P2-H14-20261203-141854-s2/metrics.json
+  json_path: bands.tiny.vs_majority.ci95.1
+  value: 0.005697949750655647
+  tol: 1.0e-09
+  status: neutral
