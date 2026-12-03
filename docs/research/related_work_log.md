@@ -52,3 +52,6 @@
 | 2026-12-03 | Zhou 等 “Smooth bounding box for object detection”（arXiv 2611.00676）：读摘要与 HTML 前约 40k/90k 字符。按常数 α 扩缩标注宽高以抵消标注误差；无取整分析或取整方向预测 | 未确认（预印本） | 低重叠（H14） | 未检查 | https://arxiv.org/abs/2611.00676 |
 | 2026-12-03 | Cai 等 “iDETR: Implicit DETR for Tiny Object Detection”：只读 NeurIPS 虚拟页摘要。特征侧子像素查询；摘要报告 AI-TODv2 总 AP +0.2%、very tiny +1.1%（他人数字，未复现）。不涉及标注取整 | 会议（NeurIPS 2026 poster，页面所列） | 相邻（极小目标定位方法） | 页面给出 github.com/AnoK3111/iDETR，未检查 | https://neurips.cc/virtual/2026/poster/151442 |
 | 2026-12-03 | Murrugarra-Llerena 等 CVPRW 2022：CVF 站点拒绝自动访问，本次未找到其它可读副本。仍**未读，不得引用** | 未确认 | 可能与 H14-A 重叠 | — | — |
+| 2026-12-03 | 诊断类新颖性复核：TIDE（arXiv 2008.08115，经 web-fetch 子代理读取；ar5iv 正文约 54% 处截断）。Sec. 2.2 原文 “Localization Oracle: Set the localization of the detection to the GT's localization”（整框替换）；Sec. 3.2 按面积分 5 档分析定位误差。读到的部分未见中心/尺寸分开（截断部分未核对） | 未确认（本次页面未写会议） | **实质重叠（诊断主结论）**：用 gt 定位 oracle 分尺寸档分析定位误差已发表；本项目可能多出的是中心与尺寸分开的 oracle 与极小档（AI-TOD < 8 px） | 本次未检查 | https://arxiv.org/abs/2008.08115 |
+| 2026-12-03 | Liu、Cui “CEM-FBGTinyDet”（arXiv 2506.09897v1；子代理读取，约 65% 处截断） | 预印本（页面未写会议） | 低重叠：方法论文，读到的部分无定位误差分解或 gt 替换实验 | 未检查 | https://arxiv.org/html/2506.09897v1 |
+| 2026-12-03 | TOLF 再核对（2601.00617v1；子代理读取，约 53% 处截断）：按尺寸档做中心噪声注入；未见中心/尺寸误差分开或 gt 替换实验 | 未确认（页眉 “Journal: Pattern Recognition”，摘要页未写） | 低重叠 | 未检查 | https://arxiv.org/abs/2601.00617 |
