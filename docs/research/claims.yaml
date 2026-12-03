@@ -11854,3 +11854,561 @@ claims:
   value: 0.3475148697325927
   tol: 1.0e-09
   status: supports
+- id: P3-H15-GATE-HEAD-ORIG-LT16-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 16 px：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.lt16.mean_diff
+  value: -0.00606480608980226
+  tol: 1.0e-09
+  status: supports
+- id: P3-H15-GATE-HEAD-ORIG-LT16-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 16 px：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.lt16.ci95.0
+  value: -0.011278688355279379
+  tol: 1.0e-09
+  status: supports
+- id: P3-H15-GATE-HEAD-ORIG-LT16-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 16 px：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.lt16.ci95.1
+  value: -0.0008255986641225877
+  tol: 1.0e-09
+  status: supports
+- id: P3-H15-GATE-HEAD-ORIG-VT-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 8 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.verytiny.mean_diff
+  value: -0.02317056377136446
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-ORIG-VT-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 8 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.verytiny.ci95.0
+  value: -0.03656374548640588
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-ORIG-VT-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt < 8 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.verytiny.ci95.1
+  value: -0.0104996470670419
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-ORIG-T-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt 8–16 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.tiny.mean_diff
+  value: -0.0032276313358786824
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-ORIG-T-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt 8–16 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.tiny.ci95.0
+  value: -0.008103393091084921
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-ORIG-T-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 原框，gt 8–16 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_orig.tiny.ci95.1
+  value: 0.001881849765015313
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-LT16-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 16 px：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.lt16.mean_diff
+  value: -0.0019297028833159778
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-BOX-LT16-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 16 px：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.lt16.ci95.0
+  value: -0.0061560510646719935
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-BOX-LT16-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 16 px：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.lt16.ci95.1
+  value: 0.002692453790685914
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-BOX-VT-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 8 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.verytiny.mean_diff
+  value: -0.005643231648131381
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-VT-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 8 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.verytiny.ci95.0
+  value: -0.01560919853758496
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-VT-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt < 8 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.verytiny.ci95.1
+  value: 0.0027056679398235937
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-T-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt 8–16 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.tiny.mean_diff
+  value: -0.0013137740097964113
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-T-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt 8–16 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.tiny.ci95.0
+  value: -0.005780355652940665
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-BOX-T-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 无图像对照，gt 8–16 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_box.tiny.ci95.1
+  value: 0.0036776120499365447
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-LT16-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 16 px：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.lt16.mean_diff
+  value: 0.038076185544814255
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-CTRL-LT16-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 16 px：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.lt16.ci95.0
+  value: 0.026639413488092324
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-CTRL-LT16-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 16 px：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.lt16.ci95.1
+  value: 0.04966914983466845
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-GATE-HEAD-CTRL-VT-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 8 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.verytiny.mean_diff
+  value: 0.034874798779598336
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-VT-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 8 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.verytiny.ci95.0
+  value: 0.0016904291446128343
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-VT-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt < 8 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.verytiny.ci95.1
+  value: 0.07112995311569524
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-T-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt 8–16 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.tiny.mean_diff
+  value: 0.03860391763060694
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-T-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt 8–16 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.tiny.ci95.0
+  value: 0.02656096137646757
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-CTRL-T-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − 续训 2 epoch 对照（共同匹配的 gt），gt 8–16 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_ctrl.tiny.ci95.1
+  value: 0.050682598910038276
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-LT16-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 16 px：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.lt16.mean_diff
+  value: -0.004135103206486284
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-LT16-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 16 px：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.lt16.ci95.0
+  value: -0.007207421728823597
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-LT16-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 16 px：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.lt16.ci95.1
+  value: -0.0013992286974566525
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-VT-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 8 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.verytiny.mean_diff
+  value: -0.017527332123233087
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-VT-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 8 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.verytiny.ci95.0
+  value: -0.023916314750694913
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-VT-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt < 8 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.verytiny.ci95.1
+  value: -0.009323948208116615
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-T-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt 8–16 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.tiny.mean_diff
+  value: -0.001913857326082272
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-T-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt 8–16 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.tiny.ci95.0
+  value: -0.004535894289942329
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-BOX-ORIG-T-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照 − 原框（描述性），gt 8–16 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.box_orig.tiny.ci95.1
+  value: 0.0002952365644777938
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-LT16-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 16 px：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.lt16.mean_diff
+  value: -0.003335857724750708
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-LT16-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 16 px：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.lt16.ci95.0
+  value: -0.007536169621513923
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-LT16-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 16 px：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.lt16.ci95.1
+  value: 0.0008341622035090605
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-VT-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 8 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.verytiny.mean_diff
+  value: -0.014340626805167758
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-VT-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 8 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.verytiny.ci95.0
+  value: -0.026418313311799977
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-VT-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt < 8 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.verytiny.ci95.1
+  value: -0.0036566305820951435
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-T-DIFF
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt 8–16 px（描述性）：中心误差之差（px）（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.tiny.mean_diff
+  value: -0.0015105978567606577
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-T-CILO
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt 8–16 px（描述性）：差的 95% 区间下界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.tiny.ci95.0
+  value: -0.0054587783079805266
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-HEAD-H12-T-CIHI
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头 − H12 像素头（消融，描述性），gt 8–16 px（描述性）：差的 95% 区间上界（按图像整群 bootstrap 2000 次）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: comparisons.head_h12head.tiny.ci95.1
+  value: 0.002886653234366705
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-GATE-PASSED
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。门是否通过（0/false = 未通过）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160553-s0/metrics.json
+  json_path: gate_passed
+  value: False
+  tol: 1.0e-09
+  status: refutes
+- id: P3-H15-HOLDOUT-HEAD-AP
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.21351842673864205
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-HEAD-AP75
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP75（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.17630007545758744
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-HEAD-VT
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP_verytiny（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11324037886953671
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-HEAD-T
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP_tiny（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.20972222457220627
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-HEAD-S
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP_small（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.26111967278339987
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-HEAD-M
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。位置保留头精修后的 AP_medium（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160607-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.2888069972455854
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-AP
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.21395629977974717
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-AP75
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP75（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP75
+  value: 0.17955990037976066
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-VT
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP_verytiny（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10890747800718321
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-T
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP_tiny（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.21026633270317116
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-S
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP_small（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2608942584715323
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-HOLDOUT-BOX-M
+  statement: AI-TOD-v2 holdout 701 张，检测器 Dome-S 种子 0，头种子 0，单次运行；P3-3 门（docs/phases/P3_inference_loop_ir.md 设计增补，运行前写定）。无图像对照精修后的 AP_medium（点估计，无区间，描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160813-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.2888069972455854
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-TRAIN-HEAD-LOSS-E0
+  statement: AI-TOD-v2 train_sub 匹配对，位置保留头训练第 0 个 epoch（0 起）的平均 smooth L1 损失（描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-155654-s0/metrics.json
+  json_path: loss_per_epoch.0
+  value: 0.06315705829735235
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-TRAIN-HEAD-LOSS-E7
+  statement: AI-TOD-v2 train_sub 匹配对，位置保留头训练第 7 个 epoch（0 起）的平均 smooth L1 损失（描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-155654-s0/metrics.json
+  json_path: loss_per_epoch.7
+  value: 0.06275117439121422
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-TRAIN-BOX-LOSS-E0
+  statement: AI-TOD-v2 train_sub 匹配对，无图像对照训练第 0 个 epoch（0 起）的平均 smooth L1 损失（描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160357-s0/metrics.json
+  json_path: loss_per_epoch.0
+  value: 0.06309715147538432
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H15-TRAIN-BOX-LOSS-E7
+  statement: AI-TOD-v2 train_sub 匹配对，无图像对照训练第 7 个 epoch（0 起）的平均 smooth L1 损失（描述性）
+  hypothesis: H15
+  scope: aitodv2
+  evidence: outputs/P3-H15-20261203-160357-s0/metrics.json
+  json_path: loss_per_epoch.7
+  value: 0.06254065783919888
+  tol: 1.0e-09
+  status: neutral
