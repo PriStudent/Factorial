@@ -215,7 +215,7 @@ def main(argv=None):
     device = _device(a.device)
     out_dir = os.path.dirname(os.path.abspath(a.out))
     if device.type == "cuda":
-        torch.cuda.set_per_process_memory_fraction(a.gpu_mem_fraction, device)
+        torch.cuda.set_per_process_memory_fraction(a.gpu_mem_fraction, device.index or 0)
     torch.backends.cudnn.benchmark = False
     if a.cmd == "train":
         torch.manual_seed(a.seed)
