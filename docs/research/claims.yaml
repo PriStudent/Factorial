@@ -12574,3 +12574,1218 @@ claims:
   value: 0.7240393441842314
   tol: 1.0e-09
   status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.24971821611207212
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.24284659025367158
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.2577671354362414
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.2779693270194381
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.24410934346835655
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.31970970220222245
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.2566893341642531
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.24227000492636475
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.2736686895187937
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.2713843259808918
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.261788329014913
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.28320671352502985
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.2521061037050481
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.24186068981452666
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORBOTH-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-182614-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.2627034452184624
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.05575309671661305
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.05369659176961468
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.05804815682178697
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.03773012577496369
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.030909827810113255
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.05465189285150502
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.053879616875376846
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.049531419179291686
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.05955380132283897
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.060767587529911626
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.05772862432417488
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.06458425790502377
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.06346522754130013
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.06016390430209695
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORSIZE-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-184008-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.06732911181238461
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.03900550178856138
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.037379243642390265
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.041059774232614435
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.03141235188325683
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.021115877008204435
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.04576057032187953
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.03704828813600575
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.03396106116035158
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.04156576751666361
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.04494791331696579
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.042680092575163565
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.04819406934129356
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.040696958803099204
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.038555220236117266
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-S-ORCENTER-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-185708-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.04316319404444222
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.258447939143621
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.25160408979324317
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.2663179832353493
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.28721996968965924
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.2501927562621894
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.322231626237634
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.2679987760341524
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.2534025381014885
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.28520359456528727
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.27590123604437455
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.2665491117782818
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.28732561457505623
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.2565359351150288
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.24651068308923066
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORBOTH-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-191049-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.26713466818145504
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.05931858953869701
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.05737237912725234
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.06152728226685599
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.049686123151190795
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.03761121247361755
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.06438709451742719
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.05952928203102453
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.05570048319574727
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.066333939790313
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.06317684227281256
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.060504839756807115
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.06686030066857471
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.06490781995572759
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.06164246251433044
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORSIZE-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-192406-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.0685746686581491
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.04145050247520704
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.039672332695353904
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.043776845218184174
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.025404844416964223
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.018257085866568393
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.04039677124201222
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.04011328031511119
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.03593723340114596
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.04514375167791637
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.04687185250215492
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.04385938621448635
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.05127126152807026
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.043364992869522556
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.04052049629493347
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-M-ORCENTER-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-193731-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.046265562816756096
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.26485958826855777
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.25779742094735936
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.27268722035662146
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.28382082369512857
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.24772747725660416
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.3194487542078023
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.2808560545949977
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.2673669551007778
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.297342620040426
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.2837106421755098
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.27395543850964216
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.2957614718622379
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.26075029833745395
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.2510447671257328
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORBOTH-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_both − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-195100-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.2710118494498993
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.06248093644296071
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.06027957666691821
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.06499710814982626
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.04637020550519069
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.03801485986533009
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.060609598387598655
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.06521592788091252
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.060932892904865775
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.07197295819499219
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.06726193876277387
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.06401272687331007
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.07134666543055947
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.06786618516079485
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.0646932082910197
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORSIZE-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_size − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-200400-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.07175794131948621
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-AP-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP.delta
+  value: 0.04137604539639045
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-AP-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: 0.03962591515112878
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-AP-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP.ci95.1
+  value: 0.04358770981262886
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-VT-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_verytiny.delta
+  value: 0.025471347261034574
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-VT-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.0
+  value: 0.01814664423898653
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-VT-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_verytiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.040215104796681556
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-T-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_tiny.delta
+  value: 0.038514889712933625
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-T-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.0
+  value: 0.035113010191123846
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-T-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_tiny（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_tiny.ci95.1
+  value: 0.04262415989675959
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-S-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_small.delta
+  value: 0.046482113160817184
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-S-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.0
+  value: 0.04378187465360591
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-S-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_small（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_small.ci95.1
+  value: 0.050483362147068896
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-M-DIFF
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：差"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_medium.delta
+  value: 0.04385513594601498
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-M-CILO
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间下界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.0
+  value: 0.04136582803727443
+  tol: 1.0e-09
+  status: neutral
+- id: P3-H7-VIS-CI-L-ORCENTER-M-CIHI
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议；单模型），oracle_center − original 的 AP_medium（按图像配对 bootstrap n=1000；只反映图像抽样；描述性）：95% 区间上界"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-201707-s0/metrics.json
+  json_path: comparisons.AP_medium.ci95.1
+  value: 0.04649080153715493
+  tol: 1.0e-09
+  status: neutral

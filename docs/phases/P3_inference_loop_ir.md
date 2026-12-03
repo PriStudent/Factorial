@@ -93,3 +93,6 @@ F1–F4 均**未通过**（两个架构的精修后/精修前都 > 0.7；P3-E1-F
 ## P3-1 补充：VisDrone 诊断的置信区间（2026-12-03；**任何比较运行前写入**）
 对 P3-1 已有的 12 份变体预测做配对 bootstrap：每个权重（S/M/L）三组 `eval.compare --dataset visdrone_sizebands --n-boot 1000 --seed 0`：oracle_both − original、oracle_size − original、oracle_center − original；指标 AP、AP_verytiny、AP_tiny、AP_small、AP_medium。共 9 组，不训练。
 **用途**：给 P3-1 的点估计加区间，**描述性**；P3-1 的判定（点估计规则）不因区间改变。区间只反映图像抽样，不反映训练种子（每种大小仍只有一个模型），官方协议的限定不变。
+
+### P3-1 置信区间结果（2026-12-03 追加）
+9 组配对 bootstrap 完成（P3-H7-VIS-CI-*）。AP_verytiny：三个权重上 oracle_both − original 的区间下界远高于单项修正（oracle_size、oracle_center）区间上界；单项修正的区间也不含 0。描述性，只反映图像抽样；P3-1 判定不变。
