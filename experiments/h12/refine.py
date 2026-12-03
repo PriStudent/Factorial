@@ -83,7 +83,7 @@ class Prep:
         return self.model.windows(xywh, device=self.device)
 
 
-def train(model, samples, paths, *, lr, epochs, batch_images, seed, device, backbone=None, workers=0, amp=True, log=print):
+def train(model, samples, paths, *, lr, epochs, batch_images, seed, device, backbone=None, workers=0, amp=True, log=print, beta=BETA):
     """samples：load_samples 的结果（按图像排序）；paths：与 group_by_image 的唯一图像顺序一致的图像路径。返回每 epoch 平均损失与计时。"""
     ids, offs = D.group_by_image(samples["image_id"])
     assert len(ids) == len(paths)
@@ -105,7 +105,7 @@ def train(model, samples, paths, *, lr, epochs, batch_images, seed, device, back
                 prep = Prep(model, imgs, backbone, device, timer)
                 win = torch.cat([prep.windows(b, samples["pbox"][offs[i][0]:offs[i][1]]) for b, i in enumerate(idx)])
                 out = model(win, scal[sel].to(device), cls[sel].to(device))
-            loss = F.smooth_l1_loss(out.float(), tgt[sel].to(device), beta=BETA)
+            loss = F.smooth_l1_loss(out.float(), tgt[sel].to(device), beta=beta)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.step(opt)
@@ -203,6 +203,7 @@ def main(argv=None):
     t.add_argument("--c", type=float, required=True)
     t.add_argument("--lr", type=float, required=True)
     t.add_argument("--epochs", type=int, default=8)
+    t.add_argument("--beta", type=float, default=BETA, help="smooth L1 的 β（默认同 H12 设计）")
     t.add_argument("--pos", action="store_true", help="P3-3：加中心热图分支")
     t.add_argument("--infer", nargs=3, action="append", default=[], metavar=("PRED", "SPLIT", "NAME"),
                    help="训练后立即对该预测文件推理（可重复）")
@@ -239,11 +240,11 @@ def main(argv=None):
         ids, _ = D.group_by_image(s["image_id"])
         paths = [os.path.join(img_dir, fn[int(k)]) for k in ids]
         h = train(model, s, paths, lr=a.lr, epochs=a.epochs, batch_images=a.batch_images, seed=a.seed, device=device,
-                  backbone=backbone, workers=a.workers, amp=not a.no_amp, log=lambda m: print(m, flush=True))
+                  backbone=backbone, workers=a.workers, amp=not a.no_amp, log=lambda m: print(m, flush=True), beta=a.beta)
         wpath = os.path.join(out_dir, "head.pt")
         torch.save(dict(state_dict=model.state_dict(), arm=model.arm, pos=model.pos, c=model.c, n_cls=model.n_cls, lr=a.lr, seed=a.seed,
                         epochs=a.epochs, samples_sha256=sha256(a.samples), ckpt=a.ckpt), wpath)
-        res.update(h, lr=a.lr, epochs=a.epochs, samples=a.samples, samples_sha256=sha256(a.samples), n_samples=int(len(s["image_id"])),
+        res.update(h, lr=a.lr, beta=a.beta, epochs=a.epochs, samples=a.samples, samples_sha256=sha256(a.samples), n_samples=int(len(s["image_id"])),
                    n_images=int(len(ids)), weights="head.pt", weights_sha256=sha256(wpath), infer={})
         for pred, split, name in a.infer:
             res["infer"][name] = _infer_one(model, pred, a.dataset, split, name, out_dir, device, backbone, a)
