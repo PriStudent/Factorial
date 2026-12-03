@@ -13789,3 +13789,1083 @@ claims:
   value: 0.04649080153715493
   tol: 1.0e-09
   status: neutral
+- id: P3-BAND-AITOD-S0-ORIG-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261120-214659-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07163107965139758
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORIG-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261120-214659-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.1842532067778065
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORIG-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261120-214659-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.22762162574662734
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORIG-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261120-214659-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.2499182875666383
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORIG-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261120-214659-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.18001985652964494
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORCENTER-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-000527-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10361927574151603
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORCENTER-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-000527-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.24394961411814514
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORCENTER-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-000527-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2697076016306221
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORCENTER-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-000527-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.27539836352099867
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORCENTER-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-000527-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.231165536997524
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORSIZE-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-005025-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.12162455210713596
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORSIZE-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-005025-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.25365059190370626
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORSIZE-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-005025-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3115811409245574
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORSIZE-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-005025-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.31413936651732605
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORSIZE-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-005025-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.24968345761894978
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORBOTH-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261122-232702-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.42649697165724615
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORBOTH-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261122-232702-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.5399494104258759
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORBOTH-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261122-232702-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.5334621913536419
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORBOTH-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261122-232702-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.5013763821014657
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S0-ORBOTH-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 0（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261122-232702-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.5139595325891912
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORIG-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-094401-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07567153196689909
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORIG-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-094401-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18554385932836315
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORIG-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-094401-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.22200512724869878
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORIG-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-094401-s1/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.25209696590137126
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORIG-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-094401-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.17995946458487472
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORCENTER-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-021944-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.10968819698612535
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORCENTER-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-021944-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.248953708747555
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORCENTER-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-021944-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2615838155366354
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORCENTER-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-021944-s1/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.27893976755710714
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORCENTER-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-021944-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.2340724971195123
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORSIZE-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-030503-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.1318657512905345
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORSIZE-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-030503-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2512864920305376
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORSIZE-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-030503-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.30761276277749655
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORSIZE-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-030503-s1/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.32075868852916384
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORSIZE-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-030503-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.2476158392969924
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORBOTH-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-014114-s1/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.4433674614429123
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORBOTH-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-014114-s1/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.5432257275870895
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORBOTH-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-014114-s1/metrics.json
+  json_path: metrics.AP_small
+  value: 0.5252315994733524
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORBOTH-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-014114-s1/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.5276613042104367
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S1-ORBOTH-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 1（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-014114-s1/metrics.json
+  json_path: metrics.AP
+  value: 0.5201922211549552
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORIG-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.07810359838062476
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORIG-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18361650027960574
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORIG-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.22315719544813503
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORIG-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.2372899167028228
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORIG-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261121-204759-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.17775519351755512
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORCENTER-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-043518-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11109566163668134
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORCENTER-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-043518-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2446747164160221
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORCENTER-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-043518-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2619354275294985
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORCENTER-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-043518-s2/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.2625030771064964
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORCENTER-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-043518-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.2291276864468432
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORSIZE-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-051948-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11883175344859286
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORSIZE-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-051948-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2500983373634217
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORSIZE-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-051948-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.30728421976525394
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORSIZE-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-051948-s2/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.305970558791938
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORSIZE-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-051948-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.24726255538176042
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORBOTH-VT
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-035629-s2/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.43736581115225154
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORBOTH-T
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-035629-s2/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.536100946989484
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORBOTH-S
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-035629-s2/metrics.json
+  json_path: metrics.AP_small
+  value: 0.5264298550048269
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORBOTH-M
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-035629-s2/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.5104539067835597
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITOD-S2-ORBOTH-AP
+  statement: "AI-TOD-v2 test，Dome-S 短配方种子 2（受控协议）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-035629-s2/metrics.json
+  json_path: metrics.AP
+  value: 0.5114782292805632
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORIG-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152127-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.055554074021429874
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORIG-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152127-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.1267181866491555
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORIG-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152127-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.22715374821287615
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORIG-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152127-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.38151655016975444
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORIG-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152127-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.2681312145815835
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORSIZE-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152253-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.09328419979639356
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORSIZE-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152253-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18059780352453234
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORSIZE-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152253-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2879213357427878
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORSIZE-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152253-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.44498177771105457
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORSIZE-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152253-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.32388431129819656
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORCENTER-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152417-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.0869664259046867
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORCENTER-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152417-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.16376647478516124
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORCENTER-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152417-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.27210166152984194
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORCENTER-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152417-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.42221350897285365
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORCENTER-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152417-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3071367163701449
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORBOTH-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152542-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.333523401040868
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORBOTH-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152542-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.3834075208134086
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORBOTH-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152542-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.49853807419376794
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORBOTH-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152542-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.6336226538748025
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-S-ORBOTH-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-S-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152542-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.5178494306936556
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORIG-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152734-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.06199083542328637
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORIG-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152734-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.14324115200840248
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORIG-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152734-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.25304453553941997
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORIG-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152734-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.4137801838304098
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORIG-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152734-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.29413907562713587
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORSIZE-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152858-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11167695857447717
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORSIZE-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152858-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.20277043403942702
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORSIZE-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152858-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.31622137781223253
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORSIZE-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152858-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.4786880037861374
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORSIZE-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-152858-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3534576651658329
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORCENTER-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153020-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.0873956798402506
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORCENTER-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153020-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18335443232351367
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORCENTER-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153020-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2999163880415749
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORCENTER-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153020-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.4571451766999324
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORCENTER-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153020-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3355895781023429
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORBOTH-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153142-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.3492108051129456
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORBOTH-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153142-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.4112399280425549
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORBOTH-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153142-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.5289457715837945
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORBOTH-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153142-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.6703161189454386
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-M-ORBOTH-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-M-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153142-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.5525870147707569
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORIG-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：原预测 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153326-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.06369404603746416
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORIG-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：原预测 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153326-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.1440318491344077
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORIG-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：原预测 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153326-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2521729437387723
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORIG-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：原预测 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153326-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.4151337251691058
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORIG-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：原预测 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153326-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.29517047315401385
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORSIZE-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153449-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.11006425154265485
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORSIZE-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153449-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.2092477770153202
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORSIZE-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153449-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.31943488250154617
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORSIZE-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153449-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.48299991032990064
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORSIZE-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的宽高换成 gt（oracle_size） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153449-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.35765140959697456
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORCENTER-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153609-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.08916539329849874
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORCENTER-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153609-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.18254673884734132
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORCENTER-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153609-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.2986550568995895
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORCENTER-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153609-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.45898886111512077
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORCENTER-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：只把匹配预测的中心换成 gt（oracle_center） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153609-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.3365465185504043
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORBOTH-VT
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_verytiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153730-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.3475148697325927
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORBOTH-T
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_tiny（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153730-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.4248879037294054
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORBOTH-S
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_small（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153730-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.5358835859142821
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORBOTH-M
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP_medium（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153730-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.6758840235065597
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-VIS-L-ORBOTH-AP
+  statement: "VisDrone test-dev（AI-TOD 尺寸档），公开 Dome-L-VisDrone 权重（官方协议，单模型）：匹配预测换成 gt 框（oracle_both） 的 AP（分尺寸档交互分析用；oracle 用 gt，是上界；描述性）"
+  hypothesis: H7
+  scope: visdrone
+  evidence: outputs/P3-H7-20261203-153730-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.5600300614225716
+  tol: 1.0e-09
+  status: neutral
