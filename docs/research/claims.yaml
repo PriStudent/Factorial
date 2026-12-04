@@ -14869,3 +14869,138 @@ claims:
   value: 0.5600300614225716
   tol: 1.0e-09
   status: neutral
+- id: P2-H12-TEST-A-S0-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-A-S0-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-124847-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.00553598454265337
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-A-S1-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-A-S1-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-171209-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.012141811253985061
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-A-S2-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-A-S2-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261124-221258-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.005033490865689629
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S0-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S0-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.00031413754576301684
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S1-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S1-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.008781940628848083
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S2-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S2-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.0027882073899069162
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S0-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-C-S0-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-213333-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.0006764146605530643
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S1-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-C-S1-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-011718-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.00012611262311550483
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-C-S2-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-C-S2-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-050540-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.00032849185131854765
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S0-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-D-S0-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-105445-s0/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.005876055384861757
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S1-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-D-S1-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-143906-s1/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.010229912111438262
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-D-S2-VT-CIHI
+  statement: "H12 test 比较（同 P2-H12-TEST-D-S2-VT-DELTA 的运行）：AP_verytiny 差的 95% 区间上界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261126-182752-s2/metrics.json
+  json_path: comparisons.AP_verytiny.ci95.1
+  value: 0.0072654877195159106
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S0-AP-CILO
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S0-AP-DELTA 的运行）：总 AP 差的 95% 区间下界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-080055-s0/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.018807304468804877
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S1-AP-CILO
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S1-AP-DELTA 的运行）：总 AP 差的 95% 区间下界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-115616-s1/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.01862134616742118
+  tol: 1.0e-09
+  status: neutral
+- id: P2-H12-TEST-B-S2-AP-CILO
+  statement: "H12 test 比较（同 P2-H12-TEST-B-S2-AP-DELTA 的运行）：总 AP 差的 95% 区间下界（描述性补登记，用于作图；不改变判定）"
+  hypothesis: H12
+  scope: aitodv2
+  evidence: outputs/P2-H12-20261125-154414-s2/metrics.json
+  json_path: comparisons.AP.ci95.0
+  value: -0.020168732820354838
+  tol: 1.0e-09
+  status: neutral

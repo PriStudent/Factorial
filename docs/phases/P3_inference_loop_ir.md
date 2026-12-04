@@ -96,3 +96,7 @@ F1–F4 均**未通过**（两个架构的精修后/精修前都 > 0.7；P3-E1-F
 
 ### P3-1 置信区间结果（2026-12-03 追加）
 9 组配对 bootstrap 完成（P3-H7-VIS-CI-*）。AP_verytiny：三个权重上 oracle_both − original 的区间下界远高于单项修正（oracle_size、oracle_center）区间上界；单项修正的区间也不含 0。描述性，只反映图像抽样；P3-1 判定不变。
+
+## 补充：公开权重的中心 / 尺寸单项 oracle（2026-12-04，用户批准；**运行前写入**）
+对象：AI-TOD-v2 test 上公开 Dome-S/M/L、BUTR-S/L 的已有预测（P1-H9 的 oracle_both 所用同一批文件）。只补跑 `diag_size_center.py --variants oracle_size oracle_center`，再各跑一次 `eval.evaluate --dataset aitodv2 --backend np`。不训练。
+用途：描述性——计算交互份额 I = (G_both − G_centre − G_size)/G_both（G_both 用已登记的 P1-H9-REL-*）。此分析是看过其他 6 个来源的结果之后做的，**不是预登记检验**；无论结果如何都登记。限定：官方协议（测试集参与过选模），单模型，无区间。

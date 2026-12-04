@@ -9,3 +9,7 @@ data/work/
 data/views/
 /work/
 /weight/
+
+# local paper figures and their scripts
+/script/
+/figure/
