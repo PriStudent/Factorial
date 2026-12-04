@@ -2,6 +2,21 @@
 
 Research code for studying localisation error (box centre and box size) in very-tiny object detection on aerial images, built around DETR-style detectors. It contains the experiment code, a single evaluation pipeline, data preparation scripts and checks that tie every reported value to a recorded run.
 
+## What the analysis looks at
+
+![Very-tiny objects with ground truth, detector output, and centre-only and size-only corrections](docs/images/fig10_qualitative.png)
+
+(a) An aerial image with six marked neighbourhoods. (b)–(g) Zoomed views of very-tiny objects; the grid lines show image pixels.
+
+- **Blue solid:** ground-truth box.
+- **Orange dashed:** detector output (Dome-S).
+- **Green dotted:** the same detection with only its centre replaced by the ground-truth centre.
+- **Pink dash-dot:** the same detection with only its width and height replaced by the ground-truth values.
+
+The green and pink boxes use the ground truth. They are diagnostic corrections, not the output of a method. Panels (b)–(d) were selected as cases where neither single correction is enough; (e)–(g) are typical detections from the same image. These examples illustrate the corrections and do not show how often each case occurs.
+
+Image from the AI-TOD benchmark; rights remain with the original image sources.
+
 ## Requirements
 
 - Git and Bash (Git Bash on Windows)
@@ -144,6 +159,7 @@ geophys-det/
 ├── docs/
 │   ├── data/           data protocol
 │   ├── gates/          stage review reports
+│   ├── images/         figures shown in this README
 │   ├── phases/         tasks and commands for each stage
 │   ├── provenance/     commit history map
 │   ├── research/       hypotheses, claims ledger, related work log
