@@ -15004,3 +15004,183 @@ claims:
   value: -0.020168732820354838
   tol: 1.0e-09
   status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORIG-VT
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：原预测 的 AP_verytiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.17425916941109582
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORIG-T
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：原预测 的 AP_tiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.3210328003881329
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORIG-S
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：原预测 的 AP_small（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.3817646808360255
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORIG-M
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：原预测 的 AP_medium（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.44917025776360364
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORIG-AP
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：原预测 的 AP（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P0-H0-20261028-183612-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.31996513240479435
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORCENTER-VT
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_center 的 AP_verytiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-122715-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.24114473914423143
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORCENTER-T
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_center 的 AP_tiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-122715-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.4287944288443621
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORCENTER-S
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_center 的 AP_small（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-122715-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.45636209559092733
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORCENTER-M
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_center 的 AP_medium（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-122715-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.48960319086445775
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORCENTER-AP
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_center 的 AP（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-122715-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.41345151010461895
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORSIZE-VT
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_size 的 AP_verytiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-112949-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.26041635438533456
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORSIZE-T
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_size 的 AP_tiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-112949-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.4120704794048974
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORSIZE-S
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_size 的 AP_small（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-112949-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.499244752212531
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORSIZE-M
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_size 的 AP_medium（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-112949-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.5498302285646645
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORSIZE-AP
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_size 的 AP（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P3-H9-20261204-112949-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.4167546342380023
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORBOTH-VT
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_both 的 AP_verytiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-060718-s0/metrics.json
+  json_path: metrics.AP_verytiny
+  value: 0.6223766763226528
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORBOTH-T
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_both 的 AP_tiny（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-060718-s0/metrics.json
+  json_path: metrics.AP_tiny
+  value: 0.7948423062962319
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORBOTH-S
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_both 的 AP_small（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-060718-s0/metrics.json
+  json_path: metrics.AP_small
+  value: 0.8215304604478537
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORBOTH-M
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_both 的 AP_medium（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-060718-s0/metrics.json
+  json_path: metrics.AP_medium
+  value: 0.7703693502868987
+  tol: 1.0e-09
+  status: neutral
+- id: P3-BAND-AITODREL-DOMES-ORBOTH-AP
+  statement: "AI-TOD-v2 test，公开 Dome-S 权重（官方协议，单模型，无区间）：oracle_both 的 AP（描述性补充，非预登记）"
+  hypothesis: H9
+  scope: aitodv2
+  evidence: outputs/P1-H9-20261123-060718-s0/metrics.json
+  json_path: metrics.AP
+  value: 0.7805812557229418
+  tol: 1.0e-09
+  status: neutral

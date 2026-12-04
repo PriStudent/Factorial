@@ -36,6 +36,7 @@ step "16. H12 ctrl（每 epoch 存档适配层、选模规则）" "$PY" tests/te
 step "17. H14 量化探针与解码（取整、期望命中解码、gt 上限、取整准确率）" "$PY" tests/test_quant_snap.py
 step "18. H14 lattice_export 适配层（格概率、与 Dome 解码一致、未设环境变量时不变）" "$PY" tests/test_lattice_export.py
 step "19. P3-3 中心热图分支与门统计" "$PY" tests/test_p3_gate.py
+step "20. 交互份额打乱对照" "$PY" tests/test_shuffle_null.py
 
 echo
 if [ $status -ne 0 ]; then

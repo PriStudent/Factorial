@@ -100,3 +100,19 @@ F1–F4 均**未通过**（两个架构的精修后/精修前都 > 0.7；P3-E1-F
 ## 补充：公开权重的中心 / 尺寸单项 oracle（2026-12-04，用户批准；**运行前写入**）
 对象：AI-TOD-v2 test 上公开 Dome-S/M/L、BUTR-S/L 的已有预测（P1-H9 的 oracle_both 所用同一批文件）。只补跑 `diag_size_center.py --variants oracle_size oracle_center`，再各跑一次 `eval.evaluate --dataset aitodv2 --backend np`。不训练。
 用途：描述性——计算交互份额 I = (G_both − G_centre − G_size)/G_both（G_both 用已登记的 P1-H9-REL-*）。此分析是看过其他 6 个来源的结果之后做的，**不是预登记检验**；无论结果如何都登记。限定：官方协议（测试集参与过选模），单模型，无区间。
+
+### 公开权重单项 oracle：中止与已得结果（2026-12-04，追加）
+用户要求中止。完成的只有公开 Dome-S（P3-BAND-AITODREL-DOMES-*）；Dome-M/L、BUTR-S/L 的单项 oracle **未得到**。Dome-S 的 very tiny 交互份额 0.66：仍是它各档中最高，但低于此前 6 个来源的 0.74–0.79。
+
+## 交互份额的打乱对照（H9；2026-12-04 用户批准；**规则在任何代码与运行前写入**）
+**问题**：I = (G_both − G_centre − G_size)/G_both 是否主要由度量（IoU 阈值 AP）本身产生，而不是检测器的中心误差与尺寸误差相互依赖？
+**零模型**：对 `diag_size_center.match` 匹配到 gt 的预测，在同一（gt 尺寸档，类别）组内随机置换尺寸误差对 (log w_p/w_g, log h_p/h_g)；中心不动。这样保留两种误差各自的分布，打断它们的配对。尺寸档按 gt 面积（≤64、≤256、≤1024、其余）。打乱后需重评 shuf_orig 与 shuf_centre；size-only 与 joint 与原来相同。
+I_shuf = (G'_both − G'_centre − G'_size)/G'_both，三个增益都以 shuf_orig 为基线。
+**来源**（7 个，已有三种 oracle）：AI-TOD-v2 test Dome-S 种子 0/1/2 与公开 Dome-S；VisDrone test-dev 公开 Dome-S/M/L（AI-TOD 尺寸档，忽略区域过滤同前）。置换种子：VisDrone 0/1/2，AI-TOD 0。
+**判定（very tiny，逐来源，I_shuf 取置换种子均值）**：
+- “主要由度量产生”：所有来源 I_shuf ≥ 0.9 × I_real；
+- “检测器误差依赖贡献可观”：所有来源 I_real − I_shuf ≥ 0.10；
+- 其余记“混合”，如实报告各来源数值。
+另报（描述）：各档 I_shuf（尺度特征在打乱后是否保留）；匹配对上中心误差/sqrt(gt 面积) 与平均 |log 尺寸比| 的 Spearman 相关。
+**核对**：脚本重算的 orig/centre/size/both 必须与已登记值一致（差 < 1e-9），否则作废。
+**限定**：点估计无区间；打乱保持组内边缘分布，但不保持与分数、图像的依赖。
